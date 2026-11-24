@@ -27,5 +27,8 @@ final class UISoundPlayer {
         player.currentTime = 0
         player.volume = level
         player.play()
+        if sound == .gong || sound == .firecracker || sound == .firework || sound == .glissando {
+            BackgroundMusicManager.shared.duck()
+        }
     }
 }

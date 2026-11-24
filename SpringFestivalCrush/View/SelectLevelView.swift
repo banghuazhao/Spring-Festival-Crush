@@ -250,6 +250,12 @@ struct SelectLevelView: View {
         .onAppear {
             gameModel.refreshLives()
             claimedChests = StarChestStore.claimed(for: theme.zodiac)
+            Task { await BackgroundMusicManager.shared.play(.chapter(theme.zodiac)) }
+        }
+        .onDisappear {
+            // The briefing sheet and the game cover both cover this path without leaving it.
+            guard !gameModel.shouldPresentGame, selectedLevel == nil, levelToStart == nil else { return }
+            Task { await BackgroundMusicManager.shared.play(.journey) }
         }
     }
 

@@ -740,14 +740,15 @@ class GameModel: ObservableObject {
         resetBoostersForNewAttempt()
         shouldPresentGame = false
         #if DEBUG
+        let backToJourney = shouldPresentDebugDemo
         shouldPresentDebugDemo = false
+        #else
+        let backToJourney = false
         #endif
-        // Every route out of a level lands here (Exit, out-of-lives, finishing a zodiac), and
-        // each one needs the menu track back — a level with its own bgMusic would otherwise
-        // keep playing over the level map.
-        Task {
-            await BackgroundMusicManager.shared.playDefaultBackgroundMusic()
-        }
+        // A level returns to its chapter path, which keeps that animal's theme.
+        // The debug demo opens over the journey map, so it hands the street song back.
+        let scene: FestivalMusicScene = backToJourney ? .journey : FestivalSoundtrack.scene(for: zodiac?.zodiacType)
+        Task { await BackgroundMusicManager.shared.play(scene) }
     }
 
     @MainActor

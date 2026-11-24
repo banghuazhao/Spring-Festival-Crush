@@ -299,6 +299,18 @@ final class FestivalFeaturesTests: XCTestCase {
         }
     }
 
+    func testEachZodiacHasItsOwnThemeAndTheJourneyKeepsTheStreetSong() {
+        let themes = ChineseZodiac.allCases.map { FestivalMusicScene.chapter($0).filename }
+        XCTAssertEqual(Set(themes).count, ChineseZodiac.allCases.count)
+        XCTAssertEqual(FestivalMusicScene.journey.filename, "Chinatown.mp3")
+        XCTAssertFalse(themes.contains(FestivalMusicScene.journey.filename))
+        XCTAssertEqual(FestivalSoundtrack.scene(for: nil), .journey)
+        XCTAssertEqual(FestivalSoundtrack.scene(for: .dragon), .chapter(.dragon))
+        for name in themes + [FestivalMusicScene.journey.filename] {
+            XCTAssertNotNil(Bundle.main.url(forResource: name, withExtension: nil), name)
+        }
+    }
+
     func testGuardiansAttackOnTheirIntervalAndAlwaysHaveALine() throws {
         let level = try XCTUnwrap(Level(filename: "Tiger_Level_15"))
         _ = level.shuffle()

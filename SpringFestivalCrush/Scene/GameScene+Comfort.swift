@@ -30,7 +30,8 @@ extension GameScene {
     }
 
     /// Cached, bounded voices make the effects slider apply to every gameplay sound.
-    func playSound(_ sound: GameSound, volume: Float = 1, rate: Float = 1) {
+    /// Large stings duck the bed so a gong or firecracker can speak over the chapter theme.
+    func playSound(_ sound: GameSound, volume: Float = 1, rate: Float = 1, ducksMusic: Bool = false) {
         guard settingModel.playSoundEffect, settingModel.soundEffectsVolume > 0,
               let voice = soundVoices[sound] else { return }
         let now = CACurrentMediaTime()
@@ -38,6 +39,9 @@ extension GameScene {
             guard now - (lastSoundTimes[sound] ?? 0) > 0.06 else { return }
         }
         lastSoundTimes[sound] = now
+        if ducksMusic {
+            Task { @MainActor in BackgroundMusicManager.shared.duck() }
+        }
         voice.run(.sequence([
             .stop(), .changePlaybackRate(to: rate, duration: 0),
             .changeVolume(to: volume * Float(min(1, max(0, settingModel.soundEffectsVolume))), duration: 0),

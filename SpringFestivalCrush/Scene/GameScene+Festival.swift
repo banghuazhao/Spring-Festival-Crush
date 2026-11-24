@@ -34,7 +34,7 @@ extension GameScene {
     func animateFreeSwap(_ swap: Swap) async {
         guard let spriteA = swap.symbolA.sprite, let spriteB = swap.symbolB.sprite else { return }
         HapticManager.swap()
-        playSound(.glissando, volume: 0.8)
+        playSound(.glissando, volume: 0.8, ducksMusic: true)
         let start = (spriteA.position, spriteB.position)
         let depths = (spriteA.zPosition, spriteB.zPosition)
         defer {
@@ -128,7 +128,7 @@ extension GameScene {
     }
 
     func animateBossAttack(_ kind: BossConfiguration.Kind) {
-        playSound(.gong, volume: 0.9)
+        playSound(.gong, volume: 0.9, ducksMusic: true)
         HapticManager.bossAttack()
         let width = gameModel.tileSize.width * CGFloat(gameModel.numColumns)
         let height = gameModel.tileSize.height * CGFloat(gameModel.numRows)
@@ -196,6 +196,7 @@ extension GameScene {
             banner.alpha = 0
             banner.run(.sequence([.fadeIn(withDuration: 0.15), .wait(forDuration: 1.1), .fadeOut(withDuration: 0.25)]))
             playSound(.chime, volume: 0.7)
+            Task { @MainActor in BackgroundMusicManager.shared.duck(for: .seconds(1.2)) }
             return
         }
         banner.setScale(0.3)
@@ -205,6 +206,7 @@ extension GameScene {
         banner.run(.sequence([slam, .scale(to: 1, duration: 0.1), .wait(forDuration: 1.0),
                               .group([.fadeOut(withDuration: 0.3), .moveBy(x: 0, y: 24, duration: 0.3)])]))
         playSound(.firecracker, volume: 0.8)
+        Task { @MainActor in BackgroundMusicManager.shared.duck(for: .seconds(2.4)) }
         HapticManager.firecracker()
 
         let width = gameModel.tileSize.width * CGFloat(gameModel.numColumns)

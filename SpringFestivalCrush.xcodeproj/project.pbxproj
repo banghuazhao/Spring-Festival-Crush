@@ -275,6 +275,19 @@
 		99AA8BF623D95E01001EBD04 /* Rat_Level_9.json in Resources */ = {isa = PBXBuildFile; fileRef = 99AA8BEE23D95CF4001EBD04 /* Rat_Level_9.json */; };
 		99AA8BF723D95E07001EBD04 /* Rat_Level_6.json in Resources */ = {isa = PBXBuildFile; fileRef = 99AA8BF423D95DD2001EBD04 /* Rat_Level_6.json */; };
 		99AA8BF923D99946001EBD04 /* glitter-blast.mp3 in Resources */ = {isa = PBXBuildFile; fileRef = 99AA8BF823D99946001EBD04 /* glitter-blast.mp3 */; };
+		A7E01B000000000000000101 /* RatTheme.m4a in Resources */ = {isa = PBXBuildFile; fileRef = A7E01B000000000000000001 /* RatTheme.m4a */; };
+		A7E01B000000000000000102 /* OxTheme.m4a in Resources */ = {isa = PBXBuildFile; fileRef = A7E01B000000000000000002 /* OxTheme.m4a */; };
+		A7E01B000000000000000103 /* TigerTheme.m4a in Resources */ = {isa = PBXBuildFile; fileRef = A7E01B000000000000000003 /* TigerTheme.m4a */; };
+		A7E01B000000000000000104 /* RabbitTheme.m4a in Resources */ = {isa = PBXBuildFile; fileRef = A7E01B000000000000000004 /* RabbitTheme.m4a */; };
+		A7E01B000000000000000105 /* DragonTheme.m4a in Resources */ = {isa = PBXBuildFile; fileRef = A7E01B000000000000000005 /* DragonTheme.m4a */; };
+		A7E01B000000000000000106 /* SnakeTheme.m4a in Resources */ = {isa = PBXBuildFile; fileRef = A7E01B000000000000000006 /* SnakeTheme.m4a */; };
+		A7E01B000000000000000107 /* HorseTheme.m4a in Resources */ = {isa = PBXBuildFile; fileRef = A7E01B000000000000000007 /* HorseTheme.m4a */; };
+		A7E01B000000000000000108 /* GoatTheme.m4a in Resources */ = {isa = PBXBuildFile; fileRef = A7E01B000000000000000008 /* GoatTheme.m4a */; };
+		A7E01B000000000000000109 /* MonkeyTheme.m4a in Resources */ = {isa = PBXBuildFile; fileRef = A7E01B000000000000000009 /* MonkeyTheme.m4a */; };
+		A7E01B00000000000000010A /* RoosterTheme.m4a in Resources */ = {isa = PBXBuildFile; fileRef = A7E01B00000000000000000A /* RoosterTheme.m4a */; };
+		A7E01B00000000000000010B /* DogTheme.m4a in Resources */ = {isa = PBXBuildFile; fileRef = A7E01B00000000000000000B /* DogTheme.m4a */; };
+		A7E01B00000000000000010C /* PigTheme.m4a in Resources */ = {isa = PBXBuildFile; fileRef = A7E01B00000000000000000C /* PigTheme.m4a */; };
+		A7E01B000000000000000120 /* FestivalSoundtrack.swift in Sources */ = {isa = PBXBuildFile; fileRef = A7E01B000000000000000020 /* FestivalSoundtrack.swift */; };
 		99CDEC3523F5216C0066B308 /* Ox_Level_3.json in Resources */ = {isa = PBXBuildFile; fileRef = 99CDEC3023F5216B0066B308 /* Ox_Level_3.json */; };
 		99CDEC3623F5216C0066B308 /* Ox_Level_1.json in Resources */ = {isa = PBXBuildFile; fileRef = 99CDEC3123F5216C0066B308 /* Ox_Level_1.json */; };
 		99CDEC3723F5216C0066B308 /* Rat_Level_10.json in Resources */ = {isa = PBXBuildFile; fileRef = 99CDEC3223F5216C0066B308 /* Rat_Level_10.json */; };
@@ -585,6 +598,19 @@
 		99AA8BF323D95DA0001EBD04 /* Rat_Level_5.json */ = {isa = PBXFileReference; lastKnownFileType = text.json; path = Rat_Level_5.json; sourceTree = "<group>"; };
 		99AA8BF423D95DD2001EBD04 /* Rat_Level_6.json */ = {isa = PBXFileReference; lastKnownFileType = text.json; path = Rat_Level_6.json; sourceTree = "<group>"; };
 		99AA8BF823D99946001EBD04 /* glitter-blast.mp3 */ = {isa = PBXFileReference; lastKnownFileType = audio.mp3; path = "glitter-blast.mp3"; sourceTree = "<group>"; };
+		A7E01B000000000000000001 /* RatTheme.m4a */ = {isa = PBXFileReference; lastKnownFileType = file; path = RatTheme.m4a; sourceTree = "<group>"; };
+		A7E01B000000000000000002 /* OxTheme.m4a */ = {isa = PBXFileReference; lastKnownFileType = file; path = OxTheme.m4a; sourceTree = "<group>"; };
+		A7E01B000000000000000003 /* TigerTheme.m4a */ = {isa = PBXFileReference; lastKnownFileType = file; path = TigerTheme.m4a; sourceTree = "<group>"; };
+		A7E01B000000000000000004 /* RabbitTheme.m4a */ = {isa = PBXFileReference; lastKnownFileType = file; path = RabbitTheme.m4a; sourceTree = "<group>"; };
+		A7E01B000000000000000005 /* DragonTheme.m4a */ = {isa = PBXFileReference; lastKnownFileType = file; path = DragonTheme.m4a; sourceTree = "<group>"; };
+		A7E01B000000000000000006 /* SnakeTheme.m4a */ = {isa = PBXFileReference; lastKnownFileType = file; path = SnakeTheme.m4a; sourceTree = "<group>"; };
+		A7E01B000000000000000007 /* HorseTheme.m4a */ = {isa = PBXFileReference; lastKnownFileType = file; path = HorseTheme.m4a; sourceTree = "<group>"; };
+		A7E01B000000000000000008 /* GoatTheme.m4a */ = {isa = PBXFileReference; lastKnownFileType = file; path = GoatTheme.m4a; sourceTree = "<group>"; };
+		A7E01B000000000000000009 /* MonkeyTheme.m4a */ = {isa = PBXFileReference; lastKnownFileType = file; path = MonkeyTheme.m4a; sourceTree = "<group>"; };
+		A7E01B00000000000000000A /* RoosterTheme.m4a */ = {isa = PBXFileReference; lastKnownFileType = file; path = RoosterTheme.m4a; sourceTree = "<group>"; };
+		A7E01B00000000000000000B /* DogTheme.m4a */ = {isa = PBXFileReference; lastKnownFileType = file; path = DogTheme.m4a; sourceTree = "<group>"; };
+		A7E01B00000000000000000C /* PigTheme.m4a */ = {isa = PBXFileReference; lastKnownFileType = file; path = PigTheme.m4a; sourceTree = "<group>"; };
+		A7E01B000000000000000020 /* FestivalSoundtrack.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FestivalSoundtrack.swift; sourceTree = "<group>"; };
 		99CDEC3023F5216B0066B308 /* Ox_Level_3.json */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text.json; path = Ox_Level_3.json; sourceTree = "<group>"; };
 		99CDEC3123F5216C0066B308 /* Ox_Level_1.json */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text.json; path = Ox_Level_1.json; sourceTree = "<group>"; };
 		99CDEC3223F5216C0066B308 /* Rat_Level_10.json */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text.json; path = Rat_Level_10.json; sourceTree = "<group>"; };
@@ -658,6 +684,18 @@
 				99AA8BEA23D95915001EBD04 /* Colorful.mp3 */,
 				9955DBC823D7E852007786D5 /* Chinatown.mp3 */,
 				99AA8BF823D99946001EBD04 /* glitter-blast.mp3 */,
+				A7E01B000000000000000001 /* RatTheme.m4a */,
+				A7E01B000000000000000002 /* OxTheme.m4a */,
+				A7E01B000000000000000003 /* TigerTheme.m4a */,
+				A7E01B000000000000000004 /* RabbitTheme.m4a */,
+				A7E01B000000000000000005 /* DragonTheme.m4a */,
+				A7E01B000000000000000006 /* SnakeTheme.m4a */,
+				A7E01B000000000000000007 /* HorseTheme.m4a */,
+				A7E01B000000000000000008 /* GoatTheme.m4a */,
+				A7E01B000000000000000009 /* MonkeyTheme.m4a */,
+				A7E01B00000000000000000A /* RoosterTheme.m4a */,
+				A7E01B00000000000000000B /* DogTheme.m4a */,
+				A7E01B00000000000000000C /* PigTheme.m4a */,
 			);
 			path = bgMusic;
 			sourceTree = "<group>";
@@ -1065,6 +1103,7 @@
 			isa = PBXGroup;
 			children = (
 				99AA8BEC23D9597B001EBD04 /* BackgroundMusicManager.swift */,
+				A7E01B000000000000000020 /* FestivalSoundtrack.swift */,
 			);
 			path = Music;
 			sourceTree = "<group>";
@@ -1242,6 +1281,18 @@
 				D5102100000000000001000A /* Rabbit_Level_16.json in Resources */,
 				D5102100000000000001000B /* Rabbit_Level_17.json in Resources */,
 				99AA8BF923D99946001EBD04 /* glitter-blast.mp3 in Resources */,
+				A7E01B000000000000000101 /* RatTheme.m4a in Resources */,
+				A7E01B000000000000000102 /* OxTheme.m4a in Resources */,
+				A7E01B000000000000000103 /* TigerTheme.m4a in Resources */,
+				A7E01B000000000000000104 /* RabbitTheme.m4a in Resources */,
+				A7E01B000000000000000105 /* DragonTheme.m4a in Resources */,
+				A7E01B000000000000000106 /* SnakeTheme.m4a in Resources */,
+				A7E01B000000000000000107 /* HorseTheme.m4a in Resources */,
+				A7E01B000000000000000108 /* GoatTheme.m4a in Resources */,
+				A7E01B000000000000000109 /* MonkeyTheme.m4a in Resources */,
+				A7E01B00000000000000010A /* RoosterTheme.m4a in Resources */,
+				A7E01B00000000000000010B /* DogTheme.m4a in Resources */,
+				A7E01B00000000000000010C /* PigTheme.m4a in Resources */,
 				C26091311380000000000A04 /* PrivacyInfo.xcprivacy in Resources */,
 				9955DBDB23D7E8D1007786D5 /* Rat_Level_2.json in Resources */,
 				99CDEC3823F5216C0066B308 /* Ox_Level_4.json in Resources */,
@@ -1458,6 +1509,7 @@
 				994625C12C7860CD00FC2C6A /* SettingModel.swift in Sources */,
 				994625C62C7AC31F00FC2C6A /* LevelTarget.swift in Sources */,
 				99AA8BED23D9597B001EBD04 /* BackgroundMusicManager.swift in Sources */,
+				A7E01B000000000000000120 /* FestivalSoundtrack.swift in Sources */,
 				994625AC2C720E5600FC2C6A /* GameModel.swift in Sources */,
 				9955DBB423D7E4E4007786D5 /* Symbol.swift in Sources */,
 				9955DBB223D7E4E4007786D5 /* Swap.swift in Sources */,

@@ -15,9 +15,8 @@ extension GameScene {
 
     func animateCascade(depth: Int) {
         let cue = CascadeFeedback(depth: depth)
-        playSound(.match, volume: cue.volume * 0.7, rate: cue.playbackRate)
-        // Each cascade climbs one guzheng string, so long chains literally sound richer.
-        playSound(.note(cue.noteStep), volume: 0.75)
+        // Each cascade climbs one guzheng string, so a long chain sounds like a phrase.
+        playSound(.note(cue.noteStep), volume: min(1, cue.volume + 0.2))
         if depth >= 2 { HapticManager.cascade(depth: depth) }
         guard let title = cue.title else { return }
         childNode(withName: "cascadeCaption")?.removeFromParent()
@@ -66,7 +65,7 @@ extension GameScene {
             screenShake(magnitude: 3, duration: 0.16)
         }
         HapticManager.bigMatch()
-        playSound(.hammer)
+        playSound(.drum, volume: 0.9, rate: 1.15, ducksMusic: true)
         let release: SKAction = reduceMotion ? .fadeOut(withDuration: 0.16) : .group([
             .scale(to: 1.5, duration: 0.18), .fadeOut(withDuration: 0.18)
         ])

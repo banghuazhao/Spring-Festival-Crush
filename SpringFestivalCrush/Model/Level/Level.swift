@@ -48,6 +48,7 @@ class Level {
         difficulty = levelData.difficulty ?? 1
         armorGrid = levelData.armor
         boss = levelData.boss.map(BossEncounter.init)
+        // Older levels name a track here. Playback uses the zodiac theme instead.
         if let bgMusic = levelData.bgMusic {
             self.bgMusic = bgMusic
         } else {

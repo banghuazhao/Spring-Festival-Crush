@@ -195,11 +195,8 @@ class GameScene: SKScene {
     }
 
     func setupBgMusic() {
-        if let bgMusic = gameModel.level.bgMusic {
-            Task {
-                await BackgroundMusicManager.shared.playBackgroundMusic(filename: bgMusic, repeatForever: true)
-            }
-        }
+        let scene = FestivalSoundtrack.scene(for: gameModel.zodiac?.zodiacType)
+        Task { await BackgroundMusicManager.shared.play(scene) }
     }
 
     /// `nil` restores the normal full-screen presentation. The dedicated viewport is
@@ -380,6 +377,7 @@ class GameScene: SKScene {
         spriteB.zPosition = 90
 
         HapticManager.swap()
+        playSound(.swap, volume: 0.55)
 
         let duration: TimeInterval = reduceMotion ? 0.16 : 0.22
 
@@ -396,8 +394,6 @@ class GameScene: SKScene {
 
         landingSquash(spriteA)
         landingSquash(spriteB)
-
-        playSound(.swap)
     }
 
     func animateInvalidSwap(_ swap: Swap) async {
@@ -414,6 +410,7 @@ class GameScene: SKScene {
         spriteB.zPosition = 90
 
         HapticManager.invalidSwap()
+        playSound(.pluck1, volume: 0.42, rate: 0.78)
 
         let duration: TimeInterval = 0.2
 
@@ -427,8 +424,6 @@ class GameScene: SKScene {
         async let runMoveB: Void = spriteB.run(SKAction.sequence([moveB, moveA]))
 
         await _ = [runMoveA, runMoveB]
-
-        playSound(.invalid)
     }
 
     func showSelectionIndicator(of symbol: Symbol) {
@@ -491,7 +486,6 @@ class GameScene: SKScene {
                     }
                 }
             }
-            playSound(.falling, volume: 0.35)
         }
     }
 
@@ -561,7 +555,7 @@ class GameScene: SKScene {
         gameLayer.alpha = 1
         gameLayer.setScale(1)
         // A guardian announces itself with a gong; ordinary levels open with a zither sweep.
-        playSound(gameModel.level.boss == nil ? .glissando : .gong, volume: 0.55)
+        playSound(gameModel.level.boss == nil ? .glissando : .gong, volume: 0.55, ducksMusic: true)
         if reduceMotion {
             gameLayer.position = .zero
             gameLayer.alpha = 0
@@ -737,7 +731,7 @@ class GameScene: SKScene {
                 }
             }
         }
-        playSound(.match, volume: 0.55)
+        playSound(.chime, volume: 0.55)
     }
 
     // MARK: - Juice helpers
