@@ -106,10 +106,10 @@ struct SettingsView: View {
                     }
                     SettingsDivider()
                     SettingsRow(title: "Power-up blast previews", icon: "scope",
-                                help: "Drag a power-up to a neighbor to preview its direct hits. Release to swap, or return to the starting tile to cancel. Chain reactions and falling tiles can extend the effect.") {
+                                help: "Hold a tile briefly, then drag to a neighbor to preview direct hits. Release to swap or drag back to cancel. A quick swipe swaps immediately. Chain reactions and falling tiles can extend the effect.") {
                         Toggle("Power-up blast previews", isOn: $settingModel.powerUpPreviewsEnabled)
                             .labelsHidden()
-                            .accessibilityHint(Text("Drag a power-up to a neighbor to preview its direct hits. Release to swap, or return to the starting tile to cancel. Chain reactions and falling tiles can extend the effect."))
+                            .accessibilityHint(Text("Hold a tile briefly, then drag to a neighbor to preview direct hits. Release to swap or drag back to cancel. A quick swipe swaps immediately. Chain reactions and falling tiles can extend the effect."))
                             .accessibilityIdentifier("settings-blast-previews")
                     }
                 }

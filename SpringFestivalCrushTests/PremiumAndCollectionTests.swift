@@ -138,6 +138,53 @@ final class PremiumAndCollectionTests: XCTestCase {
         XCTAssertEqual(RuleCurriculum.shared.introductions[.dragonGuardian], LevelRef(zodiac: .dragon, number: 15))
     }
 
+    func testSnakeChapterIsPlayableWithItsOwnArt() throws {
+        let snake = try XCTUnwrap(Zodiac.all.first { $0.zodiacType == .snake })
+        XCTAssertTrue(snake.isAvailable)
+        XCTAssertEqual(snake.numLevels, 20)
+        XCTAssertEqual(snake.gameBackground, "SnakeBoardBackground")
+        XCTAssertNotNil(UIImage(named: try XCTUnwrap(snake.tileAssetName)))
+        XCTAssertNotNil(UIImage(named: snake.gameBackground))
+        XCTAssertEqual(ZodiacCollection.guardianLevel(for: .snake), 15)
+        XCTAssertEqual(RuleCurriculum.shared.introductions[.snakeGuardian], LevelRef(zodiac: .snake, number: 15))
+        XCTAssertNotNil(ZodiacCollection.story(for: .snake))
+    }
+
+    func testHorseChapterIsPlayableWithItsOwnArt() throws {
+        let horse = try XCTUnwrap(Zodiac.all.first { $0.zodiacType == .horse })
+        XCTAssertTrue(horse.isAvailable)
+        XCTAssertEqual(horse.numLevels, 20)
+        XCTAssertNotNil(UIImage(named: try XCTUnwrap(horse.tileAssetName)))
+        XCTAssertNotNil(UIImage(named: horse.gameBackground))
+        XCTAssertEqual(ZodiacCollection.guardianLevel(for: .horse), 15)
+        XCTAssertNotNil(ZodiacCollection.story(for: .horse))
+    }
+
+    func testJadeSnakeSlithersAVineThenGrowsAnother() throws {
+        let level = try XCTUnwrap(Level(filename: "Snake_Level_15"))
+        let pieces = level.shuffle()
+        let vine = try XCTUnwrap(pieces.first { piece in
+            piece.column < level.numColumns - 1
+                && level.symbol(atColumn: piece.column + 1, row: piece.row)?.type.isNormalMatchable == true
+        })
+        let neighbor = try XCTUnwrap(level.symbol(atColumn: vine.column + 1, row: vine.row))
+        vine.type = .chocolate
+        vine.iceLayer = 0
+        vine.armorLayers = 0
+        level.tileAt(column: vine.column, row: vine.row)?.type = .chocolate
+        neighbor.iceLayer = 0
+        neighbor.armorLayers = 0
+        XCTAssertFalse(level.advanceBossTurn())
+        XCTAssertFalse(level.advanceBossTurn())
+        XCTAssertTrue(level.advanceBossTurn())
+        XCTAssertEqual(neighbor.type, .chocolate)
+        XCTAssertNotEqual(vine.type, .chocolate)
+        let vines = (0 ..< level.numColumns).flatMap { column in
+            (0 ..< level.numRows).compactMap { level.symbol(atColumn: column, row: $0) }
+        }.filter { $0.type == .chocolate }
+        XCTAssertEqual(vines.count, 2)
+    }
+
     // MARK: Collection
 
     func testCardTiersFollowGuardianWinAndPerfectStars() {

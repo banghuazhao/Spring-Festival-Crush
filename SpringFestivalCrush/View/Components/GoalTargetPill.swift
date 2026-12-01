@@ -62,6 +62,7 @@ struct GoalTargetPill: View {
         case "lock": Text("locks")
         case "jelly": Text("moon blossoms")
         case "ingredient": Text("gifts to deliver")
+        case "stationDelivery": Text("gifts for matching stations")
         case "lightningCombos": Text("Lightning activations")
         case "fiveCombos": Text("Lucky Five activations")
         case "enhancedCombos": Text("Blast Tile activations")

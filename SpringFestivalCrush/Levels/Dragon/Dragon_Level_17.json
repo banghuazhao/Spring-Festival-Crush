@@ -119,7 +119,6 @@
   ],
   "snow": false,
   "mechanicHint": "The Dragon returns to the broken sky bridge.",
-  "bgMusic": "glitter-blast.mp3",
   "boss": {
     "kind": "dragon",
     "health": 90

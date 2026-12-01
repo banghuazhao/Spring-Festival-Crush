@@ -6,6 +6,10 @@ enum FestivalMusicScene: Equatable {
     case journey
     case chapter(ChineseZodiac)
 
+    /// Chapter beds are recorded tracks from Pixabay, used under the Pixabay Content License.
+    /// Rat AtlasAudio, Ox Kulakovka, Tiger Tunetank, Rabbit Tunetank, Dragon FASSounds,
+    /// Snake AudioBay, Horse Viacheslav Starostin, Goat ChineseZenMusic, Monkey Jonas Blakewood,
+    /// Rooster Studio Kolomna, Dog Nourished by Music, Pig ikoliks.
     var filename: String {
         switch self {
         case .journey:

@@ -77,7 +77,7 @@
 
 /* Gameplay expansion */
 "Power-up blast previews" = "Power-up blast previews";
-"Drag a power-up to a neighbor to preview its direct hits. Release to swap, or return to the starting tile to cancel. Chain reactions and falling tiles can extend the effect." = "Drag a power-up to a neighbor to preview its direct hits. Release to swap, or return to the starting tile to cancel. Chain reactions and falling tiles can extend the effect.";
+"Hold a tile briefly, then drag to a neighbor to preview direct hits. Release to swap or drag back to cancel. A quick swipe swaps immediately. Chain reactions and falling tiles can extend the effect." = "Hold a tile briefly, then drag to a neighbor to preview direct hits. Release to swap or drag back to cancel. A quick swipe swaps immediately. Chain reactions and falling tiles can extend the effect.";
 "Direct hits · Release to swap; return to start to cancel." = "Direct hits · Release to swap; return to start to cancel.";
 
 /* Power-up activation goals and gift delivery */
@@ -248,6 +248,16 @@
 "Roar! My pearl!" = "Roar! My pearl!";
 "Ride the clouds, traveler." = "Ride the clouds, traveler.";
 "Match Dragon tiles or activate power-ups to damage the Dragon." = "Match Dragon tiles or activate power-ups to damage the Dragon.";
+"🐍 Jade Snake" = "🐍 Jade Snake";
+"Clear Snake tiles for 1 damage and cut a vine for 2. Every 3 moves the vines slither one step and a new vine grows in the marked column. A vine left beside an open match can spread." = "Clear Snake tiles for 1 damage and cut a vine for 2. Every 3 moves the vines slither one step and a new vine grows in the marked column. A vine left beside an open match can spread.";
+"Snake tiles + vines · slithers left, column %lld grows in %lld moves" = "Snake tiles + vines · slithers left, column %lld grows in %lld moves";
+"Snake tiles + vines · slithers right, column %lld grows in %lld moves" = "Snake tiles + vines · slithers right, column %lld grows in %lld moves";
+"The path is closing…" = "The path is closing…";
+"Slither!" = "Slither!";
+"Hiss! My vines!" = "Hiss! My vines!";
+"The grotto is yours…" = "The grotto is yours…";
+"Match Snake tiles or cut the vines beside them to damage the Snake." = "Match Snake tiles or cut the vines beside them to damage the Snake.";
+"The Jade Snake kept the grotto's paths for itself. Once its vines were cut, it curled up and showed the way through." = "The Jade Snake kept the grotto's paths for itself. Once its vines were cut, it curled up and showed the way through.";
 "Premium is not available right now." = "Premium is not available right now.";
 "Could not reach the App Store. Please try again." = "Could not reach the App Store. Please try again.";
 "The purchase could not be verified." = "The purchase could not be verified.";
@@ -296,3 +306,40 @@
 "Snowfang held winter in the bamboo. Your firecrackers woke the spring, and the Tiger bowed to the new year." = "Snowfang held winter in the bamboo. Your firecrackers woke the spring, and the Tiger bowed to the new year.";
 "The Jade Rabbit locked the garden for fun. Beaten at its own game, it leaves blossoms along your path." = "The Jade Rabbit locked the garden for fun. Beaten at its own game, it leaves blossoms along your path.";
 "Above the clouds, the Dragon tests every traveler. It has calmed its storm and now carries your wishes across the sky." = "Above the clouds, the Dragon tests every traveler. It has calmed its storm and now carries your wishes across the sky.";
+
+// Power-Up Workshop
+"Power-Up Workshop" = "Power-Up Workshop";
+"Try it" = "Try it";
+"Practice %@" = "Practice %@";
+"Lightning challenge" = "Lightning challenge";
+"Practice complete" = "Practice complete";
+"Back to recipes" = "Back to recipes";
+"Moves left" = "Moves left";
+
+"Swap the two power-ups in the middle to try the recipe." = "Swap the two power-ups in the middle to try the recipe.";
+"Make a T-shaped match to create Lightning. Then swap Lightning up to blast both locks." = "Make a T-shaped match to create Lightning. Then swap Lightning up to blast both locks.";
+
+// Horse station deliveries and guardian
+"Sun" = "Sun";
+"Moon" = "Moon";
+"Cloud" = "Cloud";
+"Gift for the %@ station" = "Gift for the %@ station";
+"%@ delivery station" = "%@ delivery station";
+"Charge checkpoint" = "Charge checkpoint";
+"Gifts: %lld. Delivery stations: %lld." = "Gifts: %lld. Delivery stations: %lld.";
+"Station Delivery" = "Station Delivery";
+"Guide each marked gift to the bottom station with the same symbol. Blasts clear the route and leave the gift on the board." = "Guide each marked gift to the bottom station with the same symbol. Blasts clear the route and leave the gift on the board.";
+"Guide marked gifts to their matching station." = "Guide marked gifts to their matching station.";
+"gifts for matching stations" = "gifts for matching stations";
+"Clear below the marked gifts and guide each one to the station with its symbol." = "Clear below the marked gifts and guide each one to the station with its symbol.";
+"Match Horse tiles and deliver gifts to the highlighted checkpoint to stop the charge." = "Match Horse tiles and deliver gifts to the highlighted checkpoint to stop the charge.";
+"🐴 Sunrise Horse" = "🐴 Sunrise Horse";
+"Clear Horse tiles for 1 damage. Deliver a gift to its matching station for 12. Delivery to the marked checkpoint deals 10 extra damage and stops the next charge. Every 3 moves, an uninterrupted charge locks up to two tiles." = "Clear Horse tiles for 1 damage. Deliver a gift to its matching station for 12. Delivery to the marked checkpoint deals 10 extra damage and stops the next charge. Every 3 moves, an uninterrupted charge locks up to two tiles.";
+"Checkpoint column %lld · charge in %lld moves" = "Checkpoint column %lld · charge in %lld moves";
+"Charge stopped · next checkpoint in %lld moves" = "Charge stopped · next checkpoint in %lld moves";
+"Charging for the next station!" = "Charging for the next station!";
+"Make way for the Sunrise Horse!" = "Make way for the Sunrise Horse!";
+"That was a swift delivery!" = "That was a swift delivery!";
+"Ride onward, courier!" = "Ride onward, courier!";
+"You stopped the charge!" = "You stopped the charge!";
+"The Sunrise Horse carried the festival gifts across the meadows. Its golden trail now guides every traveler to the next station." = "The Sunrise Horse carried the festival gifts across the meadows. Its golden trail now guides every traveler to the next station.";

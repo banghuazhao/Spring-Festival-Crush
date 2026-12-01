@@ -26,6 +26,7 @@ enum BoardAccessibilityRotor: CaseIterable {
             return symbol.isSpecialPowerUp || symbol.type.isEnhanced
         case .goalTiles:
             let goal = level.levelGoal.levelTarget
+            if (goal.stationDelivery ?? 0) > 0, cell.row == 0, level.deliveryStations[cell.column] != nil { return true }
             if (goal.jelly ?? 0) > 0, tile.jellyCount > 0 { return true }
             if (goal.fiveCombos ?? 0) > 0, symbol.type == .five { return true }
             if (goal.lightningCombos ?? 0) > 0, symbol.type == .lightning { return true }
@@ -40,7 +41,7 @@ enum BoardAccessibilityRotor: CaseIterable {
             case .lantern, .lanternEnhanced: remaining = goal.lantern
             case .zodiac, .zodiacEnhanced: remaining = goal.zodiac
             case .lock, .heavyLock, .vaultLock: remaining = goal.lock
-            case .ingredient: remaining = goal.ingredient
+            case .ingredient: remaining = symbol.deliveryStation == nil ? goal.ingredient : goal.stationDelivery
             default: remaining = nil
             }
             return (remaining ?? 0) > 0 || helpsGuardianObjective(symbol, in: level)
@@ -63,6 +64,10 @@ enum BoardAccessibilityRotor: CaseIterable {
                 || [.lock, .heavyLock, .vaultLock].contains(symbol.type)
         case .dragon:
             return symbol.collectionType.isMatchableTo(.zodiac) || symbol.type.isEnhanced || symbol.isSpecialPowerUp
+        case .snake:
+            return symbol.collectionType.isMatchableTo(.zodiac) || symbol.type == .chocolate
+        case .horse:
+            return symbol.collectionType.isMatchableTo(.zodiac) || symbol.deliveryStation != nil
         }
     }
 }

@@ -179,4 +179,108 @@ final class MasteryDeliveryRulesTests: XCTestCase {
             XCTAssertFalse(game.level.possibleSwaps.isEmpty)
         }
     }
+
+    private func stationLevelData(gifts: [LevelData.StationGift], ordinaryGiftColumn: Int? = nil) -> LevelData {
+        var tiles = Array(repeating: Array(repeating: 1, count: 5), count: 5)
+        if let ordinaryGiftColumn { tiles[4][ordinaryGiftColumn] = Tile.TileType.ingredient.rawValue }
+        for gift in gifts { tiles[gift.row][gift.column] = Tile.TileType.ingredient.rawValue }
+        let target = LevelTarget(zodiac: 9999, ingredient: ordinaryGiftColumn.map { _ in 1 })
+        let data = LevelData(tiles: tiles, moves: 15, levelGoal: LevelGoal(firstStarScore: 100,
+                            secondStarScore: 200, thirdStarScore: 300, levelTarget: target), noShuffle: true)
+        data.deliveryStations = [.init(kind: .sun, column: 2)]
+        data.stationGifts = gifts
+        return data
+    }
+
+    func testStationLayoutRejectsOverlappingOrUnmarkedStations() {
+        let data = stationLevelData(gifts: [.init(kind: .sun, column: 1, row: 1)])
+        XCTAssertTrue(data.hasValidLayout)
+        data.deliveryStations = [.init(kind: .sun, column: 2), .init(kind: .sun, column: 3)]
+        XCTAssertFalse(data.hasValidLayout)
+        data.deliveryStations = [.init(kind: .moon, column: 2)]
+        XCTAssertFalse(data.hasValidLayout)
+        data.deliveryStations = [.init(kind: .sun, column: 2)]
+        data.stationGifts = [.init(kind: .sun, column: 1, row: 4)]
+        XCTAssertFalse(data.hasValidLayout, "The authored parcel must be placed on a gift tile")
+        data.deliveryStations = nil
+        data.stationGifts = nil
+        XCTAssertTrue(data.hasValidLayout, "An ordinary gift does not require a station")
+        data.boss = .init(kind: .horse, health: 30)
+        XCTAssertFalse(data.hasValidLayout, "The Horse needs a charge checkpoint")
+    }
+
+    func testStationGiftAndOrdinaryGiftUseSeparateGoalsAndExitRules() throws {
+        let data = stationLevelData(gifts: [.init(kind: .sun, column: 1, row: 4)], ordinaryGiftColumn: 0)
+        let level = Level(data: data)
+        _ = level.shuffle()
+        let gift = try XCTUnwrap(level.symbol(atColumn: 1, row: 0))
+        XCTAssertEqual(gift.deliveryStation, .sun)
+        XCTAssertEqual(level.levelGoal.levelTarget.stationDelivery, 1)
+        XCTAssertEqual(level.collectIngredientsAtBottom().count, 1)
+        XCTAssertEqual(level.levelGoal.levelTarget.ingredient, 0)
+        XCTAssertEqual(level.levelGoal.levelTarget.stationDelivery, 1)
+        XCTAssertTrue(level.symbol(atColumn: 1, row: 0) === gift)
+        XCTAssertFalse(level.hasStationDeliveryAtBottom)
+
+        let neighbor = try XCTUnwrap(level.symbol(atColumn: 2, row: 0))
+        level.performSwap(Swap(symbolA: gift, symbolB: neighbor))
+        XCTAssertTrue(level.hasStationDeliveryAtBottom)
+        XCTAssertTrue(level.collectIngredientsAtBottom().first === gift)
+        XCTAssertTrue(level.collectIngredientsAtBottom().isEmpty)
+        XCTAssertEqual(level.levelGoal.levelTarget.stationDelivery, 0)
+    }
+
+    func testMarkedGiftSurvivesHammerAndBoardWideBlast() throws {
+        let data = stationLevelData(gifts: [.init(kind: .sun, column: 2, row: 1)])
+        let level = Level(data: data)
+        _ = level.shuffle()
+        let gift = try XCTUnwrap(level.symbol(atColumn: 2, row: 3))
+        XCTAssertNil(level.useHammer(atColumn: 2, row: 3))
+        let first = try XCTUnwrap(level.symbol(atColumn: 0, row: 0))
+        let second = try XCTUnwrap(level.symbol(atColumn: 1, row: 0))
+        first.type = .five
+        second.type = .five
+        let swap = Swap(symbolA: first, symbolB: second)
+        let preview = try XCTUnwrap(level.blastPreview(for: swap))
+        XCTAssertFalse(preview.affectedCells.contains(.init(column: 2, row: 3)))
+        level.performSwap(swap)
+        let chains = try XCTUnwrap(level.tryActivateSpecialSwap(swap))
+        XCTAssertFalse(chains.flatMap(\.clearedSymbols).contains { $0 === gift })
+        XCTAssertTrue(level.symbol(atColumn: 2, row: 3) === gift)
+        XCTAssertEqual(level.levelGoal.levelTarget.stationDelivery, 1)
+        _ = level.fillHoles()
+        XCTAssertTrue(level.collectIngredientsAtBottom().first === gift)
+        XCTAssertEqual(level.levelGoal.levelTarget.stationDelivery, 0)
+    }
+
+    func testPlainRuyiSwapCanMoveMarkedGiftOntoItsStation() async throws {
+        let game = try await makeGame()
+        let data = stationLevelData(gifts: [.init(kind: .sun, column: 1, row: 4)])
+        game.level = Level(data: data)
+        _ = game.level.shuffle()
+        let colors: [SymbolType] = [.firecracker, .redPocket, .dumpling, .bowl, .lantern, .zodiac]
+        for row in 0..<game.numRows {
+            for column in 0..<game.numColumns {
+                let symbol = try XCTUnwrap(game.level.symbol(atColumn: column, row: row))
+                if symbol.deliveryStation == nil { symbol.type = colors[(column + 2 * row) % colors.count] }
+            }
+        }
+        let gift = try XCTUnwrap(game.level.symbol(atColumn: 1, row: 0))
+        let neighbor = try XCTUnwrap(game.level.symbol(atColumn: 2, row: 0))
+        game.grantRewardedSwap()
+        game.swapModeActive = true
+        let moves = game.movesLeft
+        var batches: [[Symbol]] = []
+        game.invokeCommandAsync = { command in
+            if case let .onIngredientsCollected(pieces) = command { batches.append(pieces) }
+        }
+
+        await game.useRuyiSwap(Swap(symbolA: gift, symbolB: neighbor))
+
+        XCTAssertTrue(batches.first?.first === gift)
+        XCTAssertEqual(batches.count, 1)
+        XCTAssertEqual(game.level.levelGoal.levelTarget.stationDelivery, 0)
+        XCTAssertEqual(game.movesLeft, moves)
+        XCTAssertNotNil(game.level.symbol(atColumn: 2, row: 0), "The exit hole must refill")
+    }
 }

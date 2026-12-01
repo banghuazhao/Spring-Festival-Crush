@@ -1,0 +1,55 @@
+{
+  "tiles": [
+    [0, 1, 1, 1, 1, 1, 1, 1, 0],
+    [1, 9, 1, 1, 1, 1, 1, 9, 1],
+    [1, 1, 1, 1, 9, 1, 1, 1, 1],
+    [1, 1, 5, 6, 1, 6, 5, 1, 1],
+    [1, 1, 1, 1, 1, 1, 1, 1, 1],
+    [1, 1, 1, 5, 1, 5, 1, 1, 1],
+    [1, 1, 6, 1, 1, 1, 6, 1, 1],
+    [0, 1, 1, 1, 1, 1, 1, 1, 0]
+  ],
+  "moves": 23,
+  "levelGoal": {
+    "firstStarScore": 1500,
+    "secondStarScore": 17700,
+    "thirdStarScore": 21200,
+    "levelTarget": {
+      "lightningCombos": 4,
+      "enhancedCombos": 4
+    }
+  },
+  "difficulty": 5,
+  "possibleSymbols": ["firecracker", "redPocket", "dumpling", "lantern", "zodiac"],
+  "mechanicHint": "Send three festival gifts home while triggering the final burst of powers.",
+  "deliveryStations": [
+    {"kind": "sun", "column": 1},
+    {"kind": "moon", "column": 4},
+    {"kind": "cloud", "column": 7}
+  ],
+  "stationGifts": [
+    {"kind": "sun", "column": 1, "row": 1},
+    {"kind": "moon", "column": 4, "row": 2},
+    {"kind": "cloud", "column": 7, "row": 1}
+  ],
+  "armor": [
+    [0, 0, 0, 0, 0, 0, 0, 0, 0],
+    [0, 0, 0, 0, 0, 0, 0, 0, 0],
+    [0, 0, 0, 0, 0, 0, 0, 0, 0],
+    [0, 1, 0, 0, 0, 0, 0, 1, 0],
+    [0, 0, 0, 0, 1, 0, 0, 0, 0],
+    [0, 0, 0, 0, 0, 0, 0, 0, 0],
+    [0, 0, 0, 0, 0, 0, 0, 0, 0],
+    [0, 0, 0, 0, 0, 0, 0, 0, 0]
+  ],
+  "ice": [
+    [0, 0, 0, 0, 0, 0, 0, 0, 0],
+    [0, 0, 0, 0, 0, 0, 0, 0, 0],
+    [0, 0, 0, 0, 0, 0, 0, 0, 0],
+    [0, 0, 0, 0, 0, 0, 0, 0, 0],
+    [0, 0, 0, 0, 0, 0, 0, 0, 0],
+    [0, 1, 0, 0, 0, 0, 0, 1, 0],
+    [0, 0, 0, 0, 0, 0, 0, 0, 0],
+    [0, 0, 0, 0, 0, 0, 0, 0, 0]
+  ]
+}

@@ -61,7 +61,14 @@ fileprivate struct Game {
         while true {
             let candidates = legalSwaps()
             guard !candidates.isEmpty else { return finish(won: false, stuck: true) }
-            let swap = policy == .random ? candidates.randomElement()! : bestSwap(from: candidates)
+            let swap: Swap
+            switch policy {
+            case .random:
+                swap = candidates.randomElement()!
+            case .greedy:
+                let stationHint = (level.levelGoal.levelTarget.stationDelivery ?? 0) > 0 ? level.goalAwareHintSwap() : nil
+                swap = stationHint ?? bestSwap(from: candidates)
+            }
             playMove(swap)
             // beginNextTurn
             level.finishArmorTurn()
@@ -150,7 +157,8 @@ fileprivate struct Game {
         let target = level.levelGoal.levelTarget
         return ["firecracker": target.firecracker, "redPocket": target.redPocket, "dumpling": target.dumpling,
                 "bowl": target.bowl, "lantern": target.lantern, "zodiac": target.zodiac, "lock": target.lock,
-                "blossom": target.jelly, "ingredient": target.ingredient, "lightningCombos": target.lightningCombos,
+                "blossom": target.jelly, "ingredient": target.ingredient, "stationDelivery": target.stationDelivery,
+                "lightningCombos": target.lightningCombos,
                 "fiveCombos": target.fiveCombos, "enhancedCombos": target.enhancedCombos]
     }
 
@@ -167,18 +175,7 @@ fileprivate struct Game {
 
     /// Matching swaps, plus any swap of a Lucky Five or Lightning, which fire without a match.
     private func legalSwaps() -> [Swap] {
-        var swaps = level.possibleSwaps
-        for column in 0 ..< level.numColumns {
-            for row in 0 ..< level.numRows {
-                guard let piece = symbol(column, row), piece.isSpecialPowerUp else { continue }
-                for (dc, dr) in [(1, 0), (-1, 0), (0, 1), (0, -1)] {
-                    if let other = symbol(column + dc, row + dr), other.isMovable() {
-                        swaps.insert(Swap(symbolA: piece, symbolB: other))
-                    }
-                }
-            }
-        }
-        return Array(swaps)
+        Array(level.possibleSwaps.union(level.swapsActivatingPowerUps()))
     }
 
     private func bestSwap(from swaps: [Swap]) -> Swap {
@@ -250,6 +247,8 @@ fileprivate struct Game {
                 case .ox where piece.armorLayers > 0: value += 5
                 case .rabbit where piece.collectionType.isMatchableTo(.lantern): value += 5
                 case .dragon where piece.collectionType.isMatchableTo(.zodiac): value += 5
+                case .snake where piece.collectionType.isMatchableTo(.zodiac) || piece.type == .chocolate: value += 6
+                case .horse where piece.collectionType.isMatchableTo(.zodiac): value += 6
                 default: break
                 }
             }

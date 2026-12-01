@@ -332,6 +332,17 @@ struct RuleArt: View {
                         .foregroundStyle(AppTheme.festivalGoldDark)
                 }
             }
+        case .stationDelivery:
+            HStack(spacing: 8) {
+                Text(verbatim: "🎁")
+                    .font(.system(size: tile))
+                    .overlay(alignment: .bottomTrailing) {
+                        DeliveryStationBadge(kind: .sun, size: tile * 0.54)
+                            .offset(x: 3, y: 2)
+                    }
+                PictoArrow(size: 11)
+                DeliveryStationBadge(kind: .sun, size: tile * 0.82)
+            }
         case .doubleLock:
             HStack(spacing: 4) {
                 PictoTile(asset: "LockTile", overlay: .lockStrength(2), size: tile)
@@ -411,7 +422,7 @@ struct RuleArt: View {
                     PictoTag(text: "×3", size: 11)
                 }
             }
-        case .ratGuardian, .oxGuardian, .tigerGuardian, .rabbitGuardian, .dragonGuardian:
+        case .ratGuardian, .oxGuardian, .tigerGuardian, .rabbitGuardian, .dragonGuardian, .snakeGuardian, .horseGuardian:
             if let kind = rule.guardian { BossRulesView(kind: kind) }
         }
     }
@@ -618,6 +629,32 @@ struct BossRulesView: View {
                     PictoTile(asset: "lantern", overlay: .ice, size: tile)
                     PictoArrow(systemName: "arrow.triangle.2.circlepath", size: 10)
                     PictoTile(asset: "bowl", overlay: .armor(1), size: tile)
+                }
+            case .snake:
+                rule { PictoTile(asset: "SnakeTile", size: tile) } result: { hit("−1") }
+                rule { Text(verbatim: "🍫").font(.system(size: tile)) } result: { hit("−2") }
+                raid(every: 3) {
+                    Image(systemName: "arrow.left.and.right").font(.system(size: 12, weight: .black))
+                        .foregroundStyle(AppTheme.festivalGoldDark)
+                    Text(verbatim: "🍫").font(.system(size: tile * 0.8))
+                    PictoTag(text: "+1", size: 11)
+                }
+            case .horse:
+                rule { PictoTile(asset: "HorseTile", size: tile) } result: { hit("−1") }
+                rule {
+                    Text(verbatim: "🎁").font(.system(size: tile * 0.8))
+                    DeliveryStationBadge(kind: .sun, size: tile * 0.68)
+                } result: { hit("−12") }
+                rule {
+                    Image(systemName: "flag.checkered").foregroundStyle(AppTheme.festivalGoldDark)
+                    DeliveryStationBadge(kind: .sun, size: tile * 0.68)
+                } result: {
+                    hit("−22")
+                    Image(systemName: "bolt.slash.fill").foregroundStyle(AppTheme.festivalGoldDark)
+                }
+                raid(every: 3) {
+                    PictoTile(asset: "LockTile", size: tile)
+                    PictoTag(text: "×2", size: 11)
                 }
             }
         }

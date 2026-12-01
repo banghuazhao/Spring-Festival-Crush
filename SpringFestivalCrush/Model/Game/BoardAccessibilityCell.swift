@@ -20,7 +20,8 @@ struct BoardAccessibilityCell: Hashable {
         }
 
         if let symbol = level.symbol(atColumn: column, row: row) {
-            parts.append(name(for: symbol.type, zodiac: zodiac))
+            parts.append(symbol.deliveryStation.map { String(localized: "Gift for the \($0.displayName) station") }
+                         ?? name(for: symbol.type, zodiac: zodiac))
             if symbol.iceLayer > 0 {
                 parts.append(String(localized: "Ice layers: \(symbol.iceLayer)"))
             }
@@ -36,8 +37,16 @@ struct BoardAccessibilityCell: Hashable {
         if tile.jellyCount > 0 {
             parts.append(String(localized: "Moon blossom layers: \(tile.jellyCount)"))
         }
-        if row == 0, level.levelGoal.levelTarget.ingredient != nil {
-            parts.append(String(localized: "Gift delivery exit"))
+        if row == 0 {
+            if let station = level.deliveryStations[column] {
+                parts.append(String(localized: "\(station.displayName) delivery station"))
+                if let boss = level.boss, boss.health > 0, boss.nextStationColumn == column, !boss.chargeInterrupted {
+                    parts.append(String(localized: "Charge checkpoint"))
+                }
+            }
+            if level.levelGoal.levelTarget.ingredient != nil {
+                parts.append(String(localized: "Gift delivery exit"))
+            }
         }
         return parts.joined(separator: ", ")
     }

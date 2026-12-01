@@ -9,6 +9,7 @@ struct RuleHandbookView: View {
     @Environment(\.dismiss) private var dismiss
     /// Unlocked but never opened here before; captured on open so the NEW tags last this visit.
     @State private var newRules: Set<GameRule> = []
+    @State private var selectedPractice: PowerUpPractice?
     private let curriculum = RuleCurriculum.shared
 
     init(onClose: (() -> Void)? = nil) {
@@ -28,11 +29,11 @@ struct RuleHandbookView: View {
                 GamePopupPanel(title: String(localized: "RULE HANDBOOK"), tone: .gold) {
                     VStack(spacing: 10) {
                         progress(unlocked.count, of: rules.count)
+                        if isUnlocked(.combos) {
+                            PowerUpRecipeGuide(onPractice: openPractice)
+                        }
                         LazyVGrid(columns: [GridItem(.adaptive(minimum: 136), spacing: AppTheme.Space.sm)], spacing: AppTheme.Space.sm) {
                             ForEach(rules.filter { $0.guardian == nil }) { page($0) }
-                        }
-                        if isUnlocked(.combos) {
-                            PowerUpRecipeGuide()
                         }
                         let guardians = rules.filter { $0.guardian != nil }
                         if !guardians.isEmpty {
@@ -72,6 +73,9 @@ struct RuleHandbookView: View {
                 #endif
         }
         .presentationDragIndicator(.visible)
+        .fullScreenCover(item: $selectedPractice, onDismiss: closePractice) { practice in
+            PowerUpWorkshopView(practice: practice)
+        }
         .onAppear {
             newRules = Set(unlocked).subtracting(RuleHandbookStore.seen())
             RuleHandbookStore.markSeen(unlocked)
@@ -81,6 +85,15 @@ struct RuleHandbookView: View {
     private func close() {
         if let onClose { onClose() }
         else { dismiss() }
+    }
+
+    private func openPractice(_ practice: PowerUpPractice) {
+        gameModel.isWorkshopPresented = true
+        selectedPractice = practice
+    }
+
+    private func closePractice() {
+        gameModel.isWorkshopPresented = false
     }
 
     private func progress(_ unlocked: Int, of total: Int) -> some View {

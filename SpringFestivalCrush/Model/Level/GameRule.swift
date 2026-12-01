@@ -25,11 +25,14 @@ enum GameRule: String, CaseIterable, Identifiable {
     case vaultLock
     case chocolate
     case giftDelivery
+    case stationDelivery
     case ratGuardian
     case oxGuardian
     case tigerGuardian
     case rabbitGuardian
     case dragonGuardian
+    case snakeGuardian
+    case horseGuardian
 
     var id: String { rawValue }
 
@@ -51,7 +54,8 @@ enum GameRule: String, CaseIterable, Identifiable {
         case .vaultLock: String(localized: "Vault Lock")
         case .chocolate: String(localized: "Chocolate")
         case .giftDelivery: String(localized: "Gift Delivery")
-        case .ratGuardian, .oxGuardian, .tigerGuardian, .rabbitGuardian, .dragonGuardian: guardian!.title
+        case .stationDelivery: String(localized: "Station Delivery")
+        case .ratGuardian, .oxGuardian, .tigerGuardian, .rabbitGuardian, .dragonGuardian, .snakeGuardian, .horseGuardian: guardian!.title
         }
     }
 
@@ -74,7 +78,8 @@ enum GameRule: String, CaseIterable, Identifiable {
         case .vaultLock: String(localized: "A vault lock needs three matches beside it: vault, double lock, lock, then open.")
         case .chocolate: String(localized: "Match beside chocolate to clear it. Any chocolate left can spread to one neighboring unprotected tile after each move.")
         case .giftDelivery: String(localized: "Clear tiles beneath gifts to help them reach a marked exit on the board's bottom row. A higher ledge is not an exit. Blasts and the Hammer can also collect gifts directly.")
-        case .ratGuardian, .oxGuardian, .tigerGuardian, .rabbitGuardian, .dragonGuardian: guardian!.instructions
+        case .stationDelivery: String(localized: "Guide each marked gift to the bottom station with the same symbol. Blasts clear the route and leave the gift on the board.")
+        case .ratGuardian, .oxGuardian, .tigerGuardian, .rabbitGuardian, .dragonGuardian, .snakeGuardian, .horseGuardian: guardian!.instructions
         }
     }
 
@@ -85,6 +90,8 @@ enum GameRule: String, CaseIterable, Identifiable {
         case .tigerGuardian: .tiger
         case .rabbitGuardian: .rabbit
         case .dragonGuardian: .dragon
+        case .snakeGuardian: .snake
+        case .horseGuardian: .horse
         default: nil
         }
     }
@@ -109,8 +116,11 @@ enum GameRule: String, CaseIterable, Identifiable {
         case .powerUpGoals:
             let target = data.levelGoal.levelTarget
             return [target.lightningCombos, target.fiveCombos, target.enhancedCombos].contains { ($0 ?? 0) > 0 }
-        case .giftDelivery: return has(.ingredient) || (data.levelGoal.levelTarget.ingredient ?? 0) > 0
-        case .ratGuardian, .oxGuardian, .tigerGuardian, .rabbitGuardian, .dragonGuardian: return data.boss?.kind == guardian
+        case .giftDelivery:
+            let gifts = data.tiles.joined().filter { $0 == Tile.TileType.ingredient.rawValue }.count
+            return gifts > (data.stationGifts?.count ?? 0) || (data.levelGoal.levelTarget.ingredient ?? 0) > 0
+        case .stationDelivery: return data.stationGifts?.isEmpty == false
+        case .ratGuardian, .oxGuardian, .tigerGuardian, .rabbitGuardian, .dragonGuardian, .snakeGuardian, .horseGuardian: return data.boss?.kind == guardian
         case .goals, .swapMatch, .combos, .cascade: return false
         }
     }

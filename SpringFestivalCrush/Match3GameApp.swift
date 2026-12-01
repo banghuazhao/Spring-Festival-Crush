@@ -51,6 +51,7 @@ struct Match3GameApp: App {
                             if !PremiumStore.shared.isPremium,
                                ad.appHasEnterBackgroundBefore,
                                gameModel.gameState == .notStart,
+                               !gameModel.isWorkshopPresented,
                                !ToolRewardAdManager.shared.isPresenting {
                                 ad.tryToPresentAd()
                             }

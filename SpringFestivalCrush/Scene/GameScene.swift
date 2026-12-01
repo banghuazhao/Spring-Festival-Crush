@@ -36,6 +36,7 @@ class GameScene: SKScene {
     var swipeFromSymbol: Symbol?
     var swipeLevel: Level?
     var boardTouchID: ObjectIdentifier?
+    var boardTouchGesture: BoardTouchGesture?
     var boardInputGeneration: UInt = 0
     var boardSwapDispatchPending = false
     var pendingBlastPreview: BlastPreviewCandidate?
@@ -195,6 +196,7 @@ class GameScene: SKScene {
     }
 
     func setupBgMusic() {
+        guard gameModel.workshopPractice == nil else { return }
         let scene = FestivalSoundtrack.scene(for: gameModel.zodiac?.zodiacType)
         Task { await BackgroundMusicManager.shared.play(scene) }
     }
@@ -278,6 +280,7 @@ class GameScene: SKScene {
         let sprite = symbol.createSpriteNode(zodiac: gameModel.zodiac)
         configureAmbientMotion(sprite)
         sprite.size = gameModel.tileSize
+        addStationBadge(to: sprite, for: symbol)
         sprite.position = pointFor(column: symbol.column, row: symbol.row)
         symbolsLayer.addChild(sprite)
         symbol.sprite = sprite
@@ -334,6 +337,7 @@ class GameScene: SKScene {
         let (success, column, row) = convertPoint(location)
         if success, beginBoardTouch(column: column, row: row) {
             boardTouchID = ObjectIdentifier(touch)
+            boardTouchGesture = BoardTouchGesture(origin: location, startedAt: touch.timestamp)
         }
     }
 
@@ -341,14 +345,16 @@ class GameScene: SKScene {
         guard let touch = touches.first(where: { ObjectIdentifier($0) == boardTouchID }) else { return }
         let location = touch.location(in: symbolsLayer)
         let (success, column, row) = convertPoint(location)
-        moveBoardTouch(column: success ? column : nil, row: success ? row : nil)
+        let requestsPreview = boardTouchGesture?.requestsPreview(at: location, timestamp: touch.timestamp) ?? false
+        moveBoardTouch(column: success ? column : nil, row: success ? row : nil, requestsPreview: requestsPreview)
     }
 
     override func touchesEnded(_ touches: Set<UITouch>, with event: UIEvent?) {
         guard let touch = touches.first(where: { ObjectIdentifier($0) == boardTouchID }) else { return }
         let location = touch.location(in: symbolsLayer)
         let (success, column, row) = convertPoint(location)
-        endBoardTouch(column: success ? column : nil, row: success ? row : nil)
+        let requestsPreview = boardTouchGesture?.requestsPreview(at: location, timestamp: touch.timestamp) ?? false
+        endBoardTouch(column: success ? column : nil, row: success ? row : nil, requestsPreview: requestsPreview)
     }
 
     override func touchesCancelled(_ touches: Set<UITouch>, with event: UIEvent?) {
@@ -661,13 +667,16 @@ class GameScene: SKScene {
             marker.lineWidth = 2
             marker.zPosition = 10
             overlayLayer.addChild(marker)
-        } else if let boss = gameModel.level.boss, boss.health > 0, [.rabbit, .dragon].contains(boss.configuration.kind) {
-            // The column the Jade Rabbit hops into, or the Dragon breathes down, next.
-            let laneTint: UIColor = boss.configuration.kind == .rabbit ? .systemPink
-                : (boss.nextBreathIsFrost ? .cyan : UIColor(hex: 0xFFC947))
+        } else if let boss = gameModel.level.boss, boss.health > 0, let column = highlightedBossColumn(boss) {
+            let laneTint: UIColor = switch boss.configuration.kind {
+            case .snake: UIColor(hex: 0x3FAE8A)
+            case .dragon: boss.nextBreathIsFrost ? .cyan : UIColor(hex: 0xFFC947)
+            case .horse: UIColor(hex: 0xFFE4A3)
+            default: .systemPink
+            }
             let marker = SKShapeNode(rectOf: CGSize(width: gameModel.tileSize.width - 2, height: gameModel.tileSize.height * CGFloat(gameModel.numRows)), cornerRadius: 5)
             marker.name = "bossThreat"
-            marker.position = CGPoint(x: gameModel.tileSize.width * (CGFloat(boss.nextAttackLane % gameModel.numColumns) + 0.5),
+            marker.position = CGPoint(x: gameModel.tileSize.width * (CGFloat(column) + 0.5),
                                       y: gameModel.tileSize.height * CGFloat(gameModel.numRows) / 2)
             marker.strokeColor = boss.movesUntilAttack == 1 ? .systemOrange : laneTint
             marker.fillColor = laneTint.withAlphaComponent(0.08)
@@ -675,6 +684,7 @@ class GameScene: SKScene {
             marker.zPosition = 10
             overlayLayer.addChild(marker)
         }
+        if !gameModel.level.deliveryStations.isEmpty { refreshDeliveryExits() }
         for column in 0 ..< gameModel.numColumns {
             for row in 0 ..< gameModel.numRows {
                 let jellyCount = gameModel.level.tileAt(column: column, row: row)?.jellyCount ?? 0
@@ -696,6 +706,14 @@ class GameScene: SKScene {
                     }
                 }
             }
+        }
+    }
+
+    private func highlightedBossColumn(_ boss: BossEncounter) -> Int? {
+        switch boss.configuration.kind {
+        case .rabbit, .dragon, .snake: boss.nextAttackLane % gameModel.numColumns
+        case .horse: boss.chargeInterrupted ? nil : boss.nextStationColumn
+        default: nil
         }
     }
 

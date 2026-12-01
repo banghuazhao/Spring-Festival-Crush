@@ -1,0 +1,27 @@
+{
+  "tiles": [
+    [1, 1, 1, 1, 1],
+    [1, 1, 5, 9, 1],
+    [1, 1, 1, 1, 1],
+    [1, 5, 1, 1, 1],
+    [1, 1, 1, 1, 1]
+  ],
+  "moves": 10,
+  "levelGoal": {
+    "firstStarScore": 1500,
+    "secondStarScore": 3700,
+    "thirdStarScore": 4200,
+    "levelTarget": {
+      "lightningCombos": 2
+    }
+  },
+  "difficulty": 5,
+  "possibleSymbols": ["firecracker", "redPocket", "lantern", "zodiac"],
+  "mechanicHint": "Use the two Lightning tiles to turn and finish one short delivery.",
+  "deliveryStations": [
+    {"kind": "cloud", "column": 2}
+  ],
+  "stationGifts": [
+    {"kind": "cloud", "column": 3, "row": 1}
+  ]
+}

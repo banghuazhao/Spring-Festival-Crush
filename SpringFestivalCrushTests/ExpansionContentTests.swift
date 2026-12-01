@@ -126,7 +126,7 @@ final class ExpansionContentTests: XCTestCase {
     }
 
     func testPreplacedEnhancedTilesMatchTheNewBoardsColorPalettes() throws {
-        for chapter in ["Rat", "Ox", "Tiger", "Rabbit", "Dragon"] {
+        for chapter in ["Rat", "Ox", "Tiger", "Rabbit", "Dragon", "Snake"] {
             for number in 16...17 {
                 let name = "\(chapter)_Level_\(number)"
                 let data = try XCTUnwrap(LevelData.loadFrom(file: name))
@@ -143,7 +143,7 @@ final class ExpansionContentTests: XCTestCase {
             "Chocolate",
             "Match beside chocolate to clear it. Any chocolate left can spread to one neighboring unprotected tile after each move.",
             "Power-up blast previews",
-            "Drag a power-up to a neighbor to preview its direct hits. Release to swap, or return to the starting tile to cancel. Chain reactions and falling tiles can extend the effect.",
+            "Hold a tile briefly, then drag to a neighbor to preview direct hits. Release to swap or drag back to cancel. A quick swipe swaps immediately. Chain reactions and falling tiles can extend the effect.",
             "Direct hits · Release to swap; return to start to cancel."
         ]
         for language in ["en", "zh-Hans", "zh-Hant"] {

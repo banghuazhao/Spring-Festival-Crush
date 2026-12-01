@@ -138,6 +138,8 @@ extension GameScene {
         case .tiger: UIColor(hex: 0x9BE8FF)
         case .rabbit: UIColor(hex: 0xF4B6D2)
         case .dragon: UIColor(hex: 0x7FD8E8)
+        case .snake: UIColor(hex: 0x7DCEA0)
+        case .horse: UIColor(hex: 0xFFC178)
         }
         let flash = SKSpriteNode(color: tint, size: CGSize(width: width, height: height))
         flash.position = CGPoint(x: width / 2, y: height / 2)

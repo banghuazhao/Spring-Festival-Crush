@@ -1,0 +1,42 @@
+{
+  "tiles": [
+    [0, 1, 1, 1, 1, 9, 0],
+    [1, 9, 1, 9, 1, 1, 1],
+    [1, 1, 1, 1, 1, 1, 1],
+    [1, 2, 1, 3, 1, 2, 1],
+    [1, 1, 5, 1, 1, 1, 1],
+    [1, 6, 1, 1, 5, 1, 1],
+    [1, 1, 1, 1, 1, 1, 1]
+  ],
+  "moves": 18,
+  "levelGoal": {
+    "firstStarScore": 1500,
+    "secondStarScore": 6100,
+    "thirdStarScore": 8000,
+    "levelTarget": {
+      "lock": 3
+    }
+  },
+  "difficulty": 5,
+  "possibleSymbols": ["firecracker", "redPocket", "dumpling", "lantern", "zodiac"],
+  "mechanicHint": "Route all three festival gifts through the last station gates.",
+  "deliveryStations": [
+    {"kind": "sun", "column": 1},
+    {"kind": "cloud", "column": 3},
+    {"kind": "moon", "column": 5}
+  ],
+  "stationGifts": [
+    {"kind": "sun", "column": 1, "row": 1},
+    {"kind": "cloud", "column": 3, "row": 1},
+    {"kind": "moon", "column": 5, "row": 0}
+  ],
+  "armor": [
+    [0, 0, 0, 0, 0, 0, 0],
+    [0, 0, 0, 0, 0, 0, 0],
+    [0, 0, 0, 1, 0, 0, 0],
+    [0, 0, 0, 0, 0, 0, 0],
+    [0, 0, 0, 0, 0, 1, 0],
+    [0, 0, 0, 0, 0, 0, 0],
+    [0, 0, 0, 0, 0, 0, 0]
+  ]
+}

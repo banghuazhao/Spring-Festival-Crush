@@ -69,6 +69,8 @@ enum ZodiacCollection {
         case .tiger: String(localized: "Snowfang held winter in the bamboo. Your firecrackers woke the spring, and the Tiger bowed to the new year.")
         case .rabbit: String(localized: "The Jade Rabbit locked the garden for fun. Beaten at its own game, it leaves blossoms along your path.")
         case .dragon: String(localized: "Above the clouds, the Dragon tests every traveler. It has calmed its storm and now carries your wishes across the sky.")
+        case .snake: String(localized: "The Jade Snake kept the grotto's paths for itself. Once its vines were cut, it curled up and showed the way through.")
+        case .horse: String(localized: "The Sunrise Horse carried the festival gifts across the meadows. Its golden trail now guides every traveler to the next station.")
         default: nil
         }
     }

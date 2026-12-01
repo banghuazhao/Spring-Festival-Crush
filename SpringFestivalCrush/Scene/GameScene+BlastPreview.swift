@@ -1,6 +1,30 @@
 import SpriteKit
 
 extension GameScene {
+    struct BoardTouchGesture {
+        private static let previewHoldDuration: TimeInterval = 0.25
+        private static let movementTolerance: CGFloat = 6
+
+        private let origin: CGPoint
+        private let startedAt: TimeInterval
+        private var heldBeforeMoving: Bool?
+
+        init(origin: CGPoint, startedAt: TimeInterval) {
+            self.origin = origin
+            self.startedAt = startedAt
+        }
+
+        mutating func requestsPreview(at location: CGPoint, timestamp: TimeInterval) -> Bool {
+            if let heldBeforeMoving { return heldBeforeMoving }
+
+            let displacement = max(abs(location.x - origin.x), abs(location.y - origin.y))
+            // Decide at the first meaningful motion so a slow swipe can still commit normally.
+            let held = timestamp - startedAt >= Self.previewHoldDuration
+            if displacement >= Self.movementTolerance { heldBeforeMoving = held }
+            return held
+        }
+    }
+
     /// Captures board positions as well as identities: Symbol coordinates change during swaps.
     struct BlastPreviewCandidate {
         let level: Level
@@ -56,7 +80,7 @@ extension GameScene {
     }
 
     @discardableResult
-    func moveBoardTouch(column: Int?, row: Int?) -> Task<Void, Never>? {
+    func moveBoardTouch(column: Int?, row: Int?, requestsPreview: Bool = false) -> Task<Void, Never>? {
         guard swipeFromColumn != nil else { return nil }
         guard let level = swipeLevel, let fromColumn = swipeFromColumn, let fromRow = swipeFromRow,
               let fromSymbol = swipeFromSymbol, isLiveOrigin(in: level), !gameModel.hammerModeActive else {
@@ -83,7 +107,7 @@ extension GameScene {
         let involvesPowerUp = fromSymbol.isSpecialPowerUp || fromSymbol.type.isEnhanced
             || toSymbol.isSpecialPowerUp || toSymbol.type.isEnhanced
 
-        if canPreviewBlast, involvesPowerUp {
+        if requestsPreview, canPreviewBlast, involvesPowerUp {
             // Preview only the neighboring cell under the finger, never a distant inferred target.
             guard abs(column - fromColumn) + abs(row - fromRow) == 1 else {
                 clearBlastPreviewCandidate()
@@ -109,8 +133,13 @@ extension GameScene {
     }
 
     @discardableResult
-    func endBoardTouch(column: Int?, row: Int?) -> Task<Void, Never>? {
+    func endBoardTouch(column: Int?, row: Int?, requestsPreview: Bool = false) -> Task<Void, Never>? {
         guard swipeFromColumn != nil else { return nil }
+        // A quick flick can first report its destination in touchesEnded.
+        if pendingBlastPreview == nil, !requestsPreview || !canPreviewBlast,
+           let dispatch = moveBoardTouch(column: column, row: row) {
+            return dispatch
+        }
         guard let candidate = pendingBlastPreview, let column, let row,
               canPreviewBlast, isLiveOrigin(in: candidate.level),
               column == candidate.toColumn, row == candidate.toRow,
@@ -132,6 +161,7 @@ extension GameScene {
         boardInputGeneration &+= 1
         boardSwapDispatchPending = false
         boardTouchID = nil
+        boardTouchGesture = nil
         swipeFromColumn = nil
         swipeFromRow = nil
         swipeFromSymbol = nil

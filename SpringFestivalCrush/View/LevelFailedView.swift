@@ -280,6 +280,7 @@ struct LevelFailedView: View {
         case "lock": String(localized: "locks")
         case "jelly": String(localized: "moon blossoms")
         case "ingredient": String(localized: "gifts to deliver")
+        case "stationDelivery": String(localized: "gifts for matching stations")
         case "lightningCombos": String(localized: "Lightning activations")
         case "fiveCombos": String(localized: "Lucky Five activations")
         case "enhancedCombos": String(localized: "Blast Tile activations")

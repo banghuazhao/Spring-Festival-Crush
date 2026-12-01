@@ -125,6 +125,8 @@ struct Zodiac: Identifiable {
         case .tiger: "TigerTile"
         case .rabbit: "RabbitTile"
         case .dragon: "DragonTile"
+        case .snake: "SnakeTile"
+        case .horse: "HorseTile"
         default: nil
         }
     }
@@ -136,7 +138,7 @@ extension Zodiac {
 
         let gameBackgrounds = [
             "RatBoardBackground", "OxBoardBackground", "TigerBoardBackground", "RabbitBoardBackground",
-            "DragonBoardBackground", "Background", "Background", "Background",
+            "DragonBoardBackground", "SnakeBoardBackground", "HorseBoardBackground", "Background",
             "Background", "Background", "Background", "Background",
         ]
 

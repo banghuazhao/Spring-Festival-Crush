@@ -8,6 +8,7 @@ struct BoardScoutingLayout: Equatable {
         let iceLayers: Int
         let armorLayers: Int
         let blossomLayers: Int
+        let stationGift: DeliveryStationKind?
     }
 
     let columns: Int
@@ -15,11 +16,15 @@ struct BoardScoutingLayout: Equatable {
     /// Author order, from the top-left across each row.
     let cells: [Cell]
     let exitColumns: Set<Int>
+    let stations: [Int: DeliveryStationKind]
 
     init?(data: LevelData) {
         guard data.hasValidLayout, let columns = data.tiles.first?.count else { return nil }
         self.columns = columns
         rows = data.tiles.count
+        let gifts = Dictionary(uniqueKeysWithValues: (data.stationGifts ?? []).map { gift in
+            (gift.row * columns + gift.column, gift.kind)
+        })
         cells = data.tiles.enumerated().flatMap { authoredRow, values in
             values.enumerated().map { column, value in
                 let kind = Tile.TileType(rawValue: value) ?? .normal
@@ -29,11 +34,13 @@ struct BoardScoutingLayout: Equatable {
                             // The engine applies authored ice/armor only to ordinary random tiles.
                             iceLayers: randomTile ? max(0, data.ice?[authoredRow][column] ?? 0) : 0,
                             armorLayers: randomTile ? max(0, data.armor?[authoredRow][column] ?? 0) : 0,
-                            blossomLayers: playable ? max(0, data.jelly?[authoredRow][column] ?? 0) : 0)
+                            blossomLayers: playable ? max(0, data.jelly?[authoredRow][column] ?? 0) : 0,
+                            stationGift: gifts[authoredRow * columns + column])
             }
         }
         exitColumns = (data.levelGoal.levelTarget.ingredient ?? 0) > 0
             ? Set(cells.filter { $0.row == 0 && $0.kind != .empty }.map(\.column)) : []
+        stations = Dictionary(uniqueKeysWithValues: (data.deliveryStations ?? []).map { ($0.column, $0.kind) })
     }
 
     func cell(column: Int, row: Int) -> Cell? {

@@ -8,6 +8,7 @@ struct BossEvent: Equatable, Identifiable {
         /// One move before the guardian's raid: the avatar winds up.
         case windUp
         case attack
+        case intercepted
         case defeated
     }
 
@@ -23,6 +24,8 @@ extension BossConfiguration.Kind {
         case .tiger: "🐯"
         case .rabbit: "🐰"
         case .dragon: "🐲"
+        case .snake: "🐍"
+        case .horse: "🐴"
         }
     }
 
@@ -49,6 +52,15 @@ extension BossConfiguration.Kind {
         case (.dragon, .attack): String(localized: "Feel the sky's breath!")
         case (.dragon, .hit): String(localized: "Roar! My pearl!")
         case (.dragon, .defeated): String(localized: "Ride the clouds, traveler.")
+        case (.snake, .windUp): String(localized: "The path is closing…")
+        case (.snake, .attack): String(localized: "Slither!")
+        case (.snake, .hit): String(localized: "Hiss! My vines!")
+        case (.snake, .defeated): String(localized: "The grotto is yours…")
+        case (.horse, .windUp): String(localized: "Charging for the next station!")
+        case (.horse, .attack): String(localized: "Make way for the Sunrise Horse!")
+        case (.horse, .hit): String(localized: "That was a swift delivery!")
+        case (.horse, .defeated): String(localized: "Ride onward, courier!")
+        case (_, .intercepted): String(localized: "You stopped the charge!")
         }
     }
 }

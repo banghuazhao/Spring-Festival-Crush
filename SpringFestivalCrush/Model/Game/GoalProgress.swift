@@ -20,6 +20,8 @@ struct GoalProgress {
                 case "lightningCombos": symbol.type == .lightning
                 case "fiveCombos": symbol.type == .five
                 case "enhancedCombos": symbol.type.isEnhanced
+                case "stationDelivery": symbol.deliveryStation != nil
+                case "ingredient": symbol.type == .ingredient && symbol.deliveryStation == nil
                 default: symbol.collectionType.spriteName == target.id
                 }
             } ?? sources.first

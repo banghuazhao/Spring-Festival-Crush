@@ -191,6 +191,43 @@ final class DeliveryTeachingTests: XCTestCase {
         XCTAssertTrue(scene.deliveryExitLayer.children.isEmpty)
     }
 
+    func testHorseStationsMarkOnlyTheirColumnsAndTrackTheGuardianCheckpoint() async throws {
+        let size = CGSize(width: 320, height: 568)
+        let (game, scene, view) = try await makeNativeScene(zodiacIndex: ChineseZodiac.horse.rawValue,
+                                                           levelNumber: 15, size: size)
+        let level = try XCTUnwrap(game.level)
+        let checkpoint = try XCTUnwrap(level.boss?.nextStationColumn)
+        game.invokeCommand?(.refreshOverlays)
+        XCTAssertEqual(scene.deliveryExitLayer.children.count, level.deliveryStations.count)
+        for column in level.deliveryStations.keys {
+            let marker = try XCTUnwrap(scene.deliveryExitLayer.childNode(withName: "delivery-station-\(column)") as? SKShapeNode)
+            XCTAssertEqual(marker.position.x, scene.pointFor(column: column, row: 0).x, accuracy: 0.001)
+            XCTAssertEqual(marker.lineWidth, column == checkpoint ? 2.5 : 1.5, accuracy: 0.001)
+            XCTAssertFalse(marker.children.isEmpty)
+            let bottom = scene.convert(CGPoint(x: marker.position.x, y: marker.frame.minY), from: scene.deliveryExitLayer)
+            XCTAssertGreaterThan(bottom.y, -size.height / 2 + 120)
+        }
+        for row in 0..<level.numRows {
+            for column in 0..<level.numColumns {
+                guard let symbol = level.symbol(atColumn: column, row: row), symbol.deliveryStation != nil else { continue }
+                XCTAssertNotNil(symbol.sprite?.childNode(withName: "station-gift-badge"))
+            }
+        }
+        XCTAssertNotNil(scene.overlayLayer.childNode(withName: "bossThreat"))
+        let texture = try XCTUnwrap(view.texture(from: scene,
+            crop: CGRect(x: -size.width / 2, y: -size.height / 2, width: size.width, height: size.height)))
+        let attachment = XCTAttachment(image: UIImage(cgImage: texture.cgImage()))
+        attachment.name = "Sunrise-Horse-stations-small-phone"
+        attachment.lifetime = .keepAlways
+        add(attachment)
+
+        level.boss?.receiveStationDelivery(at: checkpoint)
+        game.invokeCommand?(.refreshOverlays)
+        XCTAssertNil(scene.overlayLayer.childNode(withName: "bossThreat"))
+        let stopped = try XCTUnwrap(scene.deliveryExitLayer.childNode(withName: "delivery-station-\(checkpoint)") as? SKShapeNode)
+        XCTAssertEqual(stopped.lineWidth, 1.5, accuracy: 0.001)
+    }
+
     func testNewTeachingAndGoalNamesAreLocalizedInAllThreeLanguages() throws {
         for language in ["en", "zh-Hans", "zh-Hant"] {
             let path = try XCTUnwrap(Bundle.main.path(forResource: "Localizable", ofType: "strings",

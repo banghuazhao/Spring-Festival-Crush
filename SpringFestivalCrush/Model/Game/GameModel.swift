@@ -175,6 +175,9 @@ class GameModel: ObservableObject {
     @AppStorage("lifetimeLevelWins") private(set) var lifetimeLevelWins = 0
 
     @Published var shouldPresentGame: Bool = false
+    var isWorkshopPresented = false
+    private(set) var workshopPractice: PowerUpPractice?
+    private var activatedWorkshopCombination: PowerUpCombination?
     #if DEBUG
     @Published var shouldPresentDebugDemo: Bool = false
     private var debugDemoFilename: String?
@@ -323,7 +326,9 @@ class GameModel: ObservableObject {
         // Let the board be the focal point, while reserving room for the HUD/dock.
         let size: CGFloat = Constants.isIPhone ? 48 : 64
         let playgroundWidth = screenSize.width - 20 * 2
-        let playgroundHeight = max(120, screenSize.height - (level.boss == nil ? 360 : 390))
+        let hudReserve: CGFloat = level.boss == nil ? 360 : 390
+        let stationReserve: CGFloat = level.boss != nil && !level.deliveryStations.isEmpty ? 32 : 0
+        let playgroundHeight = max(120, screenSize.height - hudReserve - stationReserve)
         let minSymbolWidth = playgroundWidth / CGFloat(numColumns)
         let minSymbolHeight = playgroundHeight / CGFloat(numRows)
         let minSymbolSize = min(minSymbolWidth, minSymbolHeight)
@@ -343,6 +348,17 @@ class GameModel: ObservableObject {
         currentLevel = selectedLevel
         level = Level(filename: "\(zodiac.zodiacType.name)_Level_\(selectedLevel)")
         currentLevelRecord = currentZodiacRecord?.levelRecords.first { $0.number == selectedLevel }
+    }
+
+    func prepareWorkshop(_ practice: PowerUpPractice) {
+        attemptID = UUID()
+        workshopPractice = practice
+        activatedWorkshopCombination = nil
+        resetBoostersForNewAttempt()
+        zodiac = Zodiac.all[ChineseZodiac.rat.rawValue]
+        currentLevel = -1
+        level = practice.makeLevel()
+        gameState = .loading
     }
 
     /// Extra moves and targeting are per-attempt; earned tool inventory carries over.
@@ -411,7 +427,7 @@ class GameModel: ObservableObject {
         initialGoalPieces = remainingGoalPieces
         invokeCommand?(.setupLayers)
         invokeCommand?(.setupTiles)
-        let newSymbols = level.shuffle()
+        let newSymbols = workshopPractice.map { level.dealWorkshopOpening($0) } ?? level.shuffle()
         await invokeCommandAsync?(.setupSymbols(newSymbols))
         guard isCurrentAttempt(attempt) else { return }
         await invokeCommandAsync?(.onGameBegin)
@@ -443,7 +459,13 @@ class GameModel: ObservableObject {
     func useHammer(atColumn column: Int, row: Int) async {
         guard gameState == .inProgress, !isResolvingBoard,
               hammerModeActive, canUseHammer else { return }
-        guard let chain = level.useHammer(atColumn: column, row: row) else { return }
+        guard let chain = level.useHammer(atColumn: column, row: row) else {
+            if (0..<level.numColumns).contains(column), (0..<level.numRows).contains(row),
+               level.symbol(atColumn: column, row: row)?.deliveryStation != nil {
+                toolNotice = String(localized: "Guide marked gifts to their matching station.")
+            }
+            return
+        }
         let attempt = attemptID
         isResolvingBoard = true
         defer { if isCurrentAttempt(attempt) { isResolvingBoard = false } }
@@ -539,7 +561,10 @@ class GameModel: ObservableObject {
     }
 
     private func hasGameWin() -> Bool {
-        level.doesReachLevelTarget()
+        if case let .recipe(combination) = workshopPractice {
+            return activatedWorkshopCombination == combination
+        }
+        return level.doesReachLevelTarget()
     }
 
     @MainActor
@@ -550,6 +575,12 @@ class GameModel: ObservableObject {
         // async chain was still in flight (e.g. mid match-cascade animation), it would
         // otherwise run a second time — double-awarding coins or double-deducting a life.
         guard gameState == .inProgress else { return }
+        if workshopPractice != nil {
+            invokeCommand?(.setUserInteraction(false))
+            gameState = .win
+            HapticManager.levelWin()
+            return
+        }
         let attempt = attemptID
         gameState = .finishing
         invokeCommand?(.setUserInteraction(false))
@@ -637,7 +668,7 @@ class GameModel: ObservableObject {
     @MainActor
     private func handleGameLose(reason: LoseReason = .outOfMoves, deferredBossAdvance: Bool = false) async {
         guard gameState == .inProgress else { return }
-        if let offer = ContinueOffer.make(
+        if workshopPractice == nil, let offer = ContinueOffer.make(
             reason: reason, continuesUsed: continuesUsed,
             movesLeft: movesLeft, secondsLeft: secondsLeft,
             piecesRemaining: remainingGoalPieces, progress: goalProgress,
@@ -670,7 +701,7 @@ class GameModel: ObservableObject {
         continueOffer = nil
         deferredBossAdvance = false
         gameState = .lose
-        loseLifeOnFailure()
+        if workshopPractice == nil { loseLifeOnFailure() }
         HapticManager.levelLose()
     }
 
@@ -738,6 +769,10 @@ class GameModel: ObservableObject {
         continueOffer = nil
         // Clear temporary extra moves and armed targeting, but retain tool inventory.
         resetBoostersForNewAttempt()
+        if workshopPractice != nil {
+            workshopPractice = nil
+            return
+        }
         shouldPresentGame = false
         #if DEBUG
         let backToJourney = shouldPresentDebugDemo
@@ -776,6 +811,9 @@ class GameModel: ObservableObject {
             guard isCurrentAttempt(attempt) else { return }
             invokeCommand?(.setUserInteraction(false))
             if let powerUpChains = level.tryActivateSpecialSwap(swap) {
+                if workshopPractice != nil {
+                    activatedWorkshopCombination = powerUpChains.compactMap(\.combination).first
+                }
                 await handleMatches(for: powerUpChains)
                 guard isCurrentAttempt(attempt) else { return }
             }
@@ -796,12 +834,16 @@ class GameModel: ObservableObject {
         if let lockChain = level.resolveBlockers() {
             chains.insert(lockChain)
         }
-        if chains.count == 0 {
-            await beginNextTurn()
-            return
+        if chains.isEmpty {
+            // A Ruyi Swap can put a parcel on its station without triggering a match.
+            guard level.hasStationDeliveryAtBottom else {
+                await beginNextTurn()
+                return
+            }
+            await settleGiftsAndRefill()
+        } else {
+            await handleMatches(for: chains)
         }
-
-        await handleMatches(for: chains)
         guard isCurrentAttempt(attempt) else { return }
 
         await handleRemoveAndMatches()
@@ -846,12 +888,21 @@ class GameModel: ObservableObject {
         await invokeCommandAsync?(.onFallingSymbols(columns))
         guard isCurrentAttempt(attempt) else { return }
 
+        await settleGiftsAndRefill()
+    }
+
+    private func settleGiftsAndRefill() async {
+        let attempt = attemptID
         // Exit collection opens new holes. Settle again before refilling so stacked
         // gifts can leave in the same turn and no empty bottom cells are stranded.
         while true {
             let goalsBeforeIngredients = createLevelTargetDatas()
+            let beforeDelivery = level.boss
             let collectedIngredients = level.collectIngredientsAtBottom()
             guard !collectedIngredients.isEmpty else { break }
+            if let beforeDelivery, let afterDelivery = level.boss, afterDelivery.health < beforeDelivery.health {
+                publishStationDeliveryHit(before: beforeDelivery, after: afterDelivery)
+            }
             score += Self.ingredientCollectedScore * collectedIngredients.count
             invokeCommand?(.onGoalProgress(GoalProgress.changes(
                 before: goalsBeforeIngredients, after: createLevelTargetDatas(), symbols: collectedIngredients
@@ -870,6 +921,18 @@ class GameModel: ObservableObject {
     }
 
     private static let ingredientCollectedScore = 50
+
+    private func publishStationDeliveryHit(before: BossEncounter, after: BossEncounter) {
+        bossStatus = after
+        if after.health == 0 {
+            bossEvent = BossEvent(kind: .defeated)
+        } else if !before.chargeInterrupted, after.chargeInterrupted {
+            bossEvent = BossEvent(kind: .intercepted)
+        } else {
+            bossEvent = BossEvent(kind: .hit(before.health - after.health))
+        }
+        invokeCommand?(.onBossHit(before.health - after.health))
+    }
 
     func updateScores(from chains: Set<Chain>) {
         for chain in chains {
@@ -908,7 +971,7 @@ class GameModel: ObservableObject {
             if attacked, let kind = level.boss?.configuration.kind {
                 bossEvent = BossEvent(kind: .attack)
                 invokeCommand?(.onBossAttack(kind))
-            } else if level.boss?.movesUntilAttack == 1 {
+            } else if let boss = level.boss, boss.movesUntilAttack == 1, !boss.chargeInterrupted {
                 bossEvent = BossEvent(kind: .windUp)
             }
         }
@@ -971,13 +1034,25 @@ class GameModel: ObservableObject {
     func suggestedIdleSwap() -> Swap? {
         guard gameState == .inProgress, !isResolvingBoard,
               !hammerModeActive, !swapModeActive, !isTutorialHintActive else { return nil }
-        return level?.goalAwareHintSwap()
+        return suggestedBoardSwap()
+    }
+
+    func suggestedBoardSwap() -> Swap? {
+        guard let level else { return nil }
+        if let workshopPractice {
+            return workshopPractice.suggestedSwap(on: level, movesLeft: movesLeft)
+        }
+        return level.goalAwareHintSwap()
     }
 
     @MainActor
     func onTapRestartLevel() async {
-        guard gameState == .inProgress else { return }
-        if currentLevel >= 1 {
+        if let workshopPractice {
+            guard gameState == .inProgress || gameState == .win || gameState == .lose else { return }
+            prepareWorkshop(workshopPractice)
+        } else if gameState != .inProgress {
+            return
+        } else if currentLevel >= 1 {
             resetBoostersForNewAttempt()
             selectLevel(currentLevel)
         } else {

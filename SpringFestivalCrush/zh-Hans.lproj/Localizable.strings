@@ -468,7 +468,7 @@
 
 /* Gameplay expansion */
 "Power-up blast previews" = "道具爆破预览";
-"Drag a power-up to a neighbor to preview its direct hits. Release to swap, or return to the starting tile to cancel. Chain reactions and falling tiles can extend the effect." = "将道具拖到相邻格，预览直接命中的范围。松手交换，或拖回起点取消。连锁反应和掉落的方块可能扩大效果。";
+"Hold a tile briefly, then drag to a neighbor to preview direct hits. Release to swap or drag back to cancel. A quick swipe swaps immediately. Chain reactions and falling tiles can extend the effect." = "按住方块片刻，再拖向相邻格，即可预览直接命中的范围。松手交换，拖回起点即可取消。快速滑动会立即交换。连锁反应和掉落的方块可能扩大效果。";
 "Direct hits · Release to swap; return to start to cancel." = "直接命中 · 松手交换，拖回起点取消。";
 
 /* Power-up activation goals and gift delivery */
@@ -618,6 +618,16 @@
 "Roar! My pearl!" = "吼！我的龙珠！";
 "Ride the clouds, traveler." = "乘云而去吧，旅人。";
 "Match Dragon tiles or activate power-ups to damage the Dragon." = "消除龙方块或触发道具，对云龙造成伤害。";
+"🐍 Jade Snake" = "🐍 玉蛇";
+"Clear Snake tiles for 1 damage and cut a vine for 2. Every 3 moves the vines slither one step and a new vine grows in the marked column. A vine left beside an open match can spread." = "消除蛇方块造成 1 点伤害，切断藤蔓造成 2 点伤害。玉蛇每 3 步会让藤蔓向一侧游动一格，并在标记的列长出一根新藤。留在空位旁的藤蔓还会蔓延。";
+"Snake tiles + vines · slithers left, column %lld grows in %lld moves" = "蛇方块 + 藤蔓 · 向左游动，第 %lld 列将在 %lld 步后生长";
+"Snake tiles + vines · slithers right, column %lld grows in %lld moves" = "蛇方块 + 藤蔓 · 向右游动，第 %lld 列将在 %lld 步后生长";
+"The path is closing…" = "小路正在合拢……";
+"Slither!" = "游过来了！";
+"Hiss! My vines!" = "嘶！我的藤蔓！";
+"The grotto is yours…" = "石窟归你了……";
+"Match Snake tiles or cut the vines beside them to damage the Snake." = "消除蛇方块，或切断旁边的藤蔓，对玉蛇造成伤害。";
+"The Jade Snake kept the grotto's paths for itself. Once its vines were cut, it curled up and showed the way through." = "玉蛇曾把石窟的路据为己有。藤蔓被切断后，它蜷起身子，为你让出了路。";
 "Premium is not available right now." = "高级版暂时无法购买。";
 "Could not reach the App Store. Please try again." = "无法连接 App Store，请重试。";
 "The purchase could not be verified." = "无法验证此次购买。";
@@ -662,3 +672,40 @@
 "Snowfang held winter in the bamboo. Your firecrackers woke the spring, and the Tiger bowed to the new year." = "雪牙虎将寒冬困在竹林。你的爆竹唤醒春天，猛虎也向新年低头。";
 "The Jade Rabbit locked the garden for fun. Beaten at its own game, it leaves blossoms along your path." = "玉兔一时兴起锁住了花园。被你破解后，它在你的路上撒满花瓣。";
 "Above the clouds, the Dragon tests every traveler. It has calmed its storm and now carries your wishes across the sky." = "云端之上，神龙考验着每位旅人。如今它平息风暴，载着你的心愿飞越长空。";
+
+// Power-Up Workshop
+"Power-Up Workshop" = "特效工坊";
+"Try it" = "试一试";
+"Practice %@" = "练习 %@";
+"Lightning challenge" = "闪电挑战";
+"Practice complete" = "练习完成";
+"Back to recipes" = "返回组合指南";
+"Moves left" = "剩余步数";
+
+"Swap the two power-ups in the middle to try the recipe." = "交换中间的两个特效方块，试试这个组合。";
+"Make a T-shaped match to create Lightning. Then swap Lightning up to blast both locks." = "组成 T 形配对来生成闪电。然后向上交换闪电，炸开两把锁。";
+
+// Horse station deliveries and guardian
+"Sun" = "太阳";
+"Moon" = "月亮";
+"Cloud" = "云朵";
+"Gift for the %@ station" = "送往%@驿站的礼物";
+"%@ delivery station" = "%@送礼驿站";
+"Charge checkpoint" = "冲锋驿站";
+"Gifts: %lld. Delivery stations: %lld." = "礼物：%lld。送礼驿站：%lld。";
+"Station Delivery" = "驿站送礼";
+"Guide each marked gift to the bottom station with the same symbol. Blasts clear the route and leave the gift on the board." = "把带标记的礼物送到棋盘底部标记相同的驿站。爆炸可以清出道路，礼物会留在棋盘上。";
+"Guide marked gifts to their matching station." = "把带标记的礼物送到对应的驿站。";
+"gifts for matching stations" = "待送往对应驿站的礼物";
+"Clear below the marked gifts and guide each one to the station with its symbol." = "清除带标记礼物下方的方块，把它们分别送到标记相同的驿站。";
+"Match Horse tiles and deliver gifts to the highlighted checkpoint to stop the charge." = "配对骏马方块，并把礼物送到高亮的驿站来阻止冲锋。";
+"🐴 Sunrise Horse" = "🐴 日晖骏马";
+"Clear Horse tiles for 1 damage. Deliver a gift to its matching station for 12. Delivery to the marked checkpoint deals 10 extra damage and stops the next charge. Every 3 moves, an uninterrupted charge locks up to two tiles." = "每清除一个骏马方块造成 1 点伤害。把礼物送到对应驿站造成 12 点伤害。送达高亮驿站会额外造成 10 点伤害，并阻止下一次冲锋。每 3 步冲锋一次，成功冲锋最多锁住 2 个方块。";
+"Checkpoint column %lld · charge in %lld moves" = "驿站在第 %lld 列 · %lld 步后冲锋";
+"Charge stopped · next checkpoint in %lld moves" = "冲锋已被阻止 · %lld 步后更换驿站";
+"Charging for the next station!" = "我要冲向下一座驿站！";
+"Make way for the Sunrise Horse!" = "日晖骏马来了，快让路！";
+"That was a swift delivery!" = "送得真快！";
+"Ride onward, courier!" = "快递使者，继续前进吧！";
+"You stopped the charge!" = "你阻止了冲锋！";
+"The Sunrise Horse carried the festival gifts across the meadows. Its golden trail now guides every traveler to the next station." = "日晖骏马驮着新春礼物穿过草原。如今，它留下的金色足迹指引旅人前往下一座驿站。";

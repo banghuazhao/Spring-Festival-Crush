@@ -120,7 +120,6 @@
   ],
   "snow": false,
   "mechanicHint": "The Cloud Dragon descends. Match Dragon tiles and fire power-ups.",
-  "bgMusic": "glitter-blast.mp3",
   "boss": {
     "kind": "dragon",
     "health": 80

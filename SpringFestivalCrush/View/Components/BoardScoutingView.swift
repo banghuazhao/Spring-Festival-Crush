@@ -64,7 +64,9 @@ struct BoardScoutingView: View {
         if layout.powerUpCount > 0 {
             summary = summary + separator + Text("Pre-placed power-ups: \(layout.powerUpCount).")
         }
-        if layout.giftCount > 0 || !layout.exitColumns.isEmpty {
+        if !layout.stations.isEmpty {
+            summary = summary + separator + Text("Gifts: \(layout.giftCount). Delivery stations: \(layout.stations.count).")
+        } else if layout.giftCount > 0 || !layout.exitColumns.isEmpty {
             summary = summary + separator + Text("Gifts: \(layout.giftCount). Bottom-row exits: \(layout.exitColumns.count).")
         }
         return summary

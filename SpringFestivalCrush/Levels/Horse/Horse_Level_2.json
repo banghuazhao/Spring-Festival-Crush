@@ -1,0 +1,29 @@
+{
+  "tiles": [
+    [0, 1, 1, 1, 1, 1, 0],
+    [1, 9, 1, 1, 1, 9, 1],
+    [1, 1, 1, 1, 1, 1, 1],
+    [1, 1, 1, 1, 1, 1, 1],
+    [1, 1, 5, 1, 1, 1, 1],
+    [1, 1, 1, 1, 5, 1, 1],
+    [1, 1, 1, 1, 1, 1, 1]
+  ],
+  "moves": 14,
+  "levelGoal": {
+    "firstStarScore": 1100,
+    "secondStarScore": 5700,
+    "thirdStarScore": 6100,
+    "levelTarget": {}
+  },
+  "difficulty": 1,
+  "possibleSymbols": ["firecracker", "redPocket", "dumpling", "lantern", "zodiac"],
+  "mechanicHint": "Deliver the Sun and Moon Gifts to their matching stations.",
+  "deliveryStations": [
+    {"kind": "sun", "column": 1},
+    {"kind": "moon", "column": 5}
+  ],
+  "stationGifts": [
+    {"kind": "sun", "column": 1, "row": 1},
+    {"kind": "moon", "column": 5, "row": 1}
+  ]
+}
