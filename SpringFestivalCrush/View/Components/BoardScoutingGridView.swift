@@ -5,9 +5,10 @@ struct BoardScoutingGridView: View {
     let layout: BoardScoutingLayout
     private let spacingFraction: CGFloat = 0.08
     private var widthUnits: CGFloat { CGFloat(layout.columns) + CGFloat(layout.columns - 1) * spacingFraction }
+    private var showsExitRow: Bool { !layout.exitColumns.isEmpty || !layout.stations.isEmpty }
     private var heightUnits: CGFloat {
         CGFloat(layout.rows) + CGFloat(layout.rows - 1) * spacingFraction
-            + (layout.exitColumns.isEmpty ? 0 : spacingFraction + 0.45)
+            + (showsExitRow ? spacingFraction + 0.45 : 0)
     }
 
     var body: some View {
@@ -28,13 +29,20 @@ struct BoardScoutingGridView: View {
                         }
                     }
                 }
-                if !layout.exitColumns.isEmpty {
+                if showsExitRow {
                     HStack(spacing: cellSize * spacingFraction) {
                         ForEach(0..<layout.columns, id: \.self) { column in
-                            Image(systemName: "arrow.down.to.line")
-                                .font(.system(size: cellSize * 0.34, weight: .heavy))
-                                .foregroundStyle(AppTheme.festivalGoldDark)
-                                .opacity(layout.exitColumns.contains(column) ? 1 : 0)
+                            Group {
+                                if let station = layout.stations[column] {
+                                    DeliveryStationBadge(kind: station, size: cellSize * 0.44)
+                                } else if layout.exitColumns.contains(column) {
+                                    Image(systemName: "arrow.down.to.line")
+                                        .font(.system(size: cellSize * 0.34, weight: .heavy))
+                                        .foregroundStyle(AppTheme.festivalGoldDark)
+                                } else {
+                                    Color.clear
+                                }
+                            }
                                 .frame(width: cellSize, height: cellSize * 0.45)
                                 .accessibilityHidden(true)
                         }

@@ -76,6 +76,21 @@ final class BoardScoutingAccessibilityTests: XCTestCase {
         }
     }
 
+    func testHorseScoutReadsTheGiftAndItsMatchingStation() throws {
+        let source = try XCTUnwrap(LevelData.loadFrom(file: "Horse_Level_1"))
+        let gift = try XCTUnwrap(source.stationGifts?.first)
+        let station = try XCTUnwrap(source.deliveryStations?.first { $0.kind == gift.kind })
+        let layout = try XCTUnwrap(BoardScoutingLayout(data: source))
+        let scout = BoardScoutingAccessibility(layout: layout)
+        let name = gift.kind.displayName
+        let giftLabel = try XCTUnwrap(scout.label(column: gift.column, row: layout.rows - gift.row - 1))
+        let stationLabel = try XCTUnwrap(scout.label(column: station.column, row: 0))
+        XCTAssertTrue(giftLabel.contains(String(localized: "Gift for the \(name) station")))
+        XCTAssertTrue(stationLabel.contains(String(localized: "\(name) delivery station")))
+        XCTAssertTrue(layout.exitColumns.isEmpty)
+        XCTAssertEqual(RuleCurriculum.shared.introductions[.stationDelivery], LevelRef(zodiac: .horse, number: 1))
+    }
+
     func testAllCellsIncludingHolesFollowTopLeftReadingOrderAndBoundsAreSafe() throws {
         let layout = try XCTUnwrap(BoardScoutingLayout(data: data()))
         let accessibility = BoardScoutingAccessibility(layout: layout)

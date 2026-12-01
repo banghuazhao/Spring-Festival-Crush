@@ -31,7 +31,8 @@ struct BoardScoutingAccessibility {
         case .chocolate:
             parts.append(String(localized: "Chocolate"))
         case .ingredient:
-            parts.append(String(localized: "Gift"))
+            parts.append(cell.stationGift.map { String(localized: "Gift for the \($0.displayName) station") }
+                         ?? String(localized: "Gift"))
         }
         if cell.iceLayers > 0 {
             parts.append(String(localized: "Ice layers: \(cell.iceLayers)"))
@@ -42,8 +43,13 @@ struct BoardScoutingAccessibility {
         if cell.blossomLayers > 0 {
             parts.append(String(localized: "Moon blossom layers: \(cell.blossomLayers)"))
         }
-        if cell.kind != .empty, row == 0, layout.exitColumns.contains(column) {
-            parts.append(String(localized: "Gift delivery exit"))
+        if cell.kind != .empty, row == 0 {
+            if let station = layout.stations[column] {
+                parts.append(String(localized: "\(station.displayName) delivery station"))
+            }
+            if layout.exitColumns.contains(column) {
+                parts.append(String(localized: "Gift delivery exit"))
+            }
         }
         return parts.joined(separator: ", ")
     }

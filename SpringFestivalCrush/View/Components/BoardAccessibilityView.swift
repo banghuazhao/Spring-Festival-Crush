@@ -594,6 +594,7 @@ final class BoardAccessibilityView: SKView {
     private func observe(_ task: Task<Void, Never>, in scene: GameScene, level: Level, invalidSwap: Bool) {
         let goalsBefore = BoardAccessibilityGoalSummary(targets: scene.gameModel.createLevelTargetDatas(),
                                                        guardianHealth: level.boss?.health)
+        let previousGuardianEvent = scene.gameModel.bossEvent?.id
         actionInFlight = true
         refreshAccessibility()
         pendingAction = Task { @MainActor [weak self, weak scene] in
@@ -610,7 +611,13 @@ final class BoardAccessibilityView: SKView {
                   !scene.isPaused, !scene.feedbackPaused else { return }
             let goalsAfter = BoardAccessibilityGoalSummary(targets: scene.gameModel.createLevelTargetDatas(),
                                                           guardianHealth: level.boss?.health)
-            let changes = goalsAfter.changes(since: goalsBefore)
+            let intercepted = scene.gameModel.bossEvent?.kind == .intercepted
+                && scene.gameModel.bossEvent?.id != previousGuardianEvent
+            let interruption = intercepted ? String(localized: "You stopped the charge!") : ""
+            let changes = [goalsAfter.changes(since: goalsBefore), interruption]
+                .filter { !$0.isEmpty }.joined(separator: " ")
+            let brief = [self.briefStatusDescription(), interruption]
+                .filter { !$0.isEmpty }.joined(separator: " ")
             let state = scene.gameModel.gameState
             if state == .inProgress, self.canAct, invalidSwap {
                 let message = String(localized: "No match. Move not used.")
@@ -618,11 +625,11 @@ final class BoardAccessibilityView: SKView {
             } else if state == .inProgress, self.canAct {
                 let detailed = [changes, self.statusDescription(includeGoals: false, includeGuardianHealth: false)]
                     .filter { !$0.isEmpty }.joined(separator: " ")
-                self.recordMoveReceipt(brief: self.briefStatusDescription(), detailed: detailed)
+                self.recordMoveReceipt(brief: brief, detailed: detailed)
             } else if (state == .win || state == .lose || state == .offeringContinue), !changes.isEmpty {
                 // The board is hidden now, but its final move still made progress.
                 // Queue the receipt behind result speech without moving accessibility focus.
-                self.recordMoveReceipt(brief: self.briefStatusDescription(), detailed: changes, queued: true)
+                self.recordMoveReceipt(brief: brief, detailed: changes, queued: true)
             }
         }
     }
@@ -729,7 +736,7 @@ final class BoardAccessibilityView: SKView {
         UIAccessibilityCustomAction(name: String(localized: "Suggest a move")) { [weak self] _ in
             guard let self, self.canAct, let scene = self.scene as? GameScene,
                   !scene.gameModel.hammerModeActive, !scene.gameModel.swapModeActive,
-                  let level = scene.gameModel.level, let swap = level.goalAwareHintSwap() else { return false }
+                  let level = scene.gameModel.level, let swap = scene.gameModel.suggestedBoardSwap() else { return false }
             let first = BoardAccessibilityCell(column: swap.symbolA.column, row: swap.symbolA.row)
             let second = BoardAccessibilityCell(column: swap.symbolB.column, row: swap.symbolB.row)
             self.announce(String(localized: "Try swapping \(first.positionLabel(in: level)) with \(second.positionLabel(in: level))."))

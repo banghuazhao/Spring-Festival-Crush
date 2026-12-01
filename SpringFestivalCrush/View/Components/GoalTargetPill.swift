@@ -7,8 +7,8 @@ struct GoalTargetPill: View {
     var reportsFrame = false
     @Environment(\.accessibilityReduceMotion) private var systemReduceMotion
     @Environment(\.gameReducedEffects) private var reducedEffects
-    @ScaledMetric(relativeTo: .body) private var textSize = 16
-    @ScaledMetric(relativeTo: .body) private var iconSize = 26
+    @ScaledMetric(relativeTo: .body) private var textSize = 14
+    @ScaledMetric(relativeTo: .body) private var iconSize = 22
     private var reduceMotion: Bool { systemReduceMotion || reducedEffects }
 
     private var remaining: Int { max(0, target.targetNum) + pendingAmount }
@@ -62,6 +62,7 @@ struct GoalTargetPill: View {
         case "lock": Text("locks")
         case "jelly": Text("moon blossoms")
         case "ingredient": Text("gifts to deliver")
+        case "stationDelivery": Text("gifts for matching stations")
         case "lightningCombos": Text("Lightning activations")
         case "fiveCombos": Text("Lucky Five activations")
         case "enhancedCombos": Text("Blast Tile activations")

@@ -64,9 +64,9 @@ extension GameScene {
         effect.run(.sequence([.wait(forDuration: release), .run { [weak self, weak effect] in
             guard let self, let effect, effect.parent?.parent != nil, !self.reduceMotion else { return }
             HapticManager.explosion()
-            self.playSound(.match, volume: 0.9, rate: combination == .fiveFive ? 0.8 : 1.2)
+            self.playSound(.drum, volume: combination == .fiveFive ? 0.95 : 0.75, rate: combination == .fiveFive ? 0.86 : 1.08, ducksMusic: true)
             if combination.lightningCount > 0 { self.playSound(.firecracker, volume: 0.75) }
-            if combination == .fiveFive { self.playSound(.gong, volume: 0.6, rate: 1.4) }
+            if combination == .fiveFive { self.playSound(.gong, volume: 0.6, rate: 1.15) }
             self.hitStop(combination == .fiveFive ? 0.11 : 0.09)
             self.screenShake(magnitude: combination == .fiveFive ? 4 : 3, duration: 0.24)
             self.addClearSparks(at: center, color: gold, count: 12, to: effect)

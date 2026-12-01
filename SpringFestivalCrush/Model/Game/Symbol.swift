@@ -154,6 +154,7 @@ class Symbol: CustomStringConvertible, Hashable {
     var column: Int
     var row: Int
     var type: SymbolType
+    let deliveryStation: DeliveryStationKind?
     var sprite: SKSpriteNode?
     // Conversion changes the power, but collecting it still credits its original color.
     var convertedFromType: SymbolType?
@@ -167,10 +168,11 @@ class Symbol: CustomStringConvertible, Hashable {
     // A cracked tile survives the current move, including overlapping blasts and cascades.
     var armorHitThisTurn = false
 
-    init(column: Int, row: Int, symbolType: SymbolType) {
+    init(column: Int, row: Int, symbolType: SymbolType, deliveryStation: DeliveryStationKind? = nil) {
         self.column = column
         self.row = row
         type = symbolType
+        self.deliveryStation = deliveryStation
     }
 
     @MainActor

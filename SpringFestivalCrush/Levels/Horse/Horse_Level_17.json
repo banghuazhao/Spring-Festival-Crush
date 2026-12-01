@@ -1,0 +1,45 @@
+{
+  "tiles": [
+    [1, 1, 1, 0, 0, 0, 1, 1, 1],
+    [1, 1, 1, 1, 0, 1, 1, 1, 1],
+    [1, 1, 9, 9, 5, 1, 9, 1, 1],
+    [1, 1, 1, 1, 5, 1, 1, 1, 1],
+    [1, 1, 1, 0, 0, 0, 1, 1, 1],
+    [1, 5, 1, 1, 1, 1, 1, 1, 1],
+    [1, 1, 1, 1, 1, 1, 1, 5, 1],
+    [1, 1, 1, 1, 1, 6, 1, 1, 1],
+    [0, 1, 1, 1, 1, 1, 1, 1, 0]
+  ],
+  "moves": 23,
+  "levelGoal": {
+    "firstStarScore": 1500,
+    "secondStarScore": 17300,
+    "thirdStarScore": 21400,
+    "levelTarget": {}
+  },
+  "difficulty": 5,
+  "possibleSymbols": ["firecracker", "redPocket", "dumpling", "lantern", "zodiac"],
+  "mechanicHint": "The Horse races between three separated paths in the rematch.",
+  "deliveryStations": [
+    {"kind": "moon", "column": 2},
+    {"kind": "sun", "column": 4},
+    {"kind": "cloud", "column": 6}
+  ],
+  "stationGifts": [
+    {"kind": "moon", "column": 2, "row": 2},
+    {"kind": "sun", "column": 3, "row": 2},
+    {"kind": "cloud", "column": 6, "row": 2}
+  ],
+  "armor": [
+    [0, 0, 0, 0, 0, 0, 0, 0, 0],
+    [0, 0, 0, 0, 0, 0, 0, 0, 0],
+    [0, 0, 0, 0, 0, 0, 0, 0, 0],
+    [0, 0, 0, 0, 0, 0, 0, 0, 0],
+    [0, 0, 0, 0, 0, 0, 0, 0, 0],
+    [0, 0, 0, 0, 0, 0, 0, 0, 0],
+    [0, 1, 0, 0, 0, 0, 0, 0, 1],
+    [0, 0, 0, 0, 0, 0, 0, 0, 0],
+    [0, 0, 0, 0, 0, 0, 0, 0, 0]
+  ],
+  "boss": {"kind": "horse", "health": 50}
+}

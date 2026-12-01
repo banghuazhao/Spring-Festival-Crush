@@ -149,7 +149,8 @@ final class BlastPreviewInteractionTests: XCTestCase {
 
     private func showPreview(in fixture: Fixture) throws {
         XCTAssertTrue(fixture.scene.beginBoardTouch(column: fixture.source.column, row: fixture.source.row))
-        XCTAssertNil(fixture.scene.moveBoardTouch(column: fixture.destination.column, row: fixture.destination.row))
+        XCTAssertNil(fixture.scene.moveBoardTouch(column: fixture.destination.column, row: fixture.destination.row,
+                                                   requestsPreview: true))
         XCTAssertTrue(fixture.feedback.blastPreviewVisible)
         XCTAssertNotNil(fixture.scene.pendingBlastPreview)
     }
@@ -220,6 +221,40 @@ final class BlastPreviewInteractionTests: XCTestCase {
         assertCleared(fixture)
     }
 
+    func testFastSpecialFlickCommitsBeforeReleaseEvenPastTheNeighbor() async throws {
+        let fixture = try await makeFixture()
+        let scene = fixture.scene
+        XCTAssertTrue(fixture.settings.powerUpPreviewsEnabled)
+        XCTAssertTrue(scene.beginBoardTouch(column: fixture.source.column, row: fixture.source.row))
+
+        let flickColumn = min(fixture.destination.column + 1, fixture.game.level.numColumns - 1)
+        XCTAssertGreaterThan(flickColumn, fixture.destination.column)
+        let dispatch = try XCTUnwrap(scene.moveBoardTouch(column: flickColumn, row: fixture.destination.row))
+        await dispatch.value
+        XCTAssertEqual(fixture.game.regularSwaps.count, 1)
+        XCTAssertTrue(fixture.game.regularSwaps.first?.symbolB === fixture.destination)
+        XCTAssertNil(scene.endBoardTouch(column: flickColumn, row: fixture.destination.row))
+        assertCleared(fixture)
+
+        XCTAssertTrue(scene.beginBoardTouch(column: fixture.source.column, row: fixture.source.row))
+        let releaseDispatch = try XCTUnwrap(scene.endBoardTouch(column: fixture.destination.column,
+                                                                row: fixture.destination.row))
+        await releaseDispatch.value
+        XCTAssertEqual(fixture.game.regularSwaps.count, 2)
+        assertCleared(fixture)
+    }
+
+    func testPreviewIntentUsesFirstMeaningfulMovement() {
+        var swipe = GameScene.BoardTouchGesture(origin: .zero, startedAt: 10)
+        XCTAssertFalse(swipe.requestsPreview(at: CGPoint(x: 8, y: 0), timestamp: 10.1))
+        XCTAssertFalse(swipe.requestsPreview(at: CGPoint(x: 30, y: 0), timestamp: 10.4))
+
+        var hold = GameScene.BoardTouchGesture(origin: .zero, startedAt: 10)
+        XCTAssertFalse(hold.requestsPreview(at: CGPoint(x: 2, y: 1), timestamp: 10.1))
+        XCTAssertTrue(hold.requestsPreview(at: CGPoint(x: 8, y: 0), timestamp: 10.3))
+        XCTAssertTrue(hold.requestsPreview(at: CGPoint(x: 30, y: 0), timestamp: 10.4))
+    }
+
     func testPauseDisableRemovalAndRestartInvalidatePendingReleases() async throws {
         let fixture = try await makeFixture()
         try showPreview(in: fixture)
@@ -254,7 +289,9 @@ final class BlastPreviewInteractionTests: XCTestCase {
         let fixture = try await makeFixture()
         fixture.settings.powerUpPreviewsEnabled = false
         XCTAssertTrue(fixture.scene.beginBoardTouch(column: fixture.source.column, row: fixture.source.row))
-        let disabledDispatch = try XCTUnwrap(fixture.scene.moveBoardTouch(column: fixture.destination.column, row: fixture.destination.row))
+        let disabledDispatch = try XCTUnwrap(fixture.scene.moveBoardTouch(column: fixture.destination.column,
+                                                                        row: fixture.destination.row,
+                                                                        requestsPreview: true))
         XCTAssertNil(fixture.scene.endBoardTouch(column: fixture.destination.column, row: fixture.destination.row))
         await disabledDispatch.value
         XCTAssertEqual(fixture.game.regularSwaps.count, 1)
@@ -263,7 +300,9 @@ final class BlastPreviewInteractionTests: XCTestCase {
         fixture.settings.powerUpPreviewsEnabled = true
         fixture.source.type = .firecracker
         XCTAssertTrue(fixture.scene.beginBoardTouch(column: fixture.source.column, row: fixture.source.row))
-        let ordinaryDispatch = try XCTUnwrap(fixture.scene.moveBoardTouch(column: fixture.destination.column, row: fixture.destination.row))
+        let ordinaryDispatch = try XCTUnwrap(fixture.scene.moveBoardTouch(column: fixture.destination.column,
+                                                                        row: fixture.destination.row,
+                                                                        requestsPreview: true))
         // A second gesture cannot erase an ordinary swap already committed by the first move.
         XCTAssertFalse(fixture.scene.beginBoardTouch(column: fixture.source.column, row: fixture.source.row))
         await ordinaryDispatch.value
@@ -273,7 +312,9 @@ final class BlastPreviewInteractionTests: XCTestCase {
         fixture.source.type = .lightning
         fixture.game.swapModeActive = true
         XCTAssertTrue(fixture.scene.beginBoardTouch(column: fixture.source.column, row: fixture.source.row))
-        let ruyiDispatch = try XCTUnwrap(fixture.scene.moveBoardTouch(column: fixture.destination.column, row: fixture.destination.row))
+        let ruyiDispatch = try XCTUnwrap(fixture.scene.moveBoardTouch(column: fixture.destination.column,
+                                                                    row: fixture.destination.row,
+                                                                    requestsPreview: true))
         XCTAssertNil(fixture.scene.endBoardTouch(column: fixture.destination.column, row: fixture.destination.row))
         await ruyiDispatch.value
         XCTAssertEqual(fixture.game.ruyiSwaps.count, 1)
@@ -283,7 +324,9 @@ final class BlastPreviewInteractionTests: XCTestCase {
         fixture.game.swapModeActive = false
         fixture.game.isTutorialHintActive = true
         XCTAssertTrue(fixture.scene.beginBoardTouch(column: fixture.source.column, row: fixture.source.row))
-        let tutorialDispatch = try XCTUnwrap(fixture.scene.moveBoardTouch(column: fixture.destination.column, row: fixture.destination.row))
+        let tutorialDispatch = try XCTUnwrap(fixture.scene.moveBoardTouch(column: fixture.destination.column,
+                                                                        row: fixture.destination.row,
+                                                                        requestsPreview: true))
         await tutorialDispatch.value
         XCTAssertEqual(fixture.game.regularSwaps.count, 3)
         assertCleared(fixture)

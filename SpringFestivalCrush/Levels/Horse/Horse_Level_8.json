@@ -1,0 +1,35 @@
+{
+  "tiles": [
+    [0, 0, 1, 1, 1, 1, 1, 0, 0],
+    [0, 1, 1, 1, 1, 1, 1, 1, 0],
+    [1, 1, 2, 1, 1, 1, 2, 1, 1],
+    [1, 1, 1, 1, 6, 1, 1, 1, 1],
+    [1, 1, 1, 1, 4, 1, 1, 1, 1],
+    [1, 1, 3, 1, 1, 1, 3, 1, 1],
+    [0, 1, 1, 1, 1, 1, 1, 1, 0],
+    [0, 0, 1, 1, 1, 1, 1, 0, 0]
+  ],
+  "moves": 18,
+  "levelGoal": {
+    "firstStarScore": 1200,
+    "secondStarScore": 14500,
+    "thirdStarScore": 16300,
+    "levelTarget": {
+      "lock": 4,
+      "firecracker": 15
+    }
+  },
+  "difficulty": 2,
+  "possibleSymbols": ["firecracker", "redPocket", "dumpling", "lantern", "zodiac"],
+  "mechanicHint": "Break all four gate locks on the meadow bridge.",
+  "armor": [
+    [0, 0, 0, 0, 0, 0, 0, 0, 0],
+    [0, 0, 0, 0, 0, 0, 0, 0, 0],
+    [0, 0, 0, 0, 0, 0, 0, 0, 0],
+    [0, 0, 1, 0, 0, 0, 1, 0, 0],
+    [0, 0, 1, 0, 0, 0, 1, 0, 0],
+    [0, 0, 0, 0, 0, 0, 0, 0, 0],
+    [0, 0, 0, 0, 0, 0, 0, 0, 0],
+    [0, 0, 0, 0, 0, 0, 0, 0, 0]
+  ]
+}

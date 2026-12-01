@@ -42,6 +42,10 @@ struct BoardScoutingCellView: View {
                         .font(.system(size: size * 0.36, weight: .bold))
                         .foregroundStyle(.white)
                 }
+                if let station = cell.stationGift {
+                    DeliveryStationBadge(kind: station, size: size * 0.42)
+                        .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .bottomTrailing)
+                }
             }
         }
         .frame(width: size, height: size)

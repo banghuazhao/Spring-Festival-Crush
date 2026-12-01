@@ -1,0 +1,46 @@
+{
+  "tiles": [
+    [0, 1, 1, 0, 0, 0, 1, 1, 0],
+    [0, 1, 1, 1, 0, 1, 1, 1, 0],
+    [1, 9, 5, 1, 9, 1, 1, 1, 1],
+    [1, 1, 1, 1, 1, 1, 9, 1, 1],
+    [1, 1, 1, 1, 1, 1, 1, 1, 1],
+    [1, 1, 1, 5, 1, 1, 1, 1, 1],
+    [1, 1, 1, 1, 1, 1, 1, 5, 1],
+    [1, 1, 1, 1, 1, 6, 1, 1, 1],
+    [1, 1, 1, 1, 1, 1, 1, 1, 1]
+  ],
+  "moves": 21,
+  "levelGoal": {
+    "firstStarScore": 1400,
+    "secondStarScore": 11200,
+    "thirdStarScore": 13800,
+    "levelTarget": {
+      "zodiac": 15
+    }
+  },
+  "difficulty": 4,
+  "possibleSymbols": ["firecracker", "redPocket", "dumpling", "lantern", "zodiac"],
+  "mechanicHint": "Bring the Moon Gift inward and keep all three routes open.",
+  "deliveryStations": [
+    {"kind": "moon", "column": 2},
+    {"kind": "sun", "column": 4},
+    {"kind": "cloud", "column": 6}
+  ],
+  "stationGifts": [
+    {"kind": "moon", "column": 1, "row": 2},
+    {"kind": "sun", "column": 4, "row": 2},
+    {"kind": "cloud", "column": 6, "row": 3}
+  ],
+  "armor": [
+    [0, 0, 0, 0, 0, 0, 0, 0, 0],
+    [0, 0, 0, 0, 0, 0, 0, 0, 0],
+    [0, 0, 0, 0, 0, 0, 0, 0, 0],
+    [0, 0, 0, 0, 1, 0, 0, 0, 0],
+    [0, 1, 0, 0, 0, 0, 0, 1, 0],
+    [0, 0, 0, 0, 0, 0, 0, 0, 0],
+    [0, 0, 0, 0, 0, 0, 0, 0, 0],
+    [0, 0, 0, 0, 0, 0, 0, 0, 0],
+    [0, 0, 0, 0, 0, 0, 0, 0, 0]
+  ]
+}

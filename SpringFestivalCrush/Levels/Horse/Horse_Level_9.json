@@ -1,0 +1,31 @@
+{
+  "tiles": [
+    [1, 1, 1, 9, 1, 1, 1],
+    [1, 9, 1, 1, 1, 1, 1],
+    [1, 1, 1, 1, 1, 9, 1],
+    [1, 1, 5, 1, 1, 1, 1],
+    [1, 1, 1, 1, 5, 1, 1],
+    [1, 1, 6, 1, 1, 1, 1],
+    [1, 1, 1, 1, 1, 1, 1]
+  ],
+  "moves": 20,
+  "levelGoal": {
+    "firstStarScore": 1300,
+    "secondStarScore": 14400,
+    "thirdStarScore": 15000,
+    "levelTarget": {}
+  },
+  "difficulty": 3,
+  "possibleSymbols": ["firecracker", "redPocket", "dumpling", "lantern", "zodiac"],
+  "mechanicHint": "Plan three deliveries to the Sun, Moon and Cloud Stations.",
+  "deliveryStations": [
+    {"kind": "sun", "column": 1},
+    {"kind": "moon", "column": 3},
+    {"kind": "cloud", "column": 5}
+  ],
+  "stationGifts": [
+    {"kind": "sun", "column": 1, "row": 1},
+    {"kind": "moon", "column": 3, "row": 0},
+    {"kind": "cloud", "column": 5, "row": 2}
+  ]
+}

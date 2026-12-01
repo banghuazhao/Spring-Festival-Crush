@@ -3,6 +3,7 @@
 // Copyright Apps Bay Limited. All rights reserved.
 //
 
+import Combine
 import SwiftData
 import SwiftUI
 
@@ -15,6 +16,21 @@ class GameModel: ObservableObject {
     @Published private(set) var bossStatus: BossEncounter?
     private var bossTurnPending = false
     private var modelContext: ModelContext?
+    private var premiumObserver: AnyCancellable?
+
+    init() {
+        // Lives, tools and result screens all read Premium through this model.
+        premiumObserver = PremiumStore.shared.objectWillChange.sink { [weak self] _ in
+            self?.objectWillChange.send()
+        }
+    }
+
+    // MARK: - Premium
+    var isPremium: Bool { PremiumStore.shared.isPremium }
+    var canPlay: Bool { isPremium || lives > 0 }
+    var canUseShuffle: Bool { isPremium || shuffleCharges > 0 }
+    var canUseHammer: Bool { isPremium || hammerCharges > 0 }
+    var canUseSwap: Bool { isPremium || swapCharges > 0 }
 
     // MARK: - Lives / energy
     static let maxLives = 10
@@ -50,7 +66,7 @@ class GameModel: ObservableObject {
     /// Spends one life when a level attempt is lost (out of moves). Starting or replaying a
     /// level does NOT cost a life — only failing one does. Safe to call unconditionally.
     private func loseLifeOnFailure() {
-        guard lives > 0 else { return }
+        guard !isPremium, lives > 0 else { return }
         lives -= 1
         if lastLifeLostTimestamp == 0 {
             lastLifeLostTimestamp = Date().timeIntervalSince1970
@@ -159,6 +175,9 @@ class GameModel: ObservableObject {
     @AppStorage("lifetimeLevelWins") private(set) var lifetimeLevelWins = 0
 
     @Published var shouldPresentGame: Bool = false
+    var isWorkshopPresented = false
+    private(set) var workshopPractice: PowerUpPractice?
+    private var activatedWorkshopCombination: PowerUpCombination?
     #if DEBUG
     @Published var shouldPresentDebugDemo: Bool = false
     private var debugDemoFilename: String?
@@ -190,6 +209,7 @@ class GameModel: ObservableObject {
     @Published var toolNotice: String?
     @Published private(set) var victorySummary: VictorySummary?
     private var pendingTrailCelebration: VictorySummary?
+    private var pendingCardReveal: ChineseZodiac?
     private var attemptID = UUID()
 
     private func isCurrentAttempt(_ id: UUID) -> Bool {
@@ -306,7 +326,9 @@ class GameModel: ObservableObject {
         // Let the board be the focal point, while reserving room for the HUD/dock.
         let size: CGFloat = Constants.isIPhone ? 48 : 64
         let playgroundWidth = screenSize.width - 20 * 2
-        let playgroundHeight = max(120, screenSize.height - (level.boss == nil ? 360 : 390))
+        let hudReserve: CGFloat = level.boss == nil ? 360 : 390
+        let stationReserve: CGFloat = level.boss != nil && !level.deliveryStations.isEmpty ? 32 : 0
+        let playgroundHeight = max(120, screenSize.height - hudReserve - stationReserve)
         let minSymbolWidth = playgroundWidth / CGFloat(numColumns)
         let minSymbolHeight = playgroundHeight / CGFloat(numRows)
         let minSymbolSize = min(minSymbolWidth, minSymbolHeight)
@@ -328,6 +350,17 @@ class GameModel: ObservableObject {
         currentLevelRecord = currentZodiacRecord?.levelRecords.first { $0.number == selectedLevel }
     }
 
+    func prepareWorkshop(_ practice: PowerUpPractice) {
+        attemptID = UUID()
+        workshopPractice = practice
+        activatedWorkshopCombination = nil
+        resetBoostersForNewAttempt()
+        zodiac = Zodiac.all[ChineseZodiac.rat.rawValue]
+        currentLevel = -1
+        level = practice.makeLevel()
+        gameState = .loading
+    }
+
     /// Extra moves and targeting are per-attempt; earned tool inventory carries over.
     func resetBoostersForNewAttempt() {
         pendingExtraMoves = 0
@@ -341,21 +374,21 @@ class GameModel: ObservableObject {
 
     /// Applies a purchased "+moves" booster to the level about to start. Call before `selectLevel`.
     func applyExtraMovesBooster() {
-        guard coins >= Self.extraMovesBoosterCost else { return }
-        coins -= Self.extraMovesBoosterCost
+        guard isPremium || coins >= Self.extraMovesBoosterCost else { return }
+        if !isPremium { coins -= Self.extraMovesBoosterCost }
         pendingExtraMoves += Self.extraMovesBoosterAmount
     }
 
     /// Applies a purchased hammer charge to the level about to start. Call before `selectLevel`.
     func applyHammerBooster() {
-        guard coins >= Self.hammerBoosterCost else { return }
+        guard !isPremium, coins >= Self.hammerBoosterCost else { return }
         coins -= Self.hammerBoosterCost
         hammerCharges += 1
     }
 
     /// Applies a purchased Ruyi Swap charge to the level about to start. Call before `selectLevel`.
     func applySwapBooster() {
-        guard coins >= Self.swapBoosterCost else { return }
+        guard !isPremium, coins >= Self.swapBoosterCost else { return }
         coins -= Self.swapBoosterCost
         swapCharges += 1
     }
@@ -394,7 +427,7 @@ class GameModel: ObservableObject {
         initialGoalPieces = remainingGoalPieces
         invokeCommand?(.setupLayers)
         invokeCommand?(.setupTiles)
-        let newSymbols = level.shuffle()
+        let newSymbols = workshopPractice.map { level.dealWorkshopOpening($0) } ?? level.shuffle()
         await invokeCommandAsync?(.setupSymbols(newSymbols))
         guard isCurrentAttempt(attempt) else { return }
         await invokeCommandAsync?(.onGameBegin)
@@ -425,12 +458,18 @@ class GameModel: ObservableObject {
     @MainActor
     func useHammer(atColumn column: Int, row: Int) async {
         guard gameState == .inProgress, !isResolvingBoard,
-              hammerModeActive, hammerCharges > 0 else { return }
-        guard let chain = level.useHammer(atColumn: column, row: row) else { return }
+              hammerModeActive, canUseHammer else { return }
+        guard let chain = level.useHammer(atColumn: column, row: row) else {
+            if (0..<level.numColumns).contains(column), (0..<level.numRows).contains(row),
+               level.symbol(atColumn: column, row: row)?.deliveryStation != nil {
+                toolNotice = String(localized: "Guide marked gifts to their matching station.")
+            }
+            return
+        }
         let attempt = attemptID
         isResolvingBoard = true
         defer { if isCurrentAttempt(attempt) { isResolvingBoard = false } }
-        hammerCharges -= 1
+        if !isPremium { hammerCharges -= 1 }
         hammerModeActive = false
         cascadeDepth = 0
         isTutorialHintActive = false
@@ -452,14 +491,14 @@ class GameModel: ObservableObject {
     @MainActor
     func useRuyiSwap(_ swap: Swap) async {
         guard gameState == .inProgress, !isResolvingBoard,
-              swapModeActive, swapCharges > 0,
+              swapModeActive, canUseSwap,
               swap.symbolA.isMovable(), swap.symbolB.isMovable(),
               abs(swap.symbolA.column - swap.symbolB.column) + abs(swap.symbolA.row - swap.symbolB.row) == 1
         else { return }
         let attempt = attemptID
         isResolvingBoard = true
         defer { if isCurrentAttempt(attempt) { isResolvingBoard = false } }
-        swapCharges -= 1
+        if !isPremium { swapCharges -= 1 }
         swapModeActive = false
         cascadeDepth = 0
         toolNotice = nil
@@ -492,7 +531,7 @@ class GameModel: ObservableObject {
     }
 
     func onTapShuffle() {
-        guard gameState == .inProgress, !isResolvingBoard, shuffleCharges > 0 else { return }
+        guard gameState == .inProgress, !isResolvingBoard, canUseShuffle else { return }
         guard let newSymbols = level.reshuffleExistingSymbols() else {
             toolNotice = String(localized: "No safe shuffle available. Your charge was kept.")
             return
@@ -504,7 +543,7 @@ class GameModel: ObservableObject {
         invokeCommand?(.hideTutorialHint)
         // Reserve a charge synchronously so rapid taps cannot launch overlapping shuffles.
         isResolvingBoard = true
-        shuffleCharges -= 1
+        if !isPremium { shuffleCharges -= 1 }
         hammerModeActive = false
         invokeCommand?(.setUserInteraction(false))
         Task { @MainActor in
@@ -522,7 +561,10 @@ class GameModel: ObservableObject {
     }
 
     private func hasGameWin() -> Bool {
-        level.doesReachLevelTarget()
+        if case let .recipe(combination) = workshopPractice {
+            return activatedWorkshopCombination == combination
+        }
+        return level.doesReachLevelTarget()
     }
 
     @MainActor
@@ -533,6 +575,12 @@ class GameModel: ObservableObject {
         // async chain was still in flight (e.g. mid match-cascade animation), it would
         // otherwise run a second time — double-awarding coins or double-deducting a life.
         guard gameState == .inProgress else { return }
+        if workshopPractice != nil {
+            invokeCommand?(.setUserInteraction(false))
+            gameState = .win
+            HapticManager.levelWin()
+            return
+        }
         let attempt = attemptID
         gameState = .finishing
         invokeCommand?(.setUserInteraction(false))
@@ -542,7 +590,11 @@ class GameModel: ObservableObject {
         guard isCurrentAttempt(attempt) else { return }
         let next = currentZodiacRecord?.levelRecords.first { $0.number == currentLevel + 1 }
         let newlyUnlockedLevel = next?.isUnlocked == false ? next?.number : nil
+        // Only a first win over the chapter's guardian earns its card.
+        let earnedCard: ChineseZodiac? = currentLevelRecord?.isComplete == false
+            && currentLevel == ZodiacCollection.guardianLevel(for: zodiac.zodiacType) ? zodiac.zodiacType : nil
         updateRecord()
+        if let earnedCard { pendingCardReveal = earnedCard }
         coins += Self.levelWinCoinReward
         // The DEBUG demo (level -1) is not a real level, so it keeps no best score.
         let previousBest = currentLevel >= 1
@@ -554,7 +606,8 @@ class GameModel: ObservableObject {
             coins: Self.levelWinCoinReward, newlyUnlockedLevel: newlyUnlockedLevel,
             defeatedBoss: level.boss != nil,
             usedContinue: continuesUsed > 0,
-            previousBest: previousBest
+            previousBest: previousBest,
+            earnedCard: earnedCard
         )
         gameState = .win
         HapticManager.levelWin()
@@ -615,10 +668,11 @@ class GameModel: ObservableObject {
     @MainActor
     private func handleGameLose(reason: LoseReason = .outOfMoves, deferredBossAdvance: Bool = false) async {
         guard gameState == .inProgress else { return }
-        if let offer = ContinueOffer.make(
+        if workshopPractice == nil, let offer = ContinueOffer.make(
             reason: reason, continuesUsed: continuesUsed,
             movesLeft: movesLeft, secondsLeft: secondsLeft,
-            piecesRemaining: remainingGoalPieces, progress: goalProgress
+            piecesRemaining: remainingGoalPieces, progress: goalProgress,
+            isPremium: isPremium
         ) {
             loseReason = reason
             self.deferredBossAdvance = deferredBossAdvance
@@ -647,7 +701,7 @@ class GameModel: ObservableObject {
         continueOffer = nil
         deferredBossAdvance = false
         gameState = .lose
-        loseLifeOnFailure()
+        if workshopPractice == nil { loseLifeOnFailure() }
         HapticManager.levelLose()
     }
 
@@ -715,16 +769,21 @@ class GameModel: ObservableObject {
         continueOffer = nil
         // Clear temporary extra moves and armed targeting, but retain tool inventory.
         resetBoostersForNewAttempt()
+        if workshopPractice != nil {
+            workshopPractice = nil
+            return
+        }
         shouldPresentGame = false
         #if DEBUG
+        let backToJourney = shouldPresentDebugDemo
         shouldPresentDebugDemo = false
+        #else
+        let backToJourney = false
         #endif
-        // Every route out of a level lands here (Exit, out-of-lives, finishing a zodiac), and
-        // each one needs the menu track back — a level with its own bgMusic would otherwise
-        // keep playing over the level map.
-        Task {
-            await BackgroundMusicManager.shared.playDefaultBackgroundMusic()
-        }
+        // A level returns to its chapter path, which keeps that animal's theme.
+        // The debug demo opens over the journey map, so it hands the street song back.
+        let scene: FestivalMusicScene = backToJourney ? .journey : FestivalSoundtrack.scene(for: zodiac?.zodiacType)
+        Task { await BackgroundMusicManager.shared.play(scene) }
     }
 
     @MainActor
@@ -752,6 +811,9 @@ class GameModel: ObservableObject {
             guard isCurrentAttempt(attempt) else { return }
             invokeCommand?(.setUserInteraction(false))
             if let powerUpChains = level.tryActivateSpecialSwap(swap) {
+                if workshopPractice != nil {
+                    activatedWorkshopCombination = powerUpChains.compactMap(\.combination).first
+                }
                 await handleMatches(for: powerUpChains)
                 guard isCurrentAttempt(attempt) else { return }
             }
@@ -772,12 +834,16 @@ class GameModel: ObservableObject {
         if let lockChain = level.resolveBlockers() {
             chains.insert(lockChain)
         }
-        if chains.count == 0 {
-            await beginNextTurn()
-            return
+        if chains.isEmpty {
+            // A Ruyi Swap can put a parcel on its station without triggering a match.
+            guard level.hasStationDeliveryAtBottom else {
+                await beginNextTurn()
+                return
+            }
+            await settleGiftsAndRefill()
+        } else {
+            await handleMatches(for: chains)
         }
-
-        await handleMatches(for: chains)
         guard isCurrentAttempt(attempt) else { return }
 
         await handleRemoveAndMatches()
@@ -822,12 +888,21 @@ class GameModel: ObservableObject {
         await invokeCommandAsync?(.onFallingSymbols(columns))
         guard isCurrentAttempt(attempt) else { return }
 
+        await settleGiftsAndRefill()
+    }
+
+    private func settleGiftsAndRefill() async {
+        let attempt = attemptID
         // Exit collection opens new holes. Settle again before refilling so stacked
         // gifts can leave in the same turn and no empty bottom cells are stranded.
         while true {
             let goalsBeforeIngredients = createLevelTargetDatas()
+            let beforeDelivery = level.boss
             let collectedIngredients = level.collectIngredientsAtBottom()
             guard !collectedIngredients.isEmpty else { break }
+            if let beforeDelivery, let afterDelivery = level.boss, afterDelivery.health < beforeDelivery.health {
+                publishStationDeliveryHit(before: beforeDelivery, after: afterDelivery)
+            }
             score += Self.ingredientCollectedScore * collectedIngredients.count
             invokeCommand?(.onGoalProgress(GoalProgress.changes(
                 before: goalsBeforeIngredients, after: createLevelTargetDatas(), symbols: collectedIngredients
@@ -846,6 +921,18 @@ class GameModel: ObservableObject {
     }
 
     private static let ingredientCollectedScore = 50
+
+    private func publishStationDeliveryHit(before: BossEncounter, after: BossEncounter) {
+        bossStatus = after
+        if after.health == 0 {
+            bossEvent = BossEvent(kind: .defeated)
+        } else if !before.chargeInterrupted, after.chargeInterrupted {
+            bossEvent = BossEvent(kind: .intercepted)
+        } else {
+            bossEvent = BossEvent(kind: .hit(before.health - after.health))
+        }
+        invokeCommand?(.onBossHit(before.health - after.health))
+    }
 
     func updateScores(from chains: Set<Chain>) {
         for chain in chains {
@@ -884,7 +971,7 @@ class GameModel: ObservableObject {
             if attacked, let kind = level.boss?.configuration.kind {
                 bossEvent = BossEvent(kind: .attack)
                 invokeCommand?(.onBossAttack(kind))
-            } else if level.boss?.movesUntilAttack == 1 {
+            } else if let boss = level.boss, boss.movesUntilAttack == 1, !boss.chargeInterrupted {
                 bossEvent = BossEvent(kind: .windUp)
             }
         }
@@ -913,7 +1000,7 @@ class GameModel: ObservableObject {
             exitToMenu()
             return
         }
-        guard lives > 0 else {
+        guard canPlay else {
             // Out of lives — bounce to level select, which shows the lives countdown.
             exitToMenu()
             return
@@ -938,16 +1025,34 @@ class GameModel: ObservableObject {
         return pendingTrailCelebration
     }
 
+    /// The card to celebrate once the player is back on the map. Consumed exactly once.
+    func takeCardReveal() -> ChineseZodiac? {
+        defer { pendingCardReveal = nil }
+        return pendingCardReveal
+    }
+
     func suggestedIdleSwap() -> Swap? {
         guard gameState == .inProgress, !isResolvingBoard,
               !hammerModeActive, !swapModeActive, !isTutorialHintActive else { return nil }
-        return level?.goalAwareHintSwap()
+        return suggestedBoardSwap()
+    }
+
+    func suggestedBoardSwap() -> Swap? {
+        guard let level else { return nil }
+        if let workshopPractice {
+            return workshopPractice.suggestedSwap(on: level, movesLeft: movesLeft)
+        }
+        return level.goalAwareHintSwap()
     }
 
     @MainActor
     func onTapRestartLevel() async {
-        guard gameState == .inProgress else { return }
-        if currentLevel >= 1 {
+        if let workshopPractice {
+            guard gameState == .inProgress || gameState == .win || gameState == .lose else { return }
+            prepareWorkshop(workshopPractice)
+        } else if gameState != .inProgress {
+            return
+        } else if currentLevel >= 1 {
             resetBoostersForNewAttempt()
             selectLevel(currentLevel)
         } else {
@@ -964,7 +1069,7 @@ class GameModel: ObservableObject {
     @MainActor
     func onTapTryAgainLevel() {
         guard gameState == .lose else { return }
-        guard currentLevel >= 1, lives > 0 else {
+        guard currentLevel >= 1, canPlay else {
             exitToMenu()
             return
         }

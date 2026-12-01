@@ -5,20 +5,20 @@ struct GameStatusView: View {
     @ObservedObject var feedback: GameFeedback
     let onPause: () -> Void
     @Environment(\.dynamicTypeSize) private var dynamicTypeSize
-    @ScaledMetric(relativeTo: .caption) private var scoreLabelSize = 10
-    @ScaledMetric(relativeTo: .headline) private var scoreSize = 17
-    @ScaledMetric(relativeTo: .caption2) private var goalLabelSize = 9
+    @ScaledMetric(relativeTo: .caption) private var labelSize = 9
+    @ScaledMetric(relativeTo: .headline) private var scoreSize = 15
+    @ScaledMetric(relativeTo: .caption2) private var goalIconSize = 14
 
     private var usesExpandedLayout: Bool { dynamicTypeSize >= .xxLarge }
 
     var body: some View {
-        VStack(spacing: 9) {
+        VStack(spacing: 6) {
             if usesExpandedLayout {
-                VStack(alignment: .leading, spacing: 12) {
-                    HStack(alignment: .top, spacing: 12) {
+                VStack(alignment: .leading, spacing: AppTheme.Space.sm) {
+                    HStack(spacing: AppTheme.Space.md) {
                         Group {
                             if gameModel.currentLevel >= 1 {
-                                Text("Level") + Text(verbatim: " \(gameModel.currentLevel)")
+                                Text("Level \(gameModel.currentLevel)")
                             } else {
                                 Text("DEMO")
                             }
@@ -29,20 +29,14 @@ struct GameStatusView: View {
                         pauseButton
                     }
                     scoreProgress
-                    HUDStatTile(
-                        icon: "arrow.triangle.2.circlepath", title: "MOVES",
-                        value: "\(gameModel.movesLeft)", isCritical: gameModel.movesLeft <= 5
-                    )
+                    HUDMovesTile(movesLeft: gameModel.movesLeft)
                 }
             } else {
-                HStack(spacing: 8) {
+                HStack(spacing: 7) {
                     HUDLevelMedallion(level: gameModel.currentLevel)
                     scoreProgress
                         .frame(maxWidth: .infinity)
-                    HUDStatTile(
-                        icon: "arrow.triangle.2.circlepath", title: "MOVES",
-                        value: "\(gameModel.movesLeft)", isCritical: gameModel.movesLeft <= 5
-                    )
+                    HUDMovesTile(movesLeft: gameModel.movesLeft)
                     pauseButton
                 }
             }
@@ -61,32 +55,24 @@ struct GameStatusView: View {
                     goals
                 }
             } else {
-                HStack(spacing: 8) {
+                HStack(spacing: 6) {
                     timer
                     goals
                 }
             }
-
         }
-        .padding(.vertical, 10)
-        .padding(.horizontal, 11)
+        .padding(.vertical, AppTheme.Space.sm)
+        .padding(.horizontal, 9)
         .frame(maxWidth: 600)
         .fixedSize(horizontal: false, vertical: true)
-        .background(
-            RoundedRectangle(cornerRadius: AppTheme.panelCornerRadius, style: .continuous)
-                .fill(
-                    LinearGradient(
-                        colors: [AppTheme.festivalRed, AppTheme.festivalRedDark],
-                        startPoint: .topLeading,
-                        endPoint: .bottomTrailing
-                    )
-                )
-                .overlay(
-                    RoundedRectangle(cornerRadius: AppTheme.panelCornerRadius, style: .continuous)
-                        .stroke(AppTheme.festivalGold, lineWidth: 3)
-                )
+        .background {
+            let panel = RoundedRectangle(cornerRadius: AppTheme.panelCornerRadius, style: .continuous)
+            panel
+                .fill(AppTheme.lacquerGradient)
+                .overlay(AppTheme.shineOverlay(cornerShape: panel).opacity(0.36))
+                .overlay(panel.strokeBorder(AppTheme.goldGradient, lineWidth: 1.5))
                 .shadow(color: AppTheme.cardShadowColor, radius: AppTheme.cardShadowRadius, x: 0, y: AppTheme.cardShadowY)
-        )
+        }
     }
 
     private var scoreProgress: some View {
@@ -96,11 +82,12 @@ struct GameStatusView: View {
                 : AnyLayout(HStackLayout(alignment: .firstTextBaseline, spacing: 5))
             layout {
                 Text("SCORE")
-                    .font(.system(size: scoreLabelSize, weight: .black, design: .rounded))
-                    .foregroundStyle(.white.opacity(0.72))
+                    .font(.system(size: labelSize, weight: .heavy, design: .rounded))
+                    .foregroundStyle(AppTheme.cream.opacity(0.86))
                 Text("\(gameModel.score)")
                     .font(.system(size: scoreSize, weight: .black, design: .rounded))
                     .foregroundStyle(.white)
+                    .monospacedDigit()
                     .contentTransition(.numericText())
             }
             .accessibilityElement(children: .combine)
@@ -127,7 +114,7 @@ struct GameStatusView: View {
         } label: {
             pauseArtwork
         }
-        .buttonStyle(.gameIcon)
+        .buttonStyle(HUDButtonPressStyle())
         .accessibilityLabel("Pause")
         .accessibilityIdentifier("game-pause")
         #endif
@@ -135,13 +122,19 @@ struct GameStatusView: View {
 
     private var pauseArtwork: some View {
         Image(systemName: "pause.fill")
-            .font(.headline.weight(.black))
+            .font(.subheadline.weight(.black))
             .foregroundStyle(AppTheme.ink)
-            .frame(minWidth: 44, minHeight: 44)
+            .frame(minWidth: 36, minHeight: 36)
             .padding(usesExpandedLayout ? 8 : 0)
-            .background(Circle().fill(AppTheme.creamHighlight))
-            .overlay(Circle().stroke(AppTheme.festivalGold, lineWidth: 3))
-            .shadow(color: .black.opacity(0.28), radius: 5, y: 3)
+            .background {
+                Circle().fill(AppTheme.goldGradient)
+                    .overlay(AppTheme.shineOverlay(cornerShape: Circle()))
+                    .overlay(Circle().strokeBorder(AppTheme.creamHighlight.opacity(0.8), lineWidth: 1))
+                    .shadow(color: AppTheme.lacquerDeep.opacity(0.7), radius: 3, y: 2)
+            }
+            // The visible disc is 36pt; the target stays a full 44pt.
+            .frame(minWidth: 44, minHeight: 44)
+            .contentShape(Rectangle())
     }
 
     @ViewBuilder
@@ -153,33 +146,35 @@ struct GameStatusView: View {
                 .font(.caption.weight(.bold))
                 .foregroundStyle(AppTheme.ink)
                 .padding(.horizontal, 10)
-                .padding(.vertical, 8)
-                .frame(minHeight: 34)
+                .padding(.vertical, 5)
+                .frame(minHeight: 30)
                 .background(AppTheme.creamHighlight, in: Capsule())
         }
     }
 
     private var goals: some View {
-        VStack(alignment: .leading, spacing: 4) {
+        let targets = gameModel.createLevelTargetDatas()
+        let layout = usesExpandedLayout
+            ? AnyLayout(VStackLayout(alignment: .leading, spacing: AppTheme.Space.xs))
+            : AnyLayout(HStackLayout(spacing: 6))
+        return layout {
             if usesExpandedLayout {
                 Text("GOALS")
-                    .font(.caption.weight(.black))
-                    .foregroundStyle(.white.opacity(0.72))
+                    .font(.caption.weight(.heavy))
+                    .foregroundStyle(AppTheme.cream)
+                    .accessibilityAddTraits(.isHeader)
+            } else {
+                Image(systemName: "target")
+                    .font(.system(size: goalIconSize, weight: .black))
+                    .foregroundStyle(AppTheme.festivalGold)
+                    .accessibilityLabel("GOALS")
             }
-            HStack(spacing: 8) {
-                if !usesExpandedLayout {
-                    Text("GOALS")
-                        .font(.system(size: goalLabelSize, weight: .black, design: .rounded))
-                        .foregroundStyle(.white.opacity(0.72))
-                }
-                LevelTargetView(
-                    levelTargetDatas: gameModel.createLevelTargetDatas(),
-                    pendingAmounts: Dictionary(uniqueKeysWithValues: gameModel.createLevelTargetDatas().map {
-                        ($0.id, feedback.pendingAmount(for: $0.id))
-                    }), impacts: feedback.impacts, reportsFrames: true
-                )
-                .frame(maxWidth: .infinity, alignment: .leading)
-            }
+            LevelTargetView(
+                levelTargetDatas: targets,
+                pendingAmounts: Dictionary(uniqueKeysWithValues: targets.map {
+                    ($0.id, feedback.pendingAmount(for: $0.id))
+                }), impacts: feedback.impacts, reportsFrames: true
+            )
         }
     }
 
@@ -187,10 +182,10 @@ struct GameStatusView: View {
 
 private struct HUDLevelMedallion: View {
     let level: Int
-    @ScaledMetric(relativeTo: .caption2) private var labelSize = 8
-    @ScaledMetric(relativeTo: .title2) private var valueSize = 22
+    @ScaledMetric(relativeTo: .caption2) private var labelSize = 7
+    @ScaledMetric(relativeTo: .title2) private var valueSize = 18
     @ScaledMetric(relativeTo: .caption) private var demoSize = 13
-    @ScaledMetric(relativeTo: .caption) private var diameter = 54
+    @ScaledMetric(relativeTo: .caption) private var diameter = 44
 
     var body: some View {
         VStack(spacing: -2) {
@@ -204,53 +199,60 @@ private struct HUDLevelMedallion: View {
         }
         .foregroundStyle(AppTheme.ink)
         .frame(width: diameter, height: diameter)
-        .background(Circle().fill(AppTheme.creamHighlight))
-        .overlay(Circle().stroke(AppTheme.festivalGold, lineWidth: 3))
-        .shadow(color: .black.opacity(0.28), radius: 5, y: 3)
+        .background(Circle().fill(AppTheme.creamHighlight.gradient))
+        .overlay(Circle().strokeBorder(AppTheme.goldGradient, lineWidth: 2))
+        .shadow(color: .black.opacity(0.22), radius: 3, y: 2)
+        .accessibilityElement(children: .ignore)
+        .accessibilityLabel(level >= 1 ? Text("Level \(level)") : Text("DEMO"))
     }
 }
 
-private struct HUDStatTile: View {
-    let icon: String
-    let title: String
-    let value: String
-    let isCritical: Bool
+private struct HUDMovesTile: View {
+    let movesLeft: Int
+    @Environment(\.accessibilityReduceMotion) private var systemReduceMotion
+    @Environment(\.gameReducedEffects) private var reducedEffects
     @ScaledMetric(relativeTo: .caption2) private var labelSize = 8
-    @ScaledMetric(relativeTo: .title2) private var valueSize = 20
+    @ScaledMetric(relativeTo: .title2) private var valueSize = 18
+
+    private var isCritical: Bool { movesLeft <= 5 }
+    private var reduceMotion: Bool { systemReduceMotion || reducedEffects }
 
     var body: some View {
-        VStack(spacing: 0) {
-            HStack(spacing: 3) {
-                Image(systemName: icon)
-                Text(LocalizedStringKey(title))
-            }
-            .font(.system(size: labelSize, weight: .black, design: .rounded))
-            .opacity(0.78)
-
-            Text(value)
+        VStack(spacing: -2) {
+            Label("MOVES", systemImage: isCritical ? "exclamationmark.circle.fill" : "arrow.triangle.2.circlepath")
+                .font(.system(size: labelSize, weight: .heavy, design: .rounded))
+                .opacity(0.84)
+            Text("\(movesLeft)")
                 .font(.system(size: valueSize, weight: .black, design: .rounded))
-                .contentTransition(.numericText())
+                .monospacedDigit()
+                .contentTransition(.numericText(countsDown: true))
         }
         .foregroundStyle(isCritical ? Color.white : AppTheme.ink)
-        .padding(.horizontal, 6)
-        .padding(.vertical, 4)
-        .frame(minWidth: 55, minHeight: 48)
-        .background(
-            RoundedRectangle(cornerRadius: 14, style: .continuous)
-                .fill(isCritical ? Color.red : AppTheme.creamHighlight)
-        )
-        .overlay(
-            RoundedRectangle(cornerRadius: 14, style: .continuous)
-                .stroke(isCritical ? Color.white.opacity(0.75) : AppTheme.festivalGold, lineWidth: 2)
-        )
-        .shadow(color: .black.opacity(0.25), radius: 4, y: 3)
-        .animation(.spring(response: 0.3, dampingFraction: 0.62), value: value)
+        .padding(.horizontal, 5)
+        .padding(.vertical, 3)
+        .frame(minWidth: 50, minHeight: 42)
+        .background {
+            let plaque = RoundedRectangle(cornerRadius: AppTheme.Radius.sm + 1, style: .continuous)
+            plaque.fill(isCritical ? AnyShapeStyle(AppTheme.lacquerDeep) : AnyShapeStyle(AppTheme.creamHighlight.gradient))
+                .overlay(plaque.strokeBorder(AppTheme.goldGradient, lineWidth: 1.5))
+                .shadow(color: .black.opacity(0.24), radius: 3, y: 2)
+        }
+        .animation(reduceMotion ? nil : .easeOut(duration: 0.18), value: movesLeft)
+        .phaseAnimator([false, true, false], trigger: movesLeft) { content, emphasized in
+            content.scaleEffect(emphasized && !reduceMotion ? 1.08 : 1)
+        } animation: { emphasized in
+            guard !reduceMotion else { return nil }
+            return emphasized ? .easeOut(duration: 0.08) : .spring(response: 0.22, dampingFraction: 0.58)
+        }
+        .accessibilityElement(children: .ignore)
+        .accessibilityLabel("MOVES")
+        .accessibilityValue(Text("\(movesLeft)"))
     }
 }
 
 private struct HUDTimerPill: View {
     let secondsLeft: Int
-    @ScaledMetric(relativeTo: .subheadline) private var textSize = 14
+    @ScaledMetric(relativeTo: .subheadline) private var textSize = 13
 
     var body: some View {
         HStack(spacing: 4) {
@@ -262,10 +264,10 @@ private struct HUDTimerPill: View {
         .font(.system(size: textSize, weight: .black, design: .rounded))
         .foregroundStyle(secondsLeft <= 10 ? Color.white : AppTheme.ink)
         .padding(.horizontal, 10)
-        .padding(.vertical, 8)
-        .frame(minHeight: 34)
-        .background(Capsule().fill(secondsLeft <= 10 ? Color.red : AppTheme.creamHighlight))
-        .overlay(Capsule().stroke(.white.opacity(0.6), lineWidth: 1.5))
+        .padding(.vertical, 5)
+        .frame(minHeight: 30)
+        .background(Capsule().fill(secondsLeft <= 10 ? AnyShapeStyle(AppTheme.dangerGradient) : AnyShapeStyle(AppTheme.creamHighlight)))
+        .overlay(Capsule().strokeBorder(.white.opacity(0.55), lineWidth: 1))
     }
 }
 

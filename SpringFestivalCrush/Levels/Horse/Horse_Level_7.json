@@ -1,0 +1,41 @@
+{
+  "tiles": [
+    [0, 1, 1, 1, 1, 1, 1, 1, 0],
+    [1, 1, 9, 1, 1, 1, 9, 1, 1],
+    [1, 5, 1, 1, 1, 1, 1, 1, 1],
+    [1, 1, 1, 0, 0, 0, 1, 1, 1],
+    [1, 1, 1, 1, 6, 1, 1, 5, 1],
+    [1, 1, 1, 1, 1, 1, 1, 1, 1],
+    [0, 1, 1, 1, 1, 1, 1, 1, 0]
+  ],
+  "moves": 22,
+  "levelGoal": {
+    "firstStarScore": 1200,
+    "secondStarScore": 7700,
+    "thirdStarScore": 10600,
+    "levelTarget": {
+      "zodiac": 14
+    }
+  },
+  "difficulty": 2,
+  "possibleSymbols": ["firecracker", "redPocket", "dumpling", "lantern", "zodiac"],
+  "mechanicHint": "Follow the stream thaw to guide the Moon and Cloud Gifts.",
+  "deliveryStations": [
+    {"kind": "moon", "column": 2},
+    {"kind": "cloud", "column": 6}
+  ],
+  "stationGifts": [
+    {"kind": "moon", "column": 2, "row": 1},
+    {"kind": "cloud", "column": 6, "row": 1}
+  ],
+  "ice": [
+    [0, 0, 0, 0, 0, 0, 0, 0, 0],
+    [0, 0, 0, 0, 0, 0, 0, 0, 0],
+    [0, 0, 0, 0, 0, 0, 0, 0, 0],
+    [0, 0, 0, 0, 0, 0, 0, 0, 0],
+    [0, 0, 1, 0, 0, 0, 1, 0, 0],
+    [0, 0, 1, 0, 2, 0, 1, 0, 0],
+    [0, 0, 0, 0, 0, 0, 0, 0, 0]
+  ],
+  "snow": true
+}

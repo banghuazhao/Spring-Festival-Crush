@@ -35,8 +35,8 @@ extension GameScene {
             HapticManager.explosion()
             self.hitStop(0.08)
             self.screenShake(magnitude: 3.5, duration: 0.22)
-            self.playSound(.match, volume: 0.85, rate: 1.35)
-            self.playSound(.glissando, volume: 0.6)
+            self.playSound(.drum, volume: 0.7, rate: 1.12)
+            self.playSound(.glissando, volume: 0.6, ducksMusic: true)
         }]), withKey: "fiveRelease")
 
         let targets = chain.clearedSymbols.compactMap(\.sprite)

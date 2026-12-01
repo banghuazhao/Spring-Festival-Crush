@@ -1,0 +1,28 @@
+{
+  "tiles": [
+    [1, 1, 1, 1, 1, 1],
+    [1, 1, 1, 1, 1, 1],
+    [1, 9, 5, 1, 1, 1],
+    [1, 1, 1, 1, 1, 1],
+    [1, 1, 1, 5, 1, 1],
+    [1, 1, 1, 1, 1, 1]
+  ],
+  "moves": 14,
+  "levelGoal": {
+    "firstStarScore": 1100,
+    "secondStarScore": 5100,
+    "thirdStarScore": 6000,
+    "levelTarget": {
+      "lightningCombos": 2
+    }
+  },
+  "difficulty": 1,
+  "possibleSymbols": ["firecracker", "redPocket", "lantern", "zodiac"],
+  "mechanicHint": "Swap the Sun Gift sideways with Lightning, then clear the lane below it.",
+  "deliveryStations": [
+    {"kind": "sun", "column": 2}
+  ],
+  "stationGifts": [
+    {"kind": "sun", "column": 1, "row": 2}
+  ]
+}

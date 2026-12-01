@@ -1,0 +1,31 @@
+{
+  "tiles": [
+    [1, 1, 1, 0, 1, 1, 1],
+    [1, 1, 1, 1, 1, 1, 1],
+    [1, 9, 5, 1, 1, 1, 1],
+    [1, 1, 1, 1, 5, 9, 1],
+    [1, 1, 1, 5, 1, 1, 1],
+    [1, 1, 1, 1, 1, 1, 1],
+    [1, 1, 1, 5, 1, 1, 1]
+  ],
+  "moves": 20,
+  "levelGoal": {
+    "firstStarScore": 1300,
+    "secondStarScore": 9800,
+    "thirdStarScore": 10300,
+    "levelTarget": {
+      "lightningCombos": 2
+    }
+  },
+  "difficulty": 3,
+  "possibleSymbols": ["firecracker", "redPocket", "dumpling", "lantern", "zodiac"],
+  "mechanicHint": "Move both gifts sideways out of the two narrow approaches.",
+  "deliveryStations": [
+    {"kind": "sun", "column": 2},
+    {"kind": "moon", "column": 4}
+  ],
+  "stationGifts": [
+    {"kind": "sun", "column": 1, "row": 2},
+    {"kind": "moon", "column": 5, "row": 3}
+  ]
+}

@@ -3,27 +3,45 @@ import SwiftUI
 /// A static authored map, with no guessed candy colors or interaction with the live board.
 struct BoardScoutingView: View {
     let layout: BoardScoutingLayout
+    /// Drops the caption for side-by-side briefings; its sentence moves to the card's "?".
+    var isCompact = false
 
     var body: some View {
-        VStack(alignment: .leading, spacing: 10) {
-            Label("Board scout", systemImage: "map")
-                .font(.subheadline.bold())
-                .foregroundStyle(AppTheme.ink)
-                .accessibilityElement(children: .ignore)
-                .accessibilityLabel(Text("Board scout") + Text(verbatim: ". ") + accessibilitySummary)
-                .accessibilityAddTraits(.isHeader)
-                .accessibilityIdentifier("board-scouting-summary")
+        VStack(alignment: .leading, spacing: isCompact ? 6 : 10) {
+            Group {
+                if isCompact {
+                    Label { GameSectionLabel("Board scout") } icon: {
+                        Image(systemName: "map")
+                            .font(.caption.weight(.black))
+                            .foregroundStyle(AppTheme.festivalGoldDark)
+                    }
+                } else {
+                    Label("Board scout", systemImage: "map")
+                        .font(.subheadline.bold())
+                        .foregroundStyle(AppTheme.ink)
+                }
+            }
+            .accessibilityElement(children: .ignore)
+            .accessibilityLabel(Text("Board scout") + Text(verbatim: ". ") + accessibilitySummary)
+            .accessibilityAddTraits(.isHeader)
+            .accessibilityIdentifier("board-scouting-summary")
             BoardScoutingGridView(layout: layout)
+                .padding(AppTheme.Space.xs)
+                .background(AppTheme.cream, in: .rect(cornerRadius: AppTheme.Radius.sm))
+                .overlay {
+                    RoundedRectangle(cornerRadius: AppTheme.Radius.sm)
+                        .strokeBorder(AppTheme.festivalGoldDark.opacity(0.52), lineWidth: 1)
+                }
                 .frame(maxWidth: .infinity)
                 .accessibilityElement(children: .contain)
                 .accessibilityIdentifier("board-scouting-layout")
-            Text("Layout only. Plain spaces receive random tiles when you play.")
-                .font(.footnote)
-                .foregroundStyle(AppTheme.ink.opacity(0.8))
-                .fixedSize(horizontal: false, vertical: true)
+            if !isCompact {
+                Text("Layout only. Plain spaces receive random tiles when you play.")
+                    .font(.footnote)
+                    .foregroundStyle(AppTheme.ink.opacity(0.8))
+                    .fixedSize(horizontal: false, vertical: true)
+            }
         }
-        .padding(10)
-        .background(AppTheme.creamHighlight, in: .rect(cornerRadius: 12))
         .accessibilityElement(children: .contain)
         .accessibilityIdentifier("level-briefing-board-scout")
     }
@@ -46,7 +64,9 @@ struct BoardScoutingView: View {
         if layout.powerUpCount > 0 {
             summary = summary + separator + Text("Pre-placed power-ups: \(layout.powerUpCount).")
         }
-        if layout.giftCount > 0 || !layout.exitColumns.isEmpty {
+        if !layout.stations.isEmpty {
+            summary = summary + separator + Text("Gifts: \(layout.giftCount). Delivery stations: \(layout.stations.count).")
+        } else if layout.giftCount > 0 || !layout.exitColumns.isEmpty {
             summary = summary + separator + Text("Gifts: \(layout.giftCount). Bottom-row exits: \(layout.exitColumns.count).")
         }
         return summary

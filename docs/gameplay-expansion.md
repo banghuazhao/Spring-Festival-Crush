@@ -31,7 +31,7 @@ The first briefing at Rabbit 16 teaches chocolate. Reaching that level also unlo
 
 ## Blast preview
 
-With **Power-up blast previews** enabled in Settings, drag a power-up toward a neighboring movable tile and keep the finger on that neighbor to inspect the activating swap. Release there to commit through the normal move handler. Moving back to the original tile or ending elsewhere cancels the preview. Ordinary matching swaps retain their existing input path.
+With **Power-up blast previews** enabled in Settings, hold a tile briefly, then drag to a neighboring movable tile to inspect an activating swap. Release on the neighbor to swap. Moving back to the original tile or ending elsewhere cancels the preview. A regular swipe swaps as soon as it crosses into the next tile.
 
 The preview outlines cells touched directly by the power-up or pairing. Armor and ice can absorb a hit, and chain reactions or falling matches can reach beyond the outline. It is a planning aid for the direct footprint rather than a forecast of every eventual clear.
 

@@ -2,13 +2,14 @@ import SwiftUI
 
 struct LevelBriefingView: View {
     @AppStorage(TimedLevelTimerMode.preferenceKey) private var timerModeRawValue = TimedLevelTimerMode.standard.rawValue
+    @Environment(\.dynamicTypeSize) private var dynamicTypeSize
+    @ScaledMetric(relativeTo: .subheadline) private var goalMedallionSize: CGFloat = 36
     let level: Level
     let levelNumber: Int
     let zodiac: Zodiac
     let theme: ZodiacChapterTheme
     let savedBestStars: Int?
     private let scoutingLayout: BoardScoutingLayout?
-    @ScaledMetric(relativeTo: .subheadline) private var goalMinimumWidth: CGFloat = 72
 
     init(level: Level, levelNumber: Int, zodiac: Zodiac, theme: ZodiacChapterTheme, savedBestStars: Int?) {
         self.level = level
@@ -23,6 +24,7 @@ struct LevelBriefingView: View {
     private var ref: LevelRef { LevelRef(zodiac: zodiac.zodiacType, number: levelNumber) }
     private var bestScore: Int { BestScoreStore.best(for: zodiac.zodiacType, level: levelNumber) }
     private var timerMode: TimedLevelTimerMode { TimedLevelTimerMode(rawValue: timerModeRawValue) ?? .standard }
+    private var usesStackedLayout: Bool { dynamicTypeSize >= .xxLarge }
 
     /// Only the rules this level teaches: each is shown on the first level or two where it
     /// appears, then left to the rule handbook. A guardian's rules have their own card.
@@ -30,67 +32,13 @@ struct LevelBriefingView: View {
         RuleCurriculum.shared.lessons(for: ref).filter { $0.guardian == nil }
     }
 
+    private var targets: [LevelTargetData] {
+        level.levelGoal.levelTarget.getLevelTargetDatas(gameZodiac: zodiac).filter { $0.targetNum > 0 }
+    }
+
     var body: some View {
-        VStack(spacing: 12) {
-            HStack {
-                if let boss = level.boss {
-                    HStack(spacing: 6) {
-                        Text(verbatim: boss.configuration.kind.avatar)
-                        Text(boss.configuration.kind.title.replacingOccurrences(of: boss.configuration.kind.avatar, with: "")
-                            .trimmingCharacters(in: .whitespaces))
-                    }
-                    .font(.subheadline.weight(.heavy))
-                    .accessibilityElement(children: .combine)
-                    .accessibilityLabel(Text("ZODIAC BOSS") + Text(verbatim: ", ") + Text(boss.configuration.kind.title))
-                } else {
-                    DifficultyLanterns(difficulty: level.difficulty, tint: theme.accent)
-                        .accessibilityLabel(Text("CHALLENGE \(level.difficulty) / 5"))
-                }
-                Spacer()
-                if level.hasSnow { Label("瑞雪兆丰年", systemImage: "snowflake") }
-                HelpTipButton(size: 22, tint: theme.accent) { legend }
-                    .accessibilityIdentifier("level-briefing-help")
-            }
-            .font(.caption.weight(.heavy))
-            .foregroundStyle(theme.accent)
-
-            if let savedBestStars {
-                VStack(alignment: .leading, spacing: 6) {
-                    Text("Saved best: \(savedBestStars) of 3 stars")
-                        .font(.subheadline.weight(.semibold))
-                        .foregroundStyle(AppTheme.ink)
-                        .fixedSize(horizontal: false, vertical: true)
-                    HStack(spacing: 6) {
-                        ForEach(0..<3) { index in
-                            Image(systemName: index < savedBestStars ? "star.fill" : "star")
-                                .foregroundStyle(theme.accent)
-                                .accessibilityHidden(true)
-                        }
-                        if bestScore > 0 {
-                            Spacer(minLength: 12)
-                            Label {
-                                Text(verbatim: bestScore.formatted())
-                            } icon: {
-                                Image(systemName: "trophy.fill")
-                            }
-                            .font(.subheadline.weight(.semibold).monospacedDigit())
-                            .foregroundStyle(AppTheme.ink.opacity(0.75))
-                            .accessibilityElement(children: .ignore)
-                            .accessibilityLabel(Text("Best score: \(bestScore)"))
-                        }
-                    }
-                    .font(.title3)
-                }
-                .frame(maxWidth: .infinity, alignment: .leading)
-                .padding(10)
-                .background(AppTheme.creamHighlight, in: .rect(cornerRadius: 12))
-                .accessibilityElement(children: .combine)
-                .accessibilityIdentifier("level-briefing-best-stars")
-            }
-
-            if let scoutingLayout {
-                BoardScoutingView(layout: scoutingLayout)
-            }
+        VStack(spacing: AppTheme.Space.md) {
+            missionCard
 
             if let boss = level.boss {
                 BossRulesView(kind: boss.configuration.kind)
@@ -98,77 +46,251 @@ struct LevelBriefingView: View {
             if !lessons.isEmpty {
                 RuleLessonsView(rules: lessons) { RuleCurriculum.shared.introduces($0, at: ref) }
             }
+        }
+        .frame(maxWidth: .infinity)
+    }
 
-            HStack(spacing: 8) {
-                statChip(systemImage: "arrow.left.arrow.right", value: "\(level.maximumMoves)")
-                    .accessibilityLabel(Text("\(level.maximumMoves) moves"))
-                if level.timeLimit != nil {
-                    if let seconds = timerMode.seconds(for: level.timeLimit) {
-                        statChip(systemImage: "timer", value: "\(seconds)s")
-                            .accessibilityLabel(Text("\(seconds) seconds"))
-                    } else {
-                        statChip(systemImage: "timer", value: timerMode.title)
-                            .accessibilityLabel(Text("Untimed"))
-                    }
+    private var missionCard: some View {
+        let frame = RoundedRectangle(cornerRadius: AppTheme.Radius.lg)
+        return VStack(spacing: 0) {
+            summaryRow
+                .padding(.horizontal, AppTheme.Space.md)
+                .padding(.vertical, AppTheme.Space.sm)
+                .background(AppTheme.cream)
+
+            Rectangle()
+                .fill(AppTheme.hairline)
+                .frame(height: 1)
+                .accessibilityHidden(true)
+
+            scoutingAndObjectives
+                .padding(AppTheme.Space.md)
+        }
+        .background(AppTheme.paper, in: frame)
+        .clipShape(frame)
+        .overlay(frame.strokeBorder(AppTheme.festivalGoldDark.opacity(0.52), lineWidth: 1))
+        .background(frame.fill(theme.accent.opacity(0.24)).offset(y: 3))
+        .padding(.bottom, 3)
+    }
+
+    private var summaryRow: some View {
+        HStack(alignment: .center, spacing: AppTheme.Space.sm) {
+            ViewThatFits(in: .horizontal) {
+                HStack(spacing: AppTheme.Space.sm) {
+                    challenge
+                    Spacer(minLength: AppTheme.Space.sm)
+                    limits
+                }
+                VStack(alignment: .leading, spacing: AppTheme.Space.xs) {
+                    challenge
+                    limits
                 }
             }
-            if level.timeLimit != nil, timerMode == .extraTime {
-                Text("Extra time: double the usual limit.")
-                    .font(.footnote).foregroundStyle(AppTheme.ink.opacity(0.7))
-            }
+            .frame(maxWidth: .infinity, alignment: .leading)
 
-            HStack(alignment: .top, spacing: 10) {
-                Image(systemName: "star.fill")
-                    .font(.system(size: 18, weight: .bold))
-                    .foregroundStyle(theme.accent)
-                    .accessibilityHidden(true)
-                VStack(alignment: .leading, spacing: 6) {
-                    Text("Complete the level to earn 1 star.")
-                    Text("2 stars: \(level.levelGoal.secondStarScore.formatted()) points")
-                    Text("3 stars: \(level.levelGoal.thirdStarScore.formatted()) points")
+            HelpTipButton(size: 20, tint: theme.accent) { legend }
+                .accessibilityIdentifier("level-briefing-help")
+        }
+    }
+
+    @ViewBuilder
+    private var challenge: some View {
+        if let boss = level.boss {
+            let kind = boss.configuration.kind
+            HStack(spacing: 6) {
+                Text(verbatim: kind.avatar)
+                Text(kind.title.replacingOccurrences(of: kind.avatar, with: "")
+                    .trimmingCharacters(in: .whitespaces))
+                    .fixedSize(horizontal: false, vertical: true)
+            }
+            .font(.subheadline.weight(.heavy))
+            .foregroundStyle(AppTheme.ink)
+            .accessibilityElement(children: .combine)
+            .accessibilityLabel(Text("ZODIAC BOSS") + Text(verbatim: ", ") + Text(kind.title))
+        } else {
+            DifficultyLanterns(difficulty: level.difficulty, tint: theme.accent)
+                .accessibilityLabel(Text("CHALLENGE \(level.difficulty) / 5"))
+        }
+    }
+
+    private var limits: some View {
+        ViewThatFits(in: .horizontal) {
+            HStack(spacing: AppTheme.Space.xs) { limitPills }
+            VStack(alignment: .leading, spacing: AppTheme.Space.xs) { limitPills }
+        }
+    }
+
+    @ViewBuilder
+    private var limitPills: some View {
+        if level.hasSnow {
+            Label("瑞雪兆丰年", systemImage: "snowflake")
+                .font(.caption.weight(.heavy))
+                .foregroundStyle(theme.accent)
+        }
+        GameStatPill(systemImage: "arrow.left.arrow.right", value: String(localized: "\(level.maximumMoves) moves"), tint: theme.accent)
+            .accessibilityLabel(Text("\(level.maximumMoves) moves"))
+        if level.timeLimit != nil {
+            if let seconds = timerMode.seconds(for: level.timeLimit) {
+                GameStatPill(systemImage: "timer", value: String(localized: "\(seconds)s"), tint: theme.accent)
+                    .accessibilityLabel(Text("\(seconds) seconds"))
+            } else {
+                GameStatPill(systemImage: "timer", value: timerMode.title, tint: theme.accent)
+                    .accessibilityLabel(Text("Untimed"))
+            }
+        }
+    }
+
+    @ViewBuilder
+    private var scoutingAndObjectives: some View {
+        if let scoutingLayout {
+            if usesStackedLayout {
+                VStack(spacing: AppTheme.Space.lg) {
+                    objectivePanel
+                    BoardScoutingView(layout: scoutingLayout)
                 }
-                .font(.subheadline.weight(.semibold))
-                .foregroundStyle(AppTheme.ink)
-                .frame(maxWidth: .infinity, alignment: .leading)
+            } else {
+                HStack(alignment: .top, spacing: AppTheme.Space.lg) {
+                    BoardScoutingView(layout: scoutingLayout, isCompact: true)
+                        .frame(maxWidth: .infinity)
+                    objectivePanel
+                        .frame(maxWidth: .infinity)
+                        .accessibilitySortPriority(1)
+                }
             }
-            .padding(10)
-            .background(AppTheme.creamHighlight, in: .rect(cornerRadius: 12))
+        } else {
+            objectivePanel
+        }
+    }
 
-            let targets = level.levelGoal.levelTarget.getLevelTargetDatas(gameZodiac: zodiac).filter { $0.targetNum > 0 }
+    private var objectivePanel: some View {
+        VStack(alignment: .leading, spacing: AppTheme.Space.md) {
             if !targets.isEmpty || level.boss != nil {
-                HStack(alignment: .center, spacing: 8) {
-                    Image(systemName: "target")
-                        .font(.system(size: 22, weight: .bold))
-                        .foregroundStyle(theme.accent)
-                        .accessibilityLabel(level.boss == nil ? Text("COMPLETE EVERY GOAL") : Text("Defeat the guardian AND complete every goal."))
-                    LazyVGrid(columns: [GridItem(.adaptive(minimum: goalMinimumWidth), spacing: 8)], spacing: 8) {
-                        if let boss = level.boss {
-                            goalCell {
-                                Text(verbatim: boss.configuration.kind.avatar).font(.system(size: 26))
-                                    .frame(width: 30, height: 30)
-                            } count: {
-                                Label("\(boss.configuration.health)", systemImage: "heart.fill")
-                                    .labelStyle(.titleAndIcon)
-                                    .fixedSize(horizontal: true, vertical: false)
-                                    .foregroundStyle(AppTheme.festivalRed)
-                            }
-                            .accessibilityLabel(Text("Boss health") + Text(verbatim: " \(boss.configuration.health)"))
-                        }
-                        ForEach(targets) { target in
-                            goalCell {
-                                target.image.resizable().scaledToFit().frame(width: 30, height: 30)
-                            } count: {
-                                Text(target.targetNum, format: .number)
-                            }
-                            .accessibilityLabel("\(target.targetNum) \(goalName(target.imageName))")
-                        }
-                    }
+                objectives
+                Divider().overlay(AppTheme.hairline)
+            }
+            scoring
+        }
+        .frame(maxWidth: .infinity, alignment: .leading)
+        .accessibilityElement(children: .contain)
+    }
+
+    private var objectives: some View {
+        VStack(alignment: .leading, spacing: AppTheme.Space.sm) {
+            Label { GameSectionLabel("GOALS") } icon: {
+                Image(systemName: "target")
+                    .font(.caption.weight(.black))
+                    .foregroundStyle(theme.accent)
+            }
+            .accessibilityElement(children: .ignore)
+            .accessibilityLabel(level.boss == nil ? Text("COMPLETE EVERY GOAL") : Text("Defeat the guardian AND complete every goal."))
+            .accessibilityAddTraits(.isHeader)
+
+            if let boss = level.boss {
+                goalRow(count: boss.configuration.health, label: Text("Boss health")) {
+                    Text(verbatim: boss.configuration.kind.avatar).font(.title3)
+                }
+            }
+            ForEach(targets) { target in
+                goalRow(count: target.targetNum, label: Text(verbatim: goalName(target.imageName))) {
+                    target.image.resizable().scaledToFit()
                 }
             }
         }
-        .frame(maxWidth: .infinity)
-        .padding(14)
-        .background(theme.sky.opacity(0.7), in: .rect(cornerRadius: 18))
+    }
+
+    private func goalRow<Art: View>(count: Int, label: Text, @ViewBuilder art: () -> Art) -> some View {
+        HStack(spacing: AppTheme.Space.sm) {
+            art()
+                .padding(goalMedallionSize / 6)
+                .frame(width: goalMedallionSize, height: goalMedallionSize)
+                .background(AppTheme.goldGradient, in: .circle)
+                .overlay(Circle().strokeBorder(AppTheme.festivalGoldDark.opacity(0.55), lineWidth: 1))
+                .accessibilityHidden(true)
+            VStack(alignment: .leading, spacing: AppTheme.Space.xxs) {
+                Text(count, format: .number)
+                    .font(.system(.headline, design: .rounded, weight: .black))
+                    .monospacedDigit()
+                label
+                    .font(.caption.weight(.semibold))
+                    .fixedSize(horizontal: false, vertical: true)
+            }
+                .layoutPriority(1)
+        }
+        .foregroundStyle(AppTheme.ink)
+        .accessibilityElement(children: .ignore)
+        .accessibilityLabel(label)
+        .accessibilityValue(Text(count, format: .number))
+    }
+
+    private var scoring: some View {
+        VStack(alignment: .leading, spacing: AppTheme.Space.xs) {
+            Label { GameSectionLabel("Star targets") } icon: {
+                Image(systemName: "star")
+                    .font(.caption2.weight(.heavy))
+                    .foregroundStyle(AppTheme.ink.opacity(0.62))
+            }
+            .accessibilityAddTraits(.isHeader)
+
+            starTargets
+
+            if let savedBestStars {
+                bestRow(savedBestStars)
+            }
+        }
+        .frame(maxWidth: .infinity, alignment: .leading)
+    }
+
+    private var starTargets: some View {
+        VStack(spacing: AppTheme.Space.xs) {
+            starRow(count: 1) { Text("Finish the level") }
+            starRow(count: 2) { Text(verbatim: level.levelGoal.secondStarScore.formatted()) }
+            starRow(count: 3) { Text(verbatim: level.levelGoal.thirdStarScore.formatted()) }
+        }
+        .font(.system(.caption, design: .rounded, weight: .heavy).monospacedDigit())
+        .foregroundStyle(AppTheme.ink)
+        .accessibilityElement(children: .ignore)
+        .accessibilityLabel(
+            Text("Complete the level to earn 1 star.") + Text(verbatim: " ")
+                + Text("2 stars: \(level.levelGoal.secondStarScore.formatted()) points") + Text(verbatim: " ")
+                + Text("3 stars: \(level.levelGoal.thirdStarScore.formatted()) points")
+        )
+    }
+
+    private func starRow<Value: View>(count: Int, @ViewBuilder value: () -> Value) -> some View {
+        HStack(spacing: 1) {
+            ForEach(0..<count, id: \.self) { _ in
+                Image(systemName: "star.fill")
+                    .font(.system(size: 10, weight: .black))
+                    .foregroundStyle(AppTheme.festivalGoldDark)
+            }
+            Spacer(minLength: AppTheme.Space.xs)
+            value()
+        }
+    }
+
+    private func bestRow(_ stars: Int) -> some View {
+        HStack(spacing: 2) {
+            ForEach(0..<3, id: \.self) { index in
+                Image(systemName: index < stars ? "star.fill" : "star")
+                    .font(.system(size: 11, weight: .bold))
+                    .foregroundStyle(theme.accent)
+            }
+            if bestScore > 0 {
+                Spacer(minLength: AppTheme.Space.xs)
+                Image(systemName: "trophy.fill")
+                    .font(.caption2)
+                    .foregroundStyle(AppTheme.festivalGoldDark)
+                Text(verbatim: bestScore.formatted())
+                    .font(.system(.caption, design: .rounded, weight: .heavy).monospacedDigit())
+                    .foregroundStyle(AppTheme.ink.opacity(0.8))
+            }
+        }
+        .padding(.top, 5)
+        .overlay(alignment: .top) { Rectangle().fill(AppTheme.hairline).frame(height: 0.75) }
+        .accessibilityElement(children: .ignore)
+        .accessibilityLabel(Text("Saved best: \(stars) of 3 stars"))
+        .accessibilityValue(bestScore > 0 ? Text("Best score: \(bestScore)") : Text(verbatim: ""))
+        .accessibilityIdentifier("level-briefing-best-stars")
     }
 
     /// The words behind every picture on this card, each next to the icon it explains.
@@ -191,41 +313,18 @@ struct LevelBriefingView: View {
             } else {
                 HelpTipRow(Text("Untimed"), systemImage: "timer", tint: theme.accent)
             }
+            if timerMode == .extraTime {
+                HelpTipRow(Text("Extra time: double the usual limit."), systemImage: "timer", tint: theme.accent)
+            }
         }
         HelpTipRow(level.boss == nil ? Text("Complete every goal before you run out of moves.")
                                      : Text("Defeat the guardian AND complete every goal."),
                    systemImage: "target", tint: theme.accent)
-    }
-
-    private func statChip(systemImage: String, value: String) -> some View {
-        HStack(spacing: 5) {
-            Image(systemName: systemImage)
-                .font(.system(size: 13, weight: .black))
-                .foregroundStyle(theme.accent)
-            Text(verbatim: value)
-                .font(.system(.headline, design: .rounded, weight: .black))
-                .monospacedDigit()
-                .foregroundStyle(AppTheme.ink)
+        HelpTipRow(Text("Complete the level to earn 1 star."), systemImage: "star.fill", tint: theme.accent)
+        if scoutingLayout != nil {
+            HelpTipRow(Text("Layout only. Plain spaces receive random tiles when you play."),
+                       systemImage: "map", tint: theme.accent)
         }
-        .padding(.horizontal, 12)
-        .padding(.vertical, 6)
-        .background(AppTheme.creamHighlight, in: Capsule())
-        .overlay(Capsule().stroke(theme.accent.opacity(0.35), lineWidth: 1.5))
-        .accessibilityElement(children: .ignore)
-    }
-
-    private func goalCell<Art: View, Count: View>(@ViewBuilder art: () -> Art, @ViewBuilder count: () -> Count) -> some View {
-        VStack(spacing: 3) {
-            art()
-            count()
-                .font(.system(.subheadline, design: .rounded, weight: .black))
-                .monospacedDigit()
-        }
-        .foregroundStyle(AppTheme.ink)
-        .frame(maxWidth: .infinity)
-        .padding(.vertical, 8)
-        .background(AppTheme.creamHighlight, in: .rect(cornerRadius: 12))
-        .accessibilityElement(children: .ignore)
     }
 
     private func goalName(_ imageName: String) -> String {
@@ -239,6 +338,7 @@ struct LevelBriefingView: View {
         case "lock": String(localized: "locks")
         case "jelly": String(localized: "moon blossoms")
         case "ingredient": String(localized: "gifts to deliver")
+        case "stationDelivery": String(localized: "gifts for matching stations")
         case "lightningCombos": String(localized: "Lightning activations")
         case "fiveCombos": String(localized: "Lucky Five activations")
         case "enhancedCombos": String(localized: "Blast Tile activations")

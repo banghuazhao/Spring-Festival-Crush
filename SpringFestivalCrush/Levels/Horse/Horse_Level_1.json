@@ -1,0 +1,25 @@
+{
+  "tiles": [
+    [1, 1, 1, 1, 1],
+    [1, 1, 9, 1, 1],
+    [1, 1, 1, 1, 1],
+    [1, 5, 1, 1, 1],
+    [1, 1, 1, 1, 1]
+  ],
+  "moves": 9,
+  "levelGoal": {
+    "firstStarScore": 1000,
+    "secondStarScore": 2500,
+    "thirdStarScore": 2800,
+    "levelTarget": {}
+  },
+  "difficulty": 1,
+  "possibleSymbols": ["firecracker", "redPocket", "lantern", "zodiac"],
+  "mechanicHint": "Clear below the Sun Gift to bring it down to the Sun Station.",
+  "deliveryStations": [
+    {"kind": "sun", "column": 2}
+  ],
+  "stationGifts": [
+    {"kind": "sun", "column": 2, "row": 1}
+  ]
+}

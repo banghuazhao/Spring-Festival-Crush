@@ -1,5 +1,4 @@
-• Juega en los tableros con VoiceOver y escucha detalles de las fichas, objetivos y vistas previas de los potenciadores.
-• Explora con el teclado y con filas agrupadas en Control por botón.
-• Elige mensajes de voz breves o detallados y vuelve a escuchar el resultado de tu última jugada.
-• En los niveles contrarreloj, elige tiempo extra o un modo sin límite de tiempo.
-• Disfruta de texto que se adapta al tamaño configurado y de un foco más predecible al volver de una pausa y en las pantallas de resultados.
+- Explora los 20 niveles nuevos de Sunrise Meadows, el capítulo del Caballo, y enfréntate al guardián Sunrise Horse.
+- Lleva cada regalo marcado a la estación Sun, Moon o Cloud que tenga el mismo símbolo.
+- Practica las cinco combinaciones de potenciadores y prueba el desafío de Lightning en el Power-Up Workshop.
+- Descubre nuevas ilustraciones del zodiaco en el mapa principal.

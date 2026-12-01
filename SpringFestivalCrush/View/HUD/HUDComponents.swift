@@ -1,9 +1,3 @@
-//
-// Reusable game-HUD building blocks: a single-banner hint system (so two hints can never
-// stack on top of each other) and a data-driven booster tray (so adding a new booster is
-// a list entry, not a new one-off view).
-//
-
 import SwiftUI
 
 // MARK: - Banner
@@ -14,8 +8,6 @@ struct HUDBanner: Identifiable, Equatable {
     let id: String
     let text: String
     let icon: String?
-    let tint: Color
-
     static func == (lhs: HUDBanner, rhs: HUDBanner) -> Bool { lhs.id == rhs.id }
 }
 
@@ -24,137 +16,193 @@ struct HUDBanner: Identifiable, Equatable {
 /// reduced against a non-contributing sibling, dropping the banner on top of the HUD.
 struct HUDBannerView: View {
     let banner: HUDBanner
-    @ScaledMetric(relativeTo: .subheadline) private var textSize = 15
+    @Environment(\.accessibilityReduceMotion) private var systemReduceMotion
+    @Environment(\.gameReducedEffects) private var reducedEffects
+    @ScaledMetric(relativeTo: .subheadline) private var textSize = 13
 
     var body: some View {
         HStack(spacing: 6) {
             if let icon = banner.icon {
                 Image(systemName: icon)
+                    .foregroundStyle(AppTheme.festivalGold)
+                    .accessibilityHidden(true)
             }
-            Text(LocalizedStringKey(banner.text))
+            Text(banner.text)
                 .multilineTextAlignment(.center)
         }
         .font(.system(size: textSize, weight: .bold, design: .rounded))
-        .foregroundColor(.white)
-        .padding(.horizontal, 16)
-        .padding(.vertical, 10)
-        .background(Capsule().fill(banner.tint.opacity(0.85)))
-        .shadow(color: .black.opacity(0.2), radius: 6, y: 3)
-        .padding(.horizontal, 16)
-        .transition(.opacity.combined(with: .move(edge: .top)))
+        .foregroundStyle(AppTheme.creamHighlight)
+        .padding(.horizontal, AppTheme.Space.md)
+        .padding(.vertical, AppTheme.Space.sm)
+        .background {
+            Capsule().fill(AppTheme.lacquerDeep)
+                .overlay(AppTheme.shineOverlay(cornerShape: Capsule()).opacity(0.45))
+                .overlay(Capsule().strokeBorder(AppTheme.hairline))
+        }
+        .shadow(color: .black.opacity(0.2), radius: 4, y: 2)
+        .padding(.horizontal, AppTheme.Space.lg)
+        .transition(systemReduceMotion || reducedEffects ? .opacity : .opacity.combined(with: .move(edge: .top)))
         .allowsHitTesting(false)
+    }
+}
+
+struct HUDButtonPressStyle: ButtonStyle {
+    @Environment(\.accessibilityReduceMotion) private var systemReduceMotion
+    @Environment(\.gameReducedEffects) private var reducedEffects
+
+    func makeBody(configuration: Configuration) -> some View {
+        let pressed = configuration.isPressed
+        let reduceMotion = systemReduceMotion || reducedEffects
+        return configuration.label
+            .scaleEffect(pressed && !reduceMotion ? 0.92 : 1)
+            .offset(y: pressed && !reduceMotion ? 2 : 0)
+            .brightness(pressed ? -0.09 : 0)
+            .contentShape(Rectangle())
+            .animation(reduceMotion ? nil : .spring(response: 0.20, dampingFraction: 0.66), value: pressed)
     }
 }
 
 // MARK: - Booster tray
 
-/// One purchasable/usable booster shown in the in-game tray (hammer today, more later —
-/// adding a booster means appending to the array GameView builds, not writing a new view).
 struct BoosterItem: Identifiable {
-    let id: String
-    let icon: String
-    var imageName: String? = nil
-    var title: String = "Booster"
+    let tool: GameTool
     let count: Int
     let isActive: Bool
-    let activeGradient: LinearGradient
-    let idleGradient: LinearGradient
+    let isUnlimited: Bool
     let action: () -> Void
     let onRefill: () -> Void
+
+    var id: String { tool.id }
 }
 
 struct BoosterTrayView: View {
     let boosters: [BoosterItem]
     @Environment(\.dynamicTypeSize) private var dynamicTypeSize
+    @Environment(\.accessibilityReduceMotion) private var systemReduceMotion
+    @Environment(\.gameReducedEffects) private var reducedEffects
+
     private var usesExpandedLayout: Bool { dynamicTypeSize >= .xxLarge }
+    private var reduceMotion: Bool { systemReduceMotion || reducedEffects }
 
     var body: some View {
-        // Large text gets a full-width row per tool, including the tool's visible name.
         let layout = usesExpandedLayout
-            ? AnyLayout(VStackLayout(spacing: 8)) : AnyLayout(HStackLayout(spacing: 8))
+            ? AnyLayout(VStackLayout(spacing: AppTheme.Space.xs))
+            : AnyLayout(HStackLayout(spacing: 6))
         layout {
             ForEach(boosters) { booster in
-                let cardLayout = usesExpandedLayout
-                    ? AnyLayout(VStackLayout(spacing: 0)) : AnyLayout(HStackLayout(spacing: 0))
-                cardLayout {
-                    Button {
-                        HapticManager.buttonTap()
-                        booster.action()
-                    } label: {
-                        Group {
-                            if usesExpandedLayout {
-                                VStack(spacing: 8) {
-                                    Text(booster.title)
-                                        .font(.headline.weight(.heavy))
-                                        .multilineTextAlignment(.center)
-                                        .fixedSize(horizontal: false, vertical: true)
-                                        .frame(maxWidth: .infinity)
-                                    HStack(spacing: 8) {
-                                        artwork(for: booster)
-                                        chargeCount(for: booster)
-                                    }
-                                }
-                                .padding(12)
-                                .frame(maxWidth: .infinity)
-                            } else {
-                                HStack(spacing: 6) {
-                                    artwork(for: booster)
-                                    chargeCount(for: booster)
-                                }
-                                .padding(.leading, 8)
-                                .padding(.trailing, 2)
-                                .frame(minWidth: 52, minHeight: 52)
-                            }
-                        }
-                        .contentShape(Rectangle())
+                HStack(spacing: 0) {
+                    toolButton(for: booster)
+                    if !booster.isUnlimited {
+                        refillButton(for: booster)
                     }
-                    .buttonStyle(.gameIcon)
-                    .accessibilityLabel(Text(booster.title))
-                    .accessibilityValue(Text("\(booster.count) remaining"))
-                    .accessibilityAddTraits(booster.isActive ? .isSelected : [])
-                    .accessibilityHint(booster.count == 0 ? Text("Open ad refill") : Text("Use one charge without spending a move"))
-
-                    Button {
-                        HapticManager.buttonTap()
-                        booster.onRefill()
-                    } label: {
-                        Image(systemName: "plus.circle.fill")
-                            .font(.body.weight(.bold))
-                            .frame(width: usesExpandedLayout ? nil : 32)
-                            .frame(maxWidth: usesExpandedLayout ? .infinity : nil)
-                            .padding(.vertical, usesExpandedLayout ? 8 : 0)
-                            .frame(minHeight: 52)
-                            .contentShape(Rectangle())
-                    }
-                    .buttonStyle(.gameIcon)
-                    .accessibilityLabel(Text("Add \(booster.title)"))
-                    .accessibilityHint("Watch an optional ad for one charge")
                 }
-                .foregroundStyle(.white)
-                .background(booster.isActive ? booster.activeGradient : booster.idleGradient,
-                            in: RoundedRectangle(cornerRadius: 18))
-                .overlay(RoundedRectangle(cornerRadius: 18).stroke(
-                    booster.isActive ? AppTheme.festivalGold : .white.opacity(0.4), lineWidth: 2))
+                .foregroundStyle(AppTheme.creamHighlight)
+                .background {
+                    let face = RoundedRectangle(cornerRadius: AppTheme.Radius.lg, style: .continuous)
+                    face.fill(booster.isActive ? AppTheme.dangerGradient : AppTheme.lacquerGradient)
+                        .overlay(AppTheme.shineOverlay(cornerShape: face).opacity(0.46))
+                        .overlay(face.strokeBorder(AppTheme.goldGradient.opacity(booster.isActive ? 1 : 0.48),
+                                                   lineWidth: booster.isActive ? 2 : 1))
+                        .shadow(color: AppTheme.lacquerDeep.opacity(0.55), radius: 1, y: 2)
+                }
             }
         }
-        .transition(.move(edge: .bottom).combined(with: .opacity))
     }
-    @ViewBuilder
+
+    private func toolButton(for booster: BoosterItem) -> some View {
+        Button {
+            HapticManager.buttonTap()
+            booster.action()
+        } label: {
+            Group {
+                if usesExpandedLayout {
+                    HStack(spacing: AppTheme.Space.sm) {
+                        artwork(for: booster)
+                        Text(booster.tool.title)
+                            .font(.headline.weight(.semibold))
+                            .fixedSize(horizontal: false, vertical: true)
+                            .frame(maxWidth: .infinity, alignment: .leading)
+                        chargeCount(for: booster)
+                    }
+                    .padding(.horizontal, AppTheme.Space.sm)
+                } else {
+                    HStack(spacing: 5) {
+                        artwork(for: booster)
+                        chargeCount(for: booster)
+                    }
+                    .padding(.leading, 6)
+                    .padding(.trailing, booster.isUnlimited ? 8 : 0)
+                }
+            }
+            .padding(.vertical, usesExpandedLayout ? AppTheme.Space.xs : 0)
+            .frame(minWidth: 44, maxWidth: usesExpandedLayout ? .infinity : nil, minHeight: 46)
+            .contentShape(Rectangle())
+        }
+        .buttonStyle(HUDButtonPressStyle())
+        .accessibilityLabel(Text(booster.tool.title))
+        .accessibilityValue(booster.isUnlimited ? Text("Unlimited") : Text("\(booster.count) remaining"))
+        .accessibilityAddTraits(booster.isActive ? .isSelected : [])
+        .accessibilityHint(booster.isUnlimited ? Text("Use without spending a move")
+            : (booster.count == 0 ? Text("Open ad refill") : Text("Use one charge without spending a move")))
+    }
+
+    private func refillButton(for booster: BoosterItem) -> some View {
+        Button {
+            HapticManager.buttonTap()
+            booster.onRefill()
+        } label: {
+            Image(systemName: "plus")
+                .font(.system(.caption2, design: .rounded, weight: .black))
+                .foregroundStyle(AppTheme.ink)
+                .frame(minWidth: 18, minHeight: 18)
+                .background {
+                    Circle().fill(AppTheme.goldGradient)
+                        .overlay(Circle().strokeBorder(AppTheme.creamHighlight.opacity(0.55), lineWidth: 0.75))
+                        .shadow(color: AppTheme.lacquerDeep.opacity(0.72), radius: 1.5, y: 1.5)
+                }
+                .frame(minWidth: 44, minHeight: 44)
+                .contentShape(Rectangle())
+        }
+        .buttonStyle(HUDButtonPressStyle())
+        .accessibilityLabel(Text("Add \(booster.tool.title)"))
+        .accessibilityHint("Watch an optional ad for one charge")
+    }
+
     private func artwork(for booster: BoosterItem) -> some View {
-        if let imageName = booster.imageName {
-            Image(imageName)
-                .resizable()
-                .scaledToFit()
-                .frame(width: 32, height: 32)
+        Image(booster.tool.imageName)
+            .resizable()
+            .scaledToFit()
+            .frame(width: 30, height: 30)
+            .overlay(alignment: .topLeading) {
+                if booster.isActive {
+                    Image(systemName: "checkmark.circle.fill")
+                        .font(.caption2.weight(.bold))
+                        .foregroundStyle(AppTheme.festivalGold)
+                        .background(AppTheme.lacquerDeep, in: Circle())
+                        .offset(x: -3, y: -2)
+                }
+            }
+            .phaseAnimator([false, true, false], trigger: booster.isActive) { content, emphasized in
+                content.scaleEffect(emphasized && !reduceMotion ? 1.12 : 1)
+            } animation: { emphasized in
+                guard !reduceMotion else { return nil }
+                return emphasized ? .easeOut(duration: 0.08) : .spring(response: 0.22, dampingFraction: 0.60)
+            }
+            .accessibilityHidden(true)
+    }
+
+    @ViewBuilder
+    private func chargeCount(for booster: BoosterItem) -> some View {
+        if booster.isUnlimited {
+            Image(systemName: "infinity")
+                .font(.system(.subheadline, design: .rounded, weight: .black))
+                .foregroundStyle(AppTheme.festivalGold)
         } else {
-            Image(systemName: booster.icon)
+            Text("\(booster.count)")
+                .font(.system(.subheadline, design: .rounded, weight: .heavy))
+                .monospacedDigit()
+                .contentTransition(.numericText())
+                .animation(reduceMotion ? nil : .easeOut(duration: 0.20), value: booster.count)
         }
     }
-
-    private func chargeCount(for booster: BoosterItem) -> some View {
-        Text("\(booster.count)")
-            .font(.headline.weight(.heavy))
-            .monospacedDigit()
-    }
-
 }

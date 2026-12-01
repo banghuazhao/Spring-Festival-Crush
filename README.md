@@ -18,7 +18,7 @@
 ## ✨ Features
 
 * 🎉 **Festive Theme**: Dive into the spirit of the Spring Festival with themed levels and elements that bring the celebration to life.
-* 🧩 **Challenging Gameplay**: Explore 80 levels across four zodiac chapters, including compact tactical boards, alternate guardian arenas, power-up mastery missions, gift deliveries and mixed-goal capstones.
+* 🧩 **Challenging Gameplay**: Explore 140 levels across seven zodiac chapters, from Rat to Horse, including compact tactical boards, alternate guardian arenas, power-up mastery missions, gift deliveries and mixed-goal capstones.
 * ⚡ **Smooth Experience**: Enjoy fluid animations and intuitive controls for a seamless gaming experience.
 * 🎵 **Immersive Audio**: Experience traditional Chinese music and sound effects that enhance the festive atmosphere.
 * 🌟 **Multiple Zodiac Themes**: Play through different Chinese zodiac animal themes with unique challenges.
@@ -32,9 +32,11 @@
 * 🔄 **Ruyi Swap**: A new tool that swaps any two neighbouring tiles — no match needed, no move spent.
 * 🎆 **Festival Finale**: Leftover moves burst into fireworks, with guzheng notes that climb with every cascade.
 * 🍫 **Chocolate Garden**: Tend moon blossoms while containing a spreading chocolate pocket in Rabbit 16.
-* 🔍 **Power-Up Blast Previews**: Drag an activating power-up swap to inspect its direct footprint, then release on the neighboring tile to commit.
+* 🔍 **Power-Up Blast Previews**: Hold a tile briefly, then drag to a neighbor to inspect direct hits before releasing. Quick swipes swap immediately.
+* ⚡ **Power-Up Workshop**: Starting at Rat 6, open the Rule Handbook to try all five power-up combinations and a two-move Lightning challenge. Practice retries are free.
 * ⚡ **Power-Up Mastery**: Complete activation missions with direct powers, pairings and chain reactions.
 * 🎁 **Gift Delivery**: Open paths to the bottom exits or collect a gift directly with a special blast or Hammer.
+* 🐴 **Sunrise Meadows**: Route marked gifts to matching Sun, Moon, and Cloud stations. Deliver to the Sunrise Horse’s highlighted checkpoint to stop its next charge.
 * 💡 **Goal-Aware Hints**: Quiet move outlines consider the goals still unfinished on the board.
 * 🏮 **Chapter Capstones**: Put gift delivery and power-up mastery together in each chapter's level 20.
 * 🗺️ **Board Scouting**: Inspect fixed obstacles, overlays, gifts and starting powers before playing; random tile spaces stay neutral.

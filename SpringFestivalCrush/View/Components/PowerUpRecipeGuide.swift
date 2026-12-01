@@ -1,11 +1,13 @@
 import SwiftUI
 
-/// A static reference for existing combinations; opening it never starts a game or uses a move.
+/// The handbook's combination reference with optional links to practice boards.
 struct PowerUpRecipeGuide: View {
     @State private var isExpanded: Bool
+    private let onPractice: ((PowerUpPractice) -> Void)?
 
-    init(initiallyExpanded: Bool = false) {
+    init(initiallyExpanded: Bool = false, onPractice: ((PowerUpPractice) -> Void)? = nil) {
         _isExpanded = State(initialValue: initiallyExpanded)
+        self.onPractice = onPractice
     }
 
     var body: some View {
@@ -17,12 +19,25 @@ struct PowerUpRecipeGuide: View {
                     .fixedSize(horizontal: false, vertical: true)
 
                 ForEach(PowerUpCombination.allCases) { combination in
-                    PowerUpRecipeRow(combination: combination)
+                    PowerUpRecipeRow(combination: combination, onPractice: onPractice)
+                }
+
+                if let onPractice {
+                    Button {
+                        HapticManager.buttonTap()
+                        onPractice(.lightningChallenge)
+                    } label: {
+                        Label("Lightning challenge", systemImage: "bolt.fill")
+                            .fixedSize(horizontal: false, vertical: true)
+                            .frame(maxWidth: .infinity, alignment: .leading)
+                    }
+                    .buttonStyle(.gameGold)
+                    .accessibilityIdentifier("workshop-lightning-challenge")
                 }
             }
             .padding(.top, 8)
         } label: {
-            Label("Combo recipes", systemImage: "sparkles")
+            Label(onPractice == nil ? LocalizedStringKey("Combo recipes") : "Power-Up Workshop", systemImage: "sparkles")
                 .font(.headline)
                 .foregroundStyle(AppTheme.ink)
                 .fixedSize(horizontal: false, vertical: true)

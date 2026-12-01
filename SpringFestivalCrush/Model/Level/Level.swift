@@ -13,6 +13,8 @@ class Level {
     let difficulty: Int
     let armorGrid: [[Int]]?
     var boss: BossEncounter?
+    let deliveryStations: [Int: DeliveryStationKind]
+    private let stationGifts: [LevelData.StationGift]
 
     var levelGoal: LevelGoal
     var noShuffle: Bool = false
@@ -27,10 +29,14 @@ class Level {
     // Ice layers to apply to freshly-spawned symbols, keyed by board position. Consumed in
     // createInitialSymbols(); only applies once, at level start (ice never re-forms later).
     private var iceGrid: Array2D<Int>
+    private var scriptedRefills = [SymbolType]().makeIterator()
 
-    init?(filename: String) {
-        // 1
+    convenience init?(filename: String) {
         guard let levelData = LevelData.loadFrom(file: filename) else { return nil }
+        self.init(data: levelData)
+    }
+
+    init(data levelData: LevelData) {
         // 2
         let tilesArray = levelData.tiles
 
@@ -47,7 +53,12 @@ class Level {
         hasSnow = levelData.snow ?? false
         difficulty = levelData.difficulty ?? 1
         armorGrid = levelData.armor
-        boss = levelData.boss.map(BossEncounter.init)
+        let stations = Dictionary(uniqueKeysWithValues: (levelData.deliveryStations ?? []).map { ($0.column, $0.kind) })
+        deliveryStations = stations
+        let gifts = levelData.stationGifts ?? []
+        stationGifts = gifts
+        boss = levelData.boss.map { BossEncounter(configuration: $0, stationColumns: stations.keys.sorted()) }
+        // Older levels name a track here. Playback uses the zodiac theme instead.
         if let bgMusic = levelData.bgMusic {
             self.bgMusic = bgMusic
         } else {
@@ -55,6 +66,7 @@ class Level {
         }
 
         levelGoal = levelData.levelGoal
+        levelGoal.levelTarget.stationDelivery = gifts.isEmpty ? nil : gifts.count
         noShuffle = levelData.noShuffle ?? false
 
         // 3
@@ -120,6 +132,20 @@ class Level {
             detectPossibleSwaps()
         } while possibleSwaps.count == 0 || hasAnyExistingMatch()
         return set
+    }
+
+    func dealWorkshopOpening(_ practice: PowerUpPractice) -> Set<Symbol> {
+        scriptedRefills = practice.scriptedRefills.makeIterator()
+        var opening = Set<Symbol>()
+        for (row, types) in practice.opening.reversed().enumerated() {
+            for (column, type) in types.enumerated() {
+                let symbol = Symbol(column: column, row: row, symbolType: type)
+                symbols[column, row] = symbol
+                opening.insert(symbol)
+            }
+        }
+        detectPossibleSwaps()
+        return opening
     }
 
     /// Rearrange the live board, never recreate it from the authored level layout.
@@ -262,7 +288,10 @@ class Level {
                             symbols[column, row - 2]?.type == symbolType)
                 }
 
-                let symbol = Symbol(column: column, row: row, symbolType: symbolType)
+                let station = symbolType == .ingredient ? stationGifts.first {
+                    $0.column == column && $0.row == numRows - row - 1
+                }?.kind : nil
+                let symbol = Symbol(column: column, row: row, symbolType: symbolType, deliveryStation: station)
                 // Ice only ever wraps a normal randomly-spawned symbol, never a lock/special.
                 if isPlainRandomTile, let iceLayers = iceGrid[column, row], iceLayers > 0 {
                     symbol.iceLayer = iceLayers
@@ -416,6 +445,20 @@ class Level {
         if swap.symbolA.isSpecialPowerUp { return swap.symbolB.isMovable() }
         if swap.symbolB.isSpecialPowerUp { return swap.symbolA.isMovable() }
         return possibleSwaps.contains(swap)
+    }
+
+    func swapsActivatingPowerUps() -> Set<Swap> {
+        var swaps = Set<Swap>()
+        for piece in symbols.nonNilElements() where piece.isSpecialPowerUp {
+            for position in adjacentPositions(column: piece.column, row: piece.row) {
+                let column = position[0], row = position[1]
+                if isPositionInside(column: column, row: row),
+                   let other = symbols[column, row], other.isMovable() {
+                    swaps.insert(Swap(symbolA: piece, symbolB: other))
+                }
+            }
+        }
+        return swaps
     }
 
     // Returns non-nil chains when the swap activates a five or lightning power-up.
@@ -792,7 +835,7 @@ class Level {
     private func removeSymbols(in chains: Set<Chain>) {
         var resisted = Set<ObjectIdentifier>()
         for symbol in Set(chains.flatMap(\.symbols)) {
-            guard symbols[symbol.column, symbol.row] === symbol else { continue }
+            guard symbols[symbol.column, symbol.row] === symbol, symbol.deliveryStation == nil else { continue }
             if symbol.armorLayers > 0 || symbol.armorHitThisTurn {
                 if !symbol.armorHitThisTurn { symbol.armorLayers = max(0, symbol.armorLayers - 1) }
                 symbol.armorHitThisTurn = true
@@ -819,10 +862,16 @@ class Level {
         let attacks = encounter.advanceTurn()
         boss = encounter
         guard attacks else { return false }
+        if encounter.configuration.kind == .snake {
+            slitherVines(towardRight: encounter.slithersRight)
+        }
         let all = symbols.nonNilElements()
-        // The Rabbit's locks pin tiles in place, so they count against the same budget.
-        let isRabbit = encounter.configuration.kind == .rabbit
-        let budget = max(0, 12 - all.filter { $0.isFrozen || $0.armorLayers > 0 || (isRabbit && $0.type == .lock) }.count)
+        // Guardian locks pin tiles in place, so they count against the same budget.
+        let usesLocks = [.rabbit, .horse].contains(encounter.configuration.kind)
+        let isSnake = encounter.configuration.kind == .snake
+        let budget = max(0, 12 - all.filter {
+            $0.isFrozen || $0.armorLayers > 0 || (usesLocks && $0.type == .lock) || (isSnake && $0.type == .chocolate)
+        }.count)
         let candidates = all.filter {
             $0.type.isNormalMatchable && !$0.isFrozen && $0.armorLayers == 0
         }.sorted { ($0.row, $0.column) < ($1.row, $1.column) }
@@ -840,23 +889,58 @@ class Level {
         case .rabbit:
             // Top of the column first, so the lock lands where the player is looking.
             targets = candidates.filter { $0.column == encounter.attackLane % numColumns }.reversed()
+        case .dragon:
+            // Breath falls from the top of the marked column.
+            targets = candidates.filter { $0.column == encounter.attackLane % numColumns }.reversed()
+        case .snake:
+            targets = candidates.filter { $0.column == encounter.attackLane % numColumns }.reversed()
+        case .horse:
+            targets = candidates.filter { $0.column == encounter.attackLane && $0.row > 0 }.reversed()
         }
-        for target in targets.prefix(min(budget, encounter.configuration.kind == .ox ? 3 : 2)) {
+        let growth = switch encounter.configuration.kind {
+        case .ox: 3
+        case .snake: 1
+        default: 2
+        }
+        for target in targets.prefix(min(budget, growth)) {
             switch encounter.configuration.kind {
             case .tiger: target.iceLayer = 1
-            case .rabbit:
+            case .rabbit, .horse:
                 target.type = .lock
                 tiles[target.column, target.row]?.type = .lock
             case .rat, .ox: target.armorLayers = 1
+            case .dragon:
+                if encounter.landedBreathIsFrost { target.iceLayer = 1 } else { target.armorLayers = 1 }
+            case .snake:
+                target.type = .chocolate
+                tiles[target.column, target.row]?.type = .chocolate
             }
         }
         return true
     }
 
+    /// Each vine steps one cell. The leading vine moves first so a line can follow itself.
+    private func slitherVines(towardRight: Bool) {
+        let step = towardRight ? 1 : -1
+        let vines = symbols.nonNilElements().filter { $0.type == .chocolate }
+            .sorted { towardRight ? $0.column > $1.column : $0.column < $1.column }
+        for vine in vines {
+            let column = vine.column + step
+            guard isPositionInside(column: column, row: vine.row),
+                  let dest = symbols[column, vine.row],
+                  dest.type.isNormalMatchable, !dest.isFrozen, dest.armorLayers == 0 else { continue }
+            let carried = dest.type
+            dest.type = .chocolate
+            tiles[column, vine.row]?.type = .chocolate
+            vine.type = carried
+            tiles[vine.column, vine.row]?.type = .normal
+        }
+    }
+
     // Booster: instantly clears a single tile without requiring a match, at no move cost.
     func useHammer(atColumn column: Int, row: Int) -> Chain? {
         guard isPositionInside(column: column, row: row),
-              let symbol = symbols[column, row] else { return nil }
+              let symbol = symbols[column, row], symbol.deliveryStation == nil else { return nil }
         let chain = Chain(chainType: .single)
         chain.add(symbol: symbol)
         removeSymbols(in: [chain])
@@ -968,18 +1052,32 @@ class Level {
         return nil
     }
 
-    // Called after every fillHoles() pass. Any ingredient symbol that has settled at the
-    // bottom row is considered delivered — removed from the board (the next topUpSymbols
-    // pass refills the hole) and reported so the caller can update the escort target/score.
+    var hasStationDeliveryAtBottom: Bool {
+        deliveryStations.contains { column, station in symbols[column, 0]?.deliveryStation == station }
+    }
+
+    // Ordinary gifts leave from any bottom cell. Marked parcels leave only at their matching station.
     func collectIngredientsAtBottom() -> [Symbol] {
         var collected: [Symbol] = []
+        var ordinaryCount = 0
+        var stationCount = 0
         for column in 0 ..< numColumns {
             guard let symbol = symbols[column, 0], symbol.type == .ingredient else { continue }
+            if let station = symbol.deliveryStation {
+                guard deliveryStations[column] == station else { continue }
+                stationCount += 1
+                boss?.receiveStationDelivery(at: column)
+            } else {
+                ordinaryCount += 1
+            }
             collected.append(symbol)
             symbols[column, 0] = nil
         }
         if let ingredient = levelGoal.levelTarget.ingredient {
-            levelGoal.levelTarget.ingredient = max(0, ingredient - collected.count)
+            levelGoal.levelTarget.ingredient = max(0, ingredient - ordinaryCount)
+        }
+        if let remaining = levelGoal.levelTarget.stationDelivery {
+            levelGoal.levelTarget.stationDelivery = max(0, remaining - stationCount)
         }
         return collected
     }
@@ -1125,9 +1223,13 @@ class Level {
                     if tiles[column, tempRow] != nil {
                         // 3
                         var newSymbolType: SymbolType
-                        repeat {
-                            newSymbolType = SymbolType.randomMovableSymbolType(possibleSymbols)
-                        } while newSymbolType == symbolType
+                        if let scripted = scriptedRefills.next() {
+                            newSymbolType = scripted
+                        } else {
+                            repeat {
+                                newSymbolType = SymbolType.randomMovableSymbolType(possibleSymbols)
+                            } while newSymbolType == symbolType
+                        }
                         symbolType = newSymbolType
                         // 4
                         let symbol = Symbol(column: column, row: tempRow, symbolType: symbolType)
@@ -1196,6 +1298,7 @@ class Level {
             && levelGoal.levelTarget.lock ?? 0 <= 0
             && levelGoal.levelTarget.jelly ?? 0 <= 0
             && levelGoal.levelTarget.ingredient ?? 0 <= 0
+            && levelGoal.levelTarget.stationDelivery ?? 0 <= 0
             && levelGoal.levelTarget.lightningCombos ?? 0 <= 0
             && levelGoal.levelTarget.fiveCombos ?? 0 <= 0
             && levelGoal.levelTarget.enhancedCombos ?? 0 <= 0

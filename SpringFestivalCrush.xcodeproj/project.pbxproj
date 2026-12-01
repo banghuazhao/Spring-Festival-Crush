@@ -7,6 +7,73 @@
 	objects = {
 
 /* Begin PBXBuildFile section */
+		A70F00000000000000010001 /* Horse_Level_1.json in Resources */ = {isa = PBXBuildFile; fileRef = A70F00000000000000000001 /* Horse_Level_1.json */; };
+		A70F00000000000000010002 /* Horse_Level_2.json in Resources */ = {isa = PBXBuildFile; fileRef = A70F00000000000000000002 /* Horse_Level_2.json */; };
+		A70F00000000000000010003 /* Horse_Level_3.json in Resources */ = {isa = PBXBuildFile; fileRef = A70F00000000000000000003 /* Horse_Level_3.json */; };
+		A70F00000000000000010004 /* Horse_Level_4.json in Resources */ = {isa = PBXBuildFile; fileRef = A70F00000000000000000004 /* Horse_Level_4.json */; };
+		A70F00000000000000010005 /* Horse_Level_5.json in Resources */ = {isa = PBXBuildFile; fileRef = A70F00000000000000000005 /* Horse_Level_5.json */; };
+		A70F00000000000000010006 /* Horse_Level_6.json in Resources */ = {isa = PBXBuildFile; fileRef = A70F00000000000000000006 /* Horse_Level_6.json */; };
+		A70F00000000000000010007 /* Horse_Level_7.json in Resources */ = {isa = PBXBuildFile; fileRef = A70F00000000000000000007 /* Horse_Level_7.json */; };
+		A70F00000000000000010008 /* Horse_Level_8.json in Resources */ = {isa = PBXBuildFile; fileRef = A70F00000000000000000008 /* Horse_Level_8.json */; };
+		A70F00000000000000010009 /* Horse_Level_9.json in Resources */ = {isa = PBXBuildFile; fileRef = A70F00000000000000000009 /* Horse_Level_9.json */; };
+		A70F0000000000000001000A /* Horse_Level_10.json in Resources */ = {isa = PBXBuildFile; fileRef = A70F0000000000000000000A /* Horse_Level_10.json */; };
+		A70F0000000000000001000B /* Horse_Level_11.json in Resources */ = {isa = PBXBuildFile; fileRef = A70F0000000000000000000B /* Horse_Level_11.json */; };
+		A70F0000000000000001000C /* Horse_Level_12.json in Resources */ = {isa = PBXBuildFile; fileRef = A70F0000000000000000000C /* Horse_Level_12.json */; };
+		A70F0000000000000001000D /* Horse_Level_13.json in Resources */ = {isa = PBXBuildFile; fileRef = A70F0000000000000000000D /* Horse_Level_13.json */; };
+		A70F0000000000000001000E /* Horse_Level_14.json in Resources */ = {isa = PBXBuildFile; fileRef = A70F0000000000000000000E /* Horse_Level_14.json */; };
+		A70F0000000000000001000F /* Horse_Level_15.json in Resources */ = {isa = PBXBuildFile; fileRef = A70F0000000000000000000F /* Horse_Level_15.json */; };
+		A70F00000000000000010010 /* Horse_Level_16.json in Resources */ = {isa = PBXBuildFile; fileRef = A70F00000000000000000010 /* Horse_Level_16.json */; };
+		A70F00000000000000010011 /* Horse_Level_17.json in Resources */ = {isa = PBXBuildFile; fileRef = A70F00000000000000000011 /* Horse_Level_17.json */; };
+		A70F00000000000000010012 /* Horse_Level_18.json in Resources */ = {isa = PBXBuildFile; fileRef = A70F00000000000000000012 /* Horse_Level_18.json */; };
+		A70F00000000000000010013 /* Horse_Level_19.json in Resources */ = {isa = PBXBuildFile; fileRef = A70F00000000000000000013 /* Horse_Level_19.json */; };
+		A70F00000000000000010014 /* Horse_Level_20.json in Resources */ = {isa = PBXBuildFile; fileRef = A70F00000000000000000014 /* Horse_Level_20.json */; };
+		A70F00000000000000010021 /* DeliveryStationBadge.swift in Sources */ = {isa = PBXBuildFile; fileRef = A70F00000000000000000021 /* DeliveryStationBadge.swift */; };
+		D51300000000000000010006 /* PremiumAndCollectionTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = D51300000000000000000006 /* PremiumAndCollectionTests.swift */; };
+		D51300000000000000010001 /* PremiumStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = D51300000000000000000001 /* PremiumStore.swift */; };
+		D51300000000000000010002 /* PremiumView.swift in Sources */ = {isa = PBXBuildFile; fileRef = D51300000000000000000002 /* PremiumView.swift */; };
+		D51300000000000000010003 /* ZodiacCollection.swift in Sources */ = {isa = PBXBuildFile; fileRef = D51300000000000000000003 /* ZodiacCollection.swift */; };
+		D51300000000000000010004 /* ZodiacCollectionView.swift in Sources */ = {isa = PBXBuildFile; fileRef = D51300000000000000000004 /* ZodiacCollectionView.swift */; };
+		D51300000000000000010005 /* Premium.storekit in Resources */ = {isa = PBXBuildFile; fileRef = D51300000000000000000005 /* Premium.storekit */; };
+		D51200000000000000010001 /* Dragon_Level_1.json in Resources */ = {isa = PBXBuildFile; fileRef = D51200000000000000000001 /* Dragon_Level_1.json */; };
+		D51200000000000000010002 /* Dragon_Level_2.json in Resources */ = {isa = PBXBuildFile; fileRef = D51200000000000000000002 /* Dragon_Level_2.json */; };
+		D51200000000000000010003 /* Dragon_Level_3.json in Resources */ = {isa = PBXBuildFile; fileRef = D51200000000000000000003 /* Dragon_Level_3.json */; };
+		D51200000000000000010004 /* Dragon_Level_4.json in Resources */ = {isa = PBXBuildFile; fileRef = D51200000000000000000004 /* Dragon_Level_4.json */; };
+		D51200000000000000010005 /* Dragon_Level_5.json in Resources */ = {isa = PBXBuildFile; fileRef = D51200000000000000000005 /* Dragon_Level_5.json */; };
+		D51200000000000000010006 /* Dragon_Level_6.json in Resources */ = {isa = PBXBuildFile; fileRef = D51200000000000000000006 /* Dragon_Level_6.json */; };
+		D51200000000000000010007 /* Dragon_Level_7.json in Resources */ = {isa = PBXBuildFile; fileRef = D51200000000000000000007 /* Dragon_Level_7.json */; };
+		D51200000000000000010008 /* Dragon_Level_8.json in Resources */ = {isa = PBXBuildFile; fileRef = D51200000000000000000008 /* Dragon_Level_8.json */; };
+		D51200000000000000010009 /* Dragon_Level_9.json in Resources */ = {isa = PBXBuildFile; fileRef = D51200000000000000000009 /* Dragon_Level_9.json */; };
+		D5120000000000000001000A /* Dragon_Level_10.json in Resources */ = {isa = PBXBuildFile; fileRef = D5120000000000000000000A /* Dragon_Level_10.json */; };
+		D5120000000000000001000B /* Dragon_Level_11.json in Resources */ = {isa = PBXBuildFile; fileRef = D5120000000000000000000B /* Dragon_Level_11.json */; };
+		D5120000000000000001000C /* Dragon_Level_12.json in Resources */ = {isa = PBXBuildFile; fileRef = D5120000000000000000000C /* Dragon_Level_12.json */; };
+		D5120000000000000001000D /* Dragon_Level_13.json in Resources */ = {isa = PBXBuildFile; fileRef = D5120000000000000000000D /* Dragon_Level_13.json */; };
+		D5120000000000000001000E /* Dragon_Level_14.json in Resources */ = {isa = PBXBuildFile; fileRef = D5120000000000000000000E /* Dragon_Level_14.json */; };
+		D5120000000000000001000F /* Dragon_Level_15.json in Resources */ = {isa = PBXBuildFile; fileRef = D5120000000000000000000F /* Dragon_Level_15.json */; };
+		D51200000000000000010010 /* Dragon_Level_16.json in Resources */ = {isa = PBXBuildFile; fileRef = D51200000000000000000010 /* Dragon_Level_16.json */; };
+		D51200000000000000010011 /* Dragon_Level_17.json in Resources */ = {isa = PBXBuildFile; fileRef = D51200000000000000000011 /* Dragon_Level_17.json */; };
+		D51200000000000000010012 /* Dragon_Level_18.json in Resources */ = {isa = PBXBuildFile; fileRef = D51200000000000000000012 /* Dragon_Level_18.json */; };
+		D51200000000000000010013 /* Dragon_Level_19.json in Resources */ = {isa = PBXBuildFile; fileRef = D51200000000000000000013 /* Dragon_Level_19.json */; };
+		D51200000000000000010014 /* Dragon_Level_20.json in Resources */ = {isa = PBXBuildFile; fileRef = D51200000000000000000014 /* Dragon_Level_20.json */; };
+		S4A1E0000000000000001001 /* Snake_Level_1.json in Resources */ = {isa = PBXBuildFile; fileRef = S4A1E0000000000000000001 /* Snake_Level_1.json */; };
+		S4A1E0000000000000001002 /* Snake_Level_2.json in Resources */ = {isa = PBXBuildFile; fileRef = S4A1E0000000000000000002 /* Snake_Level_2.json */; };
+		S4A1E0000000000000001003 /* Snake_Level_3.json in Resources */ = {isa = PBXBuildFile; fileRef = S4A1E0000000000000000003 /* Snake_Level_3.json */; };
+		S4A1E0000000000000001004 /* Snake_Level_4.json in Resources */ = {isa = PBXBuildFile; fileRef = S4A1E0000000000000000004 /* Snake_Level_4.json */; };
+		S4A1E0000000000000001005 /* Snake_Level_5.json in Resources */ = {isa = PBXBuildFile; fileRef = S4A1E0000000000000000005 /* Snake_Level_5.json */; };
+		S4A1E0000000000000001006 /* Snake_Level_6.json in Resources */ = {isa = PBXBuildFile; fileRef = S4A1E0000000000000000006 /* Snake_Level_6.json */; };
+		S4A1E0000000000000001007 /* Snake_Level_7.json in Resources */ = {isa = PBXBuildFile; fileRef = S4A1E0000000000000000007 /* Snake_Level_7.json */; };
+		S4A1E0000000000000001008 /* Snake_Level_8.json in Resources */ = {isa = PBXBuildFile; fileRef = S4A1E0000000000000000008 /* Snake_Level_8.json */; };
+		S4A1E0000000000000001009 /* Snake_Level_9.json in Resources */ = {isa = PBXBuildFile; fileRef = S4A1E0000000000000000009 /* Snake_Level_9.json */; };
+		S4A1E0000000000000001010 /* Snake_Level_10.json in Resources */ = {isa = PBXBuildFile; fileRef = S4A1E0000000000000000010 /* Snake_Level_10.json */; };
+		S4A1E0000000000000001011 /* Snake_Level_11.json in Resources */ = {isa = PBXBuildFile; fileRef = S4A1E0000000000000000011 /* Snake_Level_11.json */; };
+		S4A1E0000000000000001012 /* Snake_Level_12.json in Resources */ = {isa = PBXBuildFile; fileRef = S4A1E0000000000000000012 /* Snake_Level_12.json */; };
+		S4A1E0000000000000001013 /* Snake_Level_13.json in Resources */ = {isa = PBXBuildFile; fileRef = S4A1E0000000000000000013 /* Snake_Level_13.json */; };
+		S4A1E0000000000000001014 /* Snake_Level_14.json in Resources */ = {isa = PBXBuildFile; fileRef = S4A1E0000000000000000014 /* Snake_Level_14.json */; };
+		S4A1E0000000000000001015 /* Snake_Level_15.json in Resources */ = {isa = PBXBuildFile; fileRef = S4A1E0000000000000000015 /* Snake_Level_15.json */; };
+		S4A1E0000000000000001016 /* Snake_Level_16.json in Resources */ = {isa = PBXBuildFile; fileRef = S4A1E0000000000000000016 /* Snake_Level_16.json */; };
+		S4A1E0000000000000001017 /* Snake_Level_17.json in Resources */ = {isa = PBXBuildFile; fileRef = S4A1E0000000000000000017 /* Snake_Level_17.json */; };
+		S4A1E0000000000000001018 /* Snake_Level_18.json in Resources */ = {isa = PBXBuildFile; fileRef = S4A1E0000000000000000018 /* Snake_Level_18.json */; };
+		S4A1E0000000000000001019 /* Snake_Level_19.json in Resources */ = {isa = PBXBuildFile; fileRef = S4A1E0000000000000000019 /* Snake_Level_19.json */; };
+		S4A1E0000000000000001020 /* Snake_Level_20.json in Resources */ = {isa = PBXBuildFile; fileRef = S4A1E0000000000000000020 /* Snake_Level_20.json */; };
 		D51106000000000000010001 /* NativePauseActivationButton.swift in Sources */ = {isa = PBXBuildFile; fileRef = D51106000000000000000001 /* NativePauseActivationButton.swift */; };
 		D51105000000000000010012 /* SpeechAccessibilityPreferenceTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = D51105000000000000000012 /* SpeechAccessibilityPreferenceTests.swift */; };
 		D51105000000000000010011 /* BoardAccessibilityRowElement.swift in Sources */ = {isa = PBXBuildFile; fileRef = D51105000000000000000011 /* BoardAccessibilityRowElement.swift */; };
@@ -110,6 +177,9 @@
 		C2609250B1B1000000000009 /* DailyEnvelopeView.swift in Sources */ = {isa = PBXBuildFile; fileRef = C2609250A1A1000000000009 /* DailyEnvelopeView.swift */; };
 		C2609250B1B100000000000A /* StarChestTrackView.swift in Sources */ = {isa = PBXBuildFile; fileRef = C2609250A1A100000000000A /* StarChestTrackView.swift */; };
 		C2609250B1B1000000000011 /* RuleHandbookView.swift in Sources */ = {isa = PBXBuildFile; fileRef = C2609250A1A1000000000011 /* RuleHandbookView.swift */; };
+		D51226000000000000010001 /* PowerUpPractice.swift in Sources */ = {isa = PBXBuildFile; fileRef = D51226000000000000000001 /* PowerUpPractice.swift */; };
+		D51226000000000000010002 /* PowerUpWorkshopView.swift in Sources */ = {isa = PBXBuildFile; fileRef = D51226000000000000000002 /* PowerUpWorkshopView.swift */; };
+		D51226000000000000010003 /* PowerUpWorkshopTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = D51226000000000000000003 /* PowerUpWorkshopTests.swift */; };
 		C2609250B1B100000000000B /* FestivalRewardArt.swift in Sources */ = {isa = PBXBuildFile; fileRef = C2609250A1A100000000000B /* FestivalRewardArt.swift */; };
 		C2609250B1B100000000000F /* MechanicPictograms.swift in Sources */ = {isa = PBXBuildFile; fileRef = C2609250A1A100000000000F /* MechanicPictograms.swift */; };
 		C2609250B2B2000000000000 /* Pluck1.wav in Resources */ = {isa = PBXBuildFile; fileRef = C2609250A2A2000000000000 /* Pluck1.wav */; };
@@ -242,13 +312,24 @@
 		9971C95425FC6705008CFCF9 /* UIFont+Extension.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9971C95125FC6705008CFCF9 /* UIFont+Extension.swift */; };
 		9971C95525FC6705008CFCF9 /* UIButtonLargerArea.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9971C95025FC6705008CFCF9 /* UIButtonLargerArea.swift */; };
 		9971C95E25FC6753008CFCF9 /* AppItem.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9971C95D25FC6753008CFCF9 /* AppItem.swift */; };
-		99AA8BEB23D95915001EBD04 /* Colorful.mp3 in Resources */ = {isa = PBXBuildFile; fileRef = 99AA8BEA23D95915001EBD04 /* Colorful.mp3 */; };
 		99AA8BED23D9597B001EBD04 /* BackgroundMusicManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = 99AA8BEC23D9597B001EBD04 /* BackgroundMusicManager.swift */; };
 		99AA8BF223D95D7E001EBD04 /* Rat_Level_4.json in Resources */ = {isa = PBXBuildFile; fileRef = 99AA8BF123D95D77001EBD04 /* Rat_Level_4.json */; };
 		99AA8BF523D95DDA001EBD04 /* Rat_Level_5.json in Resources */ = {isa = PBXBuildFile; fileRef = 99AA8BF323D95DA0001EBD04 /* Rat_Level_5.json */; };
 		99AA8BF623D95E01001EBD04 /* Rat_Level_9.json in Resources */ = {isa = PBXBuildFile; fileRef = 99AA8BEE23D95CF4001EBD04 /* Rat_Level_9.json */; };
 		99AA8BF723D95E07001EBD04 /* Rat_Level_6.json in Resources */ = {isa = PBXBuildFile; fileRef = 99AA8BF423D95DD2001EBD04 /* Rat_Level_6.json */; };
-		99AA8BF923D99946001EBD04 /* glitter-blast.mp3 in Resources */ = {isa = PBXBuildFile; fileRef = 99AA8BF823D99946001EBD04 /* glitter-blast.mp3 */; };
+		A7E01B000000000000000101 /* RatTheme.m4a in Resources */ = {isa = PBXBuildFile; fileRef = A7E01B000000000000000001 /* RatTheme.m4a */; };
+		A7E01B000000000000000102 /* OxTheme.m4a in Resources */ = {isa = PBXBuildFile; fileRef = A7E01B000000000000000002 /* OxTheme.m4a */; };
+		A7E01B000000000000000103 /* TigerTheme.m4a in Resources */ = {isa = PBXBuildFile; fileRef = A7E01B000000000000000003 /* TigerTheme.m4a */; };
+		A7E01B000000000000000104 /* RabbitTheme.m4a in Resources */ = {isa = PBXBuildFile; fileRef = A7E01B000000000000000004 /* RabbitTheme.m4a */; };
+		A7E01B000000000000000105 /* DragonTheme.m4a in Resources */ = {isa = PBXBuildFile; fileRef = A7E01B000000000000000005 /* DragonTheme.m4a */; };
+		A7E01B000000000000000106 /* SnakeTheme.m4a in Resources */ = {isa = PBXBuildFile; fileRef = A7E01B000000000000000006 /* SnakeTheme.m4a */; };
+		A7E01B000000000000000107 /* HorseTheme.m4a in Resources */ = {isa = PBXBuildFile; fileRef = A7E01B000000000000000007 /* HorseTheme.m4a */; };
+		A7E01B000000000000000108 /* GoatTheme.m4a in Resources */ = {isa = PBXBuildFile; fileRef = A7E01B000000000000000008 /* GoatTheme.m4a */; };
+		A7E01B000000000000000109 /* MonkeyTheme.m4a in Resources */ = {isa = PBXBuildFile; fileRef = A7E01B000000000000000009 /* MonkeyTheme.m4a */; };
+		A7E01B00000000000000010A /* RoosterTheme.m4a in Resources */ = {isa = PBXBuildFile; fileRef = A7E01B00000000000000000A /* RoosterTheme.m4a */; };
+		A7E01B00000000000000010B /* DogTheme.m4a in Resources */ = {isa = PBXBuildFile; fileRef = A7E01B00000000000000000B /* DogTheme.m4a */; };
+		A7E01B00000000000000010C /* PigTheme.m4a in Resources */ = {isa = PBXBuildFile; fileRef = A7E01B00000000000000000C /* PigTheme.m4a */; };
+		A7E01B000000000000000120 /* FestivalSoundtrack.swift in Sources */ = {isa = PBXBuildFile; fileRef = A7E01B000000000000000020 /* FestivalSoundtrack.swift */; };
 		99CDEC3523F5216C0066B308 /* Ox_Level_3.json in Resources */ = {isa = PBXBuildFile; fileRef = 99CDEC3023F5216B0066B308 /* Ox_Level_3.json */; };
 		99CDEC3623F5216C0066B308 /* Ox_Level_1.json in Resources */ = {isa = PBXBuildFile; fileRef = 99CDEC3123F5216C0066B308 /* Ox_Level_1.json */; };
 		99CDEC3723F5216C0066B308 /* Rat_Level_10.json in Resources */ = {isa = PBXBuildFile; fileRef = 99CDEC3223F5216C0066B308 /* Rat_Level_10.json */; };
@@ -282,6 +363,73 @@
 /* End PBXBuildFile section */
 
 /* Begin PBXFileReference section */
+		A70F00000000000000000001 /* Horse_Level_1.json */ = {isa = PBXFileReference; lastKnownFileType = text.json; path = Horse_Level_1.json; sourceTree = "<group>"; };
+		A70F00000000000000000002 /* Horse_Level_2.json */ = {isa = PBXFileReference; lastKnownFileType = text.json; path = Horse_Level_2.json; sourceTree = "<group>"; };
+		A70F00000000000000000003 /* Horse_Level_3.json */ = {isa = PBXFileReference; lastKnownFileType = text.json; path = Horse_Level_3.json; sourceTree = "<group>"; };
+		A70F00000000000000000004 /* Horse_Level_4.json */ = {isa = PBXFileReference; lastKnownFileType = text.json; path = Horse_Level_4.json; sourceTree = "<group>"; };
+		A70F00000000000000000005 /* Horse_Level_5.json */ = {isa = PBXFileReference; lastKnownFileType = text.json; path = Horse_Level_5.json; sourceTree = "<group>"; };
+		A70F00000000000000000006 /* Horse_Level_6.json */ = {isa = PBXFileReference; lastKnownFileType = text.json; path = Horse_Level_6.json; sourceTree = "<group>"; };
+		A70F00000000000000000007 /* Horse_Level_7.json */ = {isa = PBXFileReference; lastKnownFileType = text.json; path = Horse_Level_7.json; sourceTree = "<group>"; };
+		A70F00000000000000000008 /* Horse_Level_8.json */ = {isa = PBXFileReference; lastKnownFileType = text.json; path = Horse_Level_8.json; sourceTree = "<group>"; };
+		A70F00000000000000000009 /* Horse_Level_9.json */ = {isa = PBXFileReference; lastKnownFileType = text.json; path = Horse_Level_9.json; sourceTree = "<group>"; };
+		A70F0000000000000000000A /* Horse_Level_10.json */ = {isa = PBXFileReference; lastKnownFileType = text.json; path = Horse_Level_10.json; sourceTree = "<group>"; };
+		A70F0000000000000000000B /* Horse_Level_11.json */ = {isa = PBXFileReference; lastKnownFileType = text.json; path = Horse_Level_11.json; sourceTree = "<group>"; };
+		A70F0000000000000000000C /* Horse_Level_12.json */ = {isa = PBXFileReference; lastKnownFileType = text.json; path = Horse_Level_12.json; sourceTree = "<group>"; };
+		A70F0000000000000000000D /* Horse_Level_13.json */ = {isa = PBXFileReference; lastKnownFileType = text.json; path = Horse_Level_13.json; sourceTree = "<group>"; };
+		A70F0000000000000000000E /* Horse_Level_14.json */ = {isa = PBXFileReference; lastKnownFileType = text.json; path = Horse_Level_14.json; sourceTree = "<group>"; };
+		A70F0000000000000000000F /* Horse_Level_15.json */ = {isa = PBXFileReference; lastKnownFileType = text.json; path = Horse_Level_15.json; sourceTree = "<group>"; };
+		A70F00000000000000000010 /* Horse_Level_16.json */ = {isa = PBXFileReference; lastKnownFileType = text.json; path = Horse_Level_16.json; sourceTree = "<group>"; };
+		A70F00000000000000000011 /* Horse_Level_17.json */ = {isa = PBXFileReference; lastKnownFileType = text.json; path = Horse_Level_17.json; sourceTree = "<group>"; };
+		A70F00000000000000000012 /* Horse_Level_18.json */ = {isa = PBXFileReference; lastKnownFileType = text.json; path = Horse_Level_18.json; sourceTree = "<group>"; };
+		A70F00000000000000000013 /* Horse_Level_19.json */ = {isa = PBXFileReference; lastKnownFileType = text.json; path = Horse_Level_19.json; sourceTree = "<group>"; };
+		A70F00000000000000000014 /* Horse_Level_20.json */ = {isa = PBXFileReference; lastKnownFileType = text.json; path = Horse_Level_20.json; sourceTree = "<group>"; };
+		A70F00000000000000000021 /* DeliveryStationBadge.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SpringFestivalCrush/View/Components/DeliveryStationBadge.swift; sourceTree = SOURCE_ROOT; };
+		D51300000000000000000006 /* PremiumAndCollectionTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SpringFestivalCrushTests/PremiumAndCollectionTests.swift; sourceTree = SOURCE_ROOT; };
+		D51300000000000000000001 /* PremiumStore.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SpringFestivalCrush/Util/PremiumStore.swift; sourceTree = SOURCE_ROOT; };
+		D51300000000000000000002 /* PremiumView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SpringFestivalCrush/View/PremiumView.swift; sourceTree = SOURCE_ROOT; };
+		D51300000000000000000003 /* ZodiacCollection.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SpringFestivalCrush/Model/Rewards/ZodiacCollection.swift; sourceTree = SOURCE_ROOT; };
+		D51300000000000000000004 /* ZodiacCollectionView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SpringFestivalCrush/View/ZodiacCollectionView.swift; sourceTree = SOURCE_ROOT; };
+		D51300000000000000000005 /* Premium.storekit */ = {isa = PBXFileReference; lastKnownFileType = text.json.xcstorekit; path = SpringFestivalCrushTests/Premium.storekit; sourceTree = SOURCE_ROOT; };
+		D51200000000000000000001 /* Dragon_Level_1.json */ = {isa = PBXFileReference; lastKnownFileType = text.json; path = "SpringFestivalCrush/Levels/Dragon/Dragon_Level_1.json"; sourceTree = SOURCE_ROOT; };
+		D51200000000000000000002 /* Dragon_Level_2.json */ = {isa = PBXFileReference; lastKnownFileType = text.json; path = "SpringFestivalCrush/Levels/Dragon/Dragon_Level_2.json"; sourceTree = SOURCE_ROOT; };
+		D51200000000000000000003 /* Dragon_Level_3.json */ = {isa = PBXFileReference; lastKnownFileType = text.json; path = "SpringFestivalCrush/Levels/Dragon/Dragon_Level_3.json"; sourceTree = SOURCE_ROOT; };
+		D51200000000000000000004 /* Dragon_Level_4.json */ = {isa = PBXFileReference; lastKnownFileType = text.json; path = "SpringFestivalCrush/Levels/Dragon/Dragon_Level_4.json"; sourceTree = SOURCE_ROOT; };
+		D51200000000000000000005 /* Dragon_Level_5.json */ = {isa = PBXFileReference; lastKnownFileType = text.json; path = "SpringFestivalCrush/Levels/Dragon/Dragon_Level_5.json"; sourceTree = SOURCE_ROOT; };
+		D51200000000000000000006 /* Dragon_Level_6.json */ = {isa = PBXFileReference; lastKnownFileType = text.json; path = "SpringFestivalCrush/Levels/Dragon/Dragon_Level_6.json"; sourceTree = SOURCE_ROOT; };
+		D51200000000000000000007 /* Dragon_Level_7.json */ = {isa = PBXFileReference; lastKnownFileType = text.json; path = "SpringFestivalCrush/Levels/Dragon/Dragon_Level_7.json"; sourceTree = SOURCE_ROOT; };
+		D51200000000000000000008 /* Dragon_Level_8.json */ = {isa = PBXFileReference; lastKnownFileType = text.json; path = "SpringFestivalCrush/Levels/Dragon/Dragon_Level_8.json"; sourceTree = SOURCE_ROOT; };
+		D51200000000000000000009 /* Dragon_Level_9.json */ = {isa = PBXFileReference; lastKnownFileType = text.json; path = "SpringFestivalCrush/Levels/Dragon/Dragon_Level_9.json"; sourceTree = SOURCE_ROOT; };
+		D5120000000000000000000A /* Dragon_Level_10.json */ = {isa = PBXFileReference; lastKnownFileType = text.json; path = "SpringFestivalCrush/Levels/Dragon/Dragon_Level_10.json"; sourceTree = SOURCE_ROOT; };
+		D5120000000000000000000B /* Dragon_Level_11.json */ = {isa = PBXFileReference; lastKnownFileType = text.json; path = "SpringFestivalCrush/Levels/Dragon/Dragon_Level_11.json"; sourceTree = SOURCE_ROOT; };
+		D5120000000000000000000C /* Dragon_Level_12.json */ = {isa = PBXFileReference; lastKnownFileType = text.json; path = "SpringFestivalCrush/Levels/Dragon/Dragon_Level_12.json"; sourceTree = SOURCE_ROOT; };
+		D5120000000000000000000D /* Dragon_Level_13.json */ = {isa = PBXFileReference; lastKnownFileType = text.json; path = "SpringFestivalCrush/Levels/Dragon/Dragon_Level_13.json"; sourceTree = SOURCE_ROOT; };
+		D5120000000000000000000E /* Dragon_Level_14.json */ = {isa = PBXFileReference; lastKnownFileType = text.json; path = "SpringFestivalCrush/Levels/Dragon/Dragon_Level_14.json"; sourceTree = SOURCE_ROOT; };
+		D5120000000000000000000F /* Dragon_Level_15.json */ = {isa = PBXFileReference; lastKnownFileType = text.json; path = "SpringFestivalCrush/Levels/Dragon/Dragon_Level_15.json"; sourceTree = SOURCE_ROOT; };
+		D51200000000000000000010 /* Dragon_Level_16.json */ = {isa = PBXFileReference; lastKnownFileType = text.json; path = "SpringFestivalCrush/Levels/Dragon/Dragon_Level_16.json"; sourceTree = SOURCE_ROOT; };
+		D51200000000000000000011 /* Dragon_Level_17.json */ = {isa = PBXFileReference; lastKnownFileType = text.json; path = "SpringFestivalCrush/Levels/Dragon/Dragon_Level_17.json"; sourceTree = SOURCE_ROOT; };
+		D51200000000000000000012 /* Dragon_Level_18.json */ = {isa = PBXFileReference; lastKnownFileType = text.json; path = "SpringFestivalCrush/Levels/Dragon/Dragon_Level_18.json"; sourceTree = SOURCE_ROOT; };
+		D51200000000000000000013 /* Dragon_Level_19.json */ = {isa = PBXFileReference; lastKnownFileType = text.json; path = "SpringFestivalCrush/Levels/Dragon/Dragon_Level_19.json"; sourceTree = SOURCE_ROOT; };
+		D51200000000000000000014 /* Dragon_Level_20.json */ = {isa = PBXFileReference; lastKnownFileType = text.json; path = "SpringFestivalCrush/Levels/Dragon/Dragon_Level_20.json"; sourceTree = SOURCE_ROOT; };
+		S4A1E0000000000000000001 /* Snake_Level_1.json */ = {isa = PBXFileReference; lastKnownFileType = text.json; path = "SpringFestivalCrush/Levels/Snake/Snake_Level_1.json"; sourceTree = SOURCE_ROOT; };
+		S4A1E0000000000000000002 /* Snake_Level_2.json */ = {isa = PBXFileReference; lastKnownFileType = text.json; path = "SpringFestivalCrush/Levels/Snake/Snake_Level_2.json"; sourceTree = SOURCE_ROOT; };
+		S4A1E0000000000000000003 /* Snake_Level_3.json */ = {isa = PBXFileReference; lastKnownFileType = text.json; path = "SpringFestivalCrush/Levels/Snake/Snake_Level_3.json"; sourceTree = SOURCE_ROOT; };
+		S4A1E0000000000000000004 /* Snake_Level_4.json */ = {isa = PBXFileReference; lastKnownFileType = text.json; path = "SpringFestivalCrush/Levels/Snake/Snake_Level_4.json"; sourceTree = SOURCE_ROOT; };
+		S4A1E0000000000000000005 /* Snake_Level_5.json */ = {isa = PBXFileReference; lastKnownFileType = text.json; path = "SpringFestivalCrush/Levels/Snake/Snake_Level_5.json"; sourceTree = SOURCE_ROOT; };
+		S4A1E0000000000000000006 /* Snake_Level_6.json */ = {isa = PBXFileReference; lastKnownFileType = text.json; path = "SpringFestivalCrush/Levels/Snake/Snake_Level_6.json"; sourceTree = SOURCE_ROOT; };
+		S4A1E0000000000000000007 /* Snake_Level_7.json */ = {isa = PBXFileReference; lastKnownFileType = text.json; path = "SpringFestivalCrush/Levels/Snake/Snake_Level_7.json"; sourceTree = SOURCE_ROOT; };
+		S4A1E0000000000000000008 /* Snake_Level_8.json */ = {isa = PBXFileReference; lastKnownFileType = text.json; path = "SpringFestivalCrush/Levels/Snake/Snake_Level_8.json"; sourceTree = SOURCE_ROOT; };
+		S4A1E0000000000000000009 /* Snake_Level_9.json */ = {isa = PBXFileReference; lastKnownFileType = text.json; path = "SpringFestivalCrush/Levels/Snake/Snake_Level_9.json"; sourceTree = SOURCE_ROOT; };
+		S4A1E0000000000000000010 /* Snake_Level_10.json */ = {isa = PBXFileReference; lastKnownFileType = text.json; path = "SpringFestivalCrush/Levels/Snake/Snake_Level_10.json"; sourceTree = SOURCE_ROOT; };
+		S4A1E0000000000000000011 /* Snake_Level_11.json */ = {isa = PBXFileReference; lastKnownFileType = text.json; path = "SpringFestivalCrush/Levels/Snake/Snake_Level_11.json"; sourceTree = SOURCE_ROOT; };
+		S4A1E0000000000000000012 /* Snake_Level_12.json */ = {isa = PBXFileReference; lastKnownFileType = text.json; path = "SpringFestivalCrush/Levels/Snake/Snake_Level_12.json"; sourceTree = SOURCE_ROOT; };
+		S4A1E0000000000000000013 /* Snake_Level_13.json */ = {isa = PBXFileReference; lastKnownFileType = text.json; path = "SpringFestivalCrush/Levels/Snake/Snake_Level_13.json"; sourceTree = SOURCE_ROOT; };
+		S4A1E0000000000000000014 /* Snake_Level_14.json */ = {isa = PBXFileReference; lastKnownFileType = text.json; path = "SpringFestivalCrush/Levels/Snake/Snake_Level_14.json"; sourceTree = SOURCE_ROOT; };
+		S4A1E0000000000000000015 /* Snake_Level_15.json */ = {isa = PBXFileReference; lastKnownFileType = text.json; path = "SpringFestivalCrush/Levels/Snake/Snake_Level_15.json"; sourceTree = SOURCE_ROOT; };
+		S4A1E0000000000000000016 /* Snake_Level_16.json */ = {isa = PBXFileReference; lastKnownFileType = text.json; path = "SpringFestivalCrush/Levels/Snake/Snake_Level_16.json"; sourceTree = SOURCE_ROOT; };
+		S4A1E0000000000000000017 /* Snake_Level_17.json */ = {isa = PBXFileReference; lastKnownFileType = text.json; path = "SpringFestivalCrush/Levels/Snake/Snake_Level_17.json"; sourceTree = SOURCE_ROOT; };
+		S4A1E0000000000000000018 /* Snake_Level_18.json */ = {isa = PBXFileReference; lastKnownFileType = text.json; path = "SpringFestivalCrush/Levels/Snake/Snake_Level_18.json"; sourceTree = SOURCE_ROOT; };
+		S4A1E0000000000000000019 /* Snake_Level_19.json */ = {isa = PBXFileReference; lastKnownFileType = text.json; path = "SpringFestivalCrush/Levels/Snake/Snake_Level_19.json"; sourceTree = SOURCE_ROOT; };
+		S4A1E0000000000000000020 /* Snake_Level_20.json */ = {isa = PBXFileReference; lastKnownFileType = text.json; path = "SpringFestivalCrush/Levels/Snake/Snake_Level_20.json"; sourceTree = SOURCE_ROOT; };
 		D51106000000000000000001 /* NativePauseActivationButton.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "Components/NativePauseActivationButton.swift"; sourceTree = "<group>"; };
 		D51105000000000000000012 /* SpeechAccessibilityPreferenceTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "SpringFestivalCrushTests/SpeechAccessibilityPreferenceTests.swift"; sourceTree = SOURCE_ROOT; };
 		D51105000000000000000011 /* BoardAccessibilityRowElement.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "Components/BoardAccessibilityRowElement.swift"; sourceTree = "<group>"; };
@@ -385,6 +533,9 @@
 		C2609250A1A1000000000009 /* DailyEnvelopeView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SpringFestivalCrush/View/DailyEnvelopeView.swift; sourceTree = SOURCE_ROOT; };
 		C2609250A1A100000000000A /* StarChestTrackView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SpringFestivalCrush/View/StarChestTrackView.swift; sourceTree = SOURCE_ROOT; };
 		C2609250A1A1000000000011 /* RuleHandbookView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SpringFestivalCrush/View/RuleHandbookView.swift; sourceTree = SOURCE_ROOT; };
+		D51226000000000000000001 /* PowerUpPractice.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SpringFestivalCrush/Model/Game/PowerUpPractice.swift; sourceTree = SOURCE_ROOT; };
+		D51226000000000000000002 /* PowerUpWorkshopView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SpringFestivalCrush/View/PowerUpWorkshopView.swift; sourceTree = SOURCE_ROOT; };
+		D51226000000000000000003 /* PowerUpWorkshopTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SpringFestivalCrushTests/PowerUpWorkshopTests.swift; sourceTree = SOURCE_ROOT; };
 		C2609250A1A100000000000B /* FestivalRewardArt.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SpringFestivalCrush/View/Components/FestivalRewardArt.swift; sourceTree = SOURCE_ROOT; };
 		C2609250A1A100000000000F /* MechanicPictograms.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SpringFestivalCrush/View/Components/MechanicPictograms.swift; sourceTree = SOURCE_ROOT; };
 		C2609250A2A2000000000000 /* Pluck1.wav */ = {isa = PBXFileReference; lastKnownFileType = audio.wav; path = Pluck1.wav; sourceTree = "<group>"; };
@@ -526,13 +677,24 @@
 		9971C95D25FC6753008CFCF9 /* AppItem.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppItem.swift; sourceTree = "<group>"; };
 		9971C97C25FC67FB008CFCF9 /* zh-Hant */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = "zh-Hant"; path = "zh-Hant.lproj/InfoPlist.strings"; sourceTree = "<group>"; };
 		9971C97D25FC67FC008CFCF9 /* zh-Hant */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = "zh-Hant"; path = "zh-Hant.lproj/Localizable.strings"; sourceTree = "<group>"; };
-		99AA8BEA23D95915001EBD04 /* Colorful.mp3 */ = {isa = PBXFileReference; lastKnownFileType = audio.mp3; path = Colorful.mp3; sourceTree = "<group>"; };
 		99AA8BEC23D9597B001EBD04 /* BackgroundMusicManager.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = BackgroundMusicManager.swift; sourceTree = "<group>"; };
 		99AA8BEE23D95CF4001EBD04 /* Rat_Level_9.json */ = {isa = PBXFileReference; lastKnownFileType = text.json; path = Rat_Level_9.json; sourceTree = "<group>"; };
 		99AA8BF123D95D77001EBD04 /* Rat_Level_4.json */ = {isa = PBXFileReference; lastKnownFileType = text.json; path = Rat_Level_4.json; sourceTree = "<group>"; };
 		99AA8BF323D95DA0001EBD04 /* Rat_Level_5.json */ = {isa = PBXFileReference; lastKnownFileType = text.json; path = Rat_Level_5.json; sourceTree = "<group>"; };
 		99AA8BF423D95DD2001EBD04 /* Rat_Level_6.json */ = {isa = PBXFileReference; lastKnownFileType = text.json; path = Rat_Level_6.json; sourceTree = "<group>"; };
-		99AA8BF823D99946001EBD04 /* glitter-blast.mp3 */ = {isa = PBXFileReference; lastKnownFileType = audio.mp3; path = "glitter-blast.mp3"; sourceTree = "<group>"; };
+		A7E01B000000000000000001 /* RatTheme.m4a */ = {isa = PBXFileReference; lastKnownFileType = file; path = RatTheme.m4a; sourceTree = "<group>"; };
+		A7E01B000000000000000002 /* OxTheme.m4a */ = {isa = PBXFileReference; lastKnownFileType = file; path = OxTheme.m4a; sourceTree = "<group>"; };
+		A7E01B000000000000000003 /* TigerTheme.m4a */ = {isa = PBXFileReference; lastKnownFileType = file; path = TigerTheme.m4a; sourceTree = "<group>"; };
+		A7E01B000000000000000004 /* RabbitTheme.m4a */ = {isa = PBXFileReference; lastKnownFileType = file; path = RabbitTheme.m4a; sourceTree = "<group>"; };
+		A7E01B000000000000000005 /* DragonTheme.m4a */ = {isa = PBXFileReference; lastKnownFileType = file; path = DragonTheme.m4a; sourceTree = "<group>"; };
+		A7E01B000000000000000006 /* SnakeTheme.m4a */ = {isa = PBXFileReference; lastKnownFileType = file; path = SnakeTheme.m4a; sourceTree = "<group>"; };
+		A7E01B000000000000000007 /* HorseTheme.m4a */ = {isa = PBXFileReference; lastKnownFileType = file; path = HorseTheme.m4a; sourceTree = "<group>"; };
+		A7E01B000000000000000008 /* GoatTheme.m4a */ = {isa = PBXFileReference; lastKnownFileType = file; path = GoatTheme.m4a; sourceTree = "<group>"; };
+		A7E01B000000000000000009 /* MonkeyTheme.m4a */ = {isa = PBXFileReference; lastKnownFileType = file; path = MonkeyTheme.m4a; sourceTree = "<group>"; };
+		A7E01B00000000000000000A /* RoosterTheme.m4a */ = {isa = PBXFileReference; lastKnownFileType = file; path = RoosterTheme.m4a; sourceTree = "<group>"; };
+		A7E01B00000000000000000B /* DogTheme.m4a */ = {isa = PBXFileReference; lastKnownFileType = file; path = DogTheme.m4a; sourceTree = "<group>"; };
+		A7E01B00000000000000000C /* PigTheme.m4a */ = {isa = PBXFileReference; lastKnownFileType = file; path = PigTheme.m4a; sourceTree = "<group>"; };
+		A7E01B000000000000000020 /* FestivalSoundtrack.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FestivalSoundtrack.swift; sourceTree = "<group>"; };
 		99CDEC3023F5216B0066B308 /* Ox_Level_3.json */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text.json; path = Ox_Level_3.json; sourceTree = "<group>"; };
 		99CDEC3123F5216C0066B308 /* Ox_Level_1.json */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text.json; path = Ox_Level_1.json; sourceTree = "<group>"; };
 		99CDEC3223F5216C0066B308 /* Rat_Level_10.json */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text.json; path = Rat_Level_10.json; sourceTree = "<group>"; };
@@ -578,6 +740,33 @@
 /* End PBXFrameworksBuildPhase section */
 
 /* Begin PBXGroup section */
+		A70F00000000000000000000 /* Horse */ = {
+			isa = PBXGroup;
+			children = (
+				A70F00000000000000000001 /* Horse_Level_1.json */,
+				A70F00000000000000000002 /* Horse_Level_2.json */,
+				A70F00000000000000000003 /* Horse_Level_3.json */,
+				A70F00000000000000000004 /* Horse_Level_4.json */,
+				A70F00000000000000000005 /* Horse_Level_5.json */,
+				A70F00000000000000000006 /* Horse_Level_6.json */,
+				A70F00000000000000000007 /* Horse_Level_7.json */,
+				A70F00000000000000000008 /* Horse_Level_8.json */,
+				A70F00000000000000000009 /* Horse_Level_9.json */,
+				A70F0000000000000000000A /* Horse_Level_10.json */,
+				A70F0000000000000000000B /* Horse_Level_11.json */,
+				A70F0000000000000000000C /* Horse_Level_12.json */,
+				A70F0000000000000000000D /* Horse_Level_13.json */,
+				A70F0000000000000000000E /* Horse_Level_14.json */,
+				A70F0000000000000000000F /* Horse_Level_15.json */,
+				A70F00000000000000000010 /* Horse_Level_16.json */,
+				A70F00000000000000000011 /* Horse_Level_17.json */,
+				A70F00000000000000000012 /* Horse_Level_18.json */,
+				A70F00000000000000000013 /* Horse_Level_19.json */,
+				A70F00000000000000000014 /* Horse_Level_20.json */,
+			);
+			path = Horse;
+			sourceTree = "<group>";
+		};
 		705571FD2D9CFB6814BB29F6 /* Rabbit */ = {
 			isa = PBXGroup;
 			children = (
@@ -603,9 +792,19 @@
 		9931ABFA2C83CB13004A4E66 /* bgMusic */ = {
 			isa = PBXGroup;
 			children = (
-				99AA8BEA23D95915001EBD04 /* Colorful.mp3 */,
 				9955DBC823D7E852007786D5 /* Chinatown.mp3 */,
-				99AA8BF823D99946001EBD04 /* glitter-blast.mp3 */,
+				A7E01B000000000000000001 /* RatTheme.m4a */,
+				A7E01B000000000000000002 /* OxTheme.m4a */,
+				A7E01B000000000000000003 /* TigerTheme.m4a */,
+				A7E01B000000000000000004 /* RabbitTheme.m4a */,
+				A7E01B000000000000000005 /* DragonTheme.m4a */,
+				A7E01B000000000000000006 /* SnakeTheme.m4a */,
+				A7E01B000000000000000007 /* HorseTheme.m4a */,
+				A7E01B000000000000000008 /* GoatTheme.m4a */,
+				A7E01B000000000000000009 /* MonkeyTheme.m4a */,
+				A7E01B00000000000000000A /* RoosterTheme.m4a */,
+				A7E01B00000000000000000B /* DogTheme.m4a */,
+				A7E01B00000000000000000C /* PigTheme.m4a */,
 			);
 			path = bgMusic;
 			sourceTree = "<group>";
@@ -699,8 +898,11 @@
 				D51105000000000000000009 /* TimedLevelAccessibilityTests.swift */,
 				D5102300000000000000000B /* BoardScoutingLayoutTests.swift */,
 				D5102300000000000000000C /* CapstoneContentTests.swift */,
+				D51300000000000000000005 /* Premium.storekit */,
+				D51300000000000000000006 /* PremiumAndCollectionTests.swift */,
 				9955DB8923D7E420007786D5 /* SpringFestivalCrush */,
 				C20260914000000000000002 /* ReleaseRegressionTests.swift */,
+				D51226000000000000000003 /* PowerUpWorkshopTests.swift */,
 				C260913C0000000000000001,
 				C2609250A3A3000000000000 /* FestivalFeaturesTests.swift */,
 				9955DB8823D7E420007786D5 /* Products */,
@@ -721,6 +923,10 @@
 		9955DB8923D7E420007786D5 /* SpringFestivalCrush */ = {
 			isa = PBXGroup;
 			children = (
+				D51300000000000000000001 /* PremiumStore.swift */,
+				D51300000000000000000002 /* PremiumView.swift */,
+				D51300000000000000000003 /* ZodiacCollection.swift */,
+				D51300000000000000000004 /* ZodiacCollectionView.swift */,
 				D51023000000000000000001 /* RetryAdvice.swift */,
 				D51023000000000000000002 /* BoardScoutingLayout.swift */,
 				D51023000000000000000003 /* BoardScoutingView.swift */,
@@ -730,8 +936,49 @@
 				D51023000000000000000007 /* Ox_Level_20.json */,
 				D51023000000000000000008 /* Tiger_Level_20.json */,
 				D51023000000000000000009 /* Rabbit_Level_20.json */,
+				D51200000000000000000001 /* Dragon_Level_1.json */,
+				D51200000000000000000002 /* Dragon_Level_2.json */,
+				D51200000000000000000003 /* Dragon_Level_3.json */,
+				D51200000000000000000004 /* Dragon_Level_4.json */,
+				D51200000000000000000005 /* Dragon_Level_5.json */,
+				D51200000000000000000006 /* Dragon_Level_6.json */,
+				D51200000000000000000007 /* Dragon_Level_7.json */,
+				D51200000000000000000008 /* Dragon_Level_8.json */,
+				D51200000000000000000009 /* Dragon_Level_9.json */,
+				D5120000000000000000000A /* Dragon_Level_10.json */,
+				D5120000000000000000000B /* Dragon_Level_11.json */,
+				D5120000000000000000000C /* Dragon_Level_12.json */,
+				D5120000000000000000000D /* Dragon_Level_13.json */,
+				D5120000000000000000000E /* Dragon_Level_14.json */,
+				D5120000000000000000000F /* Dragon_Level_15.json */,
+				D51200000000000000000010 /* Dragon_Level_16.json */,
+				D51200000000000000000011 /* Dragon_Level_17.json */,
+				D51200000000000000000012 /* Dragon_Level_18.json */,
+				D51200000000000000000013 /* Dragon_Level_19.json */,
+				D51200000000000000000014 /* Dragon_Level_20.json */,
+				S4A1E0000000000000000001 /* Snake_Level_1.json */,
+				S4A1E0000000000000000002 /* Snake_Level_2.json */,
+				S4A1E0000000000000000003 /* Snake_Level_3.json */,
+				S4A1E0000000000000000004 /* Snake_Level_4.json */,
+				S4A1E0000000000000000005 /* Snake_Level_5.json */,
+				S4A1E0000000000000000006 /* Snake_Level_6.json */,
+				S4A1E0000000000000000007 /* Snake_Level_7.json */,
+				S4A1E0000000000000000008 /* Snake_Level_8.json */,
+				S4A1E0000000000000000009 /* Snake_Level_9.json */,
+				S4A1E0000000000000000010 /* Snake_Level_10.json */,
+				S4A1E0000000000000000011 /* Snake_Level_11.json */,
+				S4A1E0000000000000000012 /* Snake_Level_12.json */,
+				S4A1E0000000000000000013 /* Snake_Level_13.json */,
+				S4A1E0000000000000000014 /* Snake_Level_14.json */,
+				S4A1E0000000000000000015 /* Snake_Level_15.json */,
+				S4A1E0000000000000000016 /* Snake_Level_16.json */,
+				S4A1E0000000000000000017 /* Snake_Level_17.json */,
+				S4A1E0000000000000000018 /* Snake_Level_18.json */,
+				S4A1E0000000000000000019 /* Snake_Level_19.json */,
+				S4A1E0000000000000000020 /* Snake_Level_20.json */,
 				D51022000000000000000001 /* Level+GoalAwareHints.swift */,
 				D51022000000000000000002 /* GameScene+DeliveryExits.swift */,
+				A70F00000000000000000021 /* DeliveryStationBadge.swift */,
 				D51022000000000000000003 /* CampaignLevelMetadata.swift */,
 				D51022000000000000000004 /* Rat_Level_18.json */,
 				D51022000000000000000005 /* Rat_Level_19.json */,
@@ -786,6 +1033,7 @@
 				528858BED3D24BA784F7CC9E /* GameScene+PowerAura.swift */,
 				CB7B4C467F51447B8CDE1693 /* Level+PowerUpCombinations.swift */,
 				36461253306C416EA492211A /* PowerUpCombination.swift */,
+				D51226000000000000000001 /* PowerUpPractice.swift */,
 				C202609200000000000000010 /* GameScene+ResultFeedback.swift */,
 				C202609210000000000000010 /* LockTileAppearance.swift */,
 				C202609220000000000000010 /* StarView.swift */,
@@ -918,6 +1166,7 @@
 				9949A92A2C8095030027C480 /* Ox */,
 				8CB9827601C54448B24277A5 /* Tiger */,
 				705571FD2D9CFB6814BB29F6 /* Rabbit */,
+				A70F00000000000000000000 /* Horse */,
 			);
 			path = Levels;
 			sourceTree = "<group>";
@@ -970,6 +1219,7 @@
 				C2609250A1A1000000000009 /* DailyEnvelopeView.swift */,
 				C2609250A1A100000000000A /* StarChestTrackView.swift */,
 				C2609250A1A1000000000011 /* RuleHandbookView.swift */,
+				D51226000000000000000002 /* PowerUpWorkshopView.swift */,
 				C2609250A1A100000000000B /* FestivalRewardArt.swift */,
 				C2609250A1A100000000000F /* MechanicPictograms.swift */,
 				B2C3D4E501234567AABBCC17 /* RewardedAdButton.swift */,
@@ -987,6 +1237,7 @@
 			isa = PBXGroup;
 			children = (
 				99AA8BEC23D9597B001EBD04 /* BackgroundMusicManager.swift */,
+				A7E01B000000000000000020 /* FestivalSoundtrack.swift */,
 			);
 			path = Music;
 			sourceTree = "<group>";
@@ -1035,7 +1286,7 @@
 		C20260914000000000000004 /* SpringFestivalCrushTests */ = {
 			isa = PBXNativeTarget;
 			buildConfigurationList = C20260914000000000000008;
-			buildPhases = (C20260914000000000000005, C20260914000000000000006);
+			buildPhases = (C20260914000000000000005, C20260914000000000000006, D51300000000000000020001);
 			buildRules = ();
 			dependencies = (C20260914000000000000011);
 			name = SpringFestivalCrushTests;
@@ -1111,6 +1362,14 @@
 /* End PBXProject section */
 
 /* Begin PBXResourcesBuildPhase section */
+		D51300000000000000020001 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				D51300000000000000010005 /* Premium.storekit in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
 		9955DB8523D7E420007786D5 /* Resources */ = {
 			isa = PBXResourcesBuildPhase;
 			buildActionMask = 2147483647;
@@ -1119,6 +1378,66 @@
 				D51023000000000000010007 /* Ox_Level_20.json in Resources */,
 				D51023000000000000010008 /* Tiger_Level_20.json in Resources */,
 				D51023000000000000010009 /* Rabbit_Level_20.json in Resources */,
+				D51200000000000000010001 /* Dragon_Level_1.json in Resources */,
+				D51200000000000000010002 /* Dragon_Level_2.json in Resources */,
+				D51200000000000000010003 /* Dragon_Level_3.json in Resources */,
+				D51200000000000000010004 /* Dragon_Level_4.json in Resources */,
+				D51200000000000000010005 /* Dragon_Level_5.json in Resources */,
+				D51200000000000000010006 /* Dragon_Level_6.json in Resources */,
+				D51200000000000000010007 /* Dragon_Level_7.json in Resources */,
+				D51200000000000000010008 /* Dragon_Level_8.json in Resources */,
+				D51200000000000000010009 /* Dragon_Level_9.json in Resources */,
+				D5120000000000000001000A /* Dragon_Level_10.json in Resources */,
+				D5120000000000000001000B /* Dragon_Level_11.json in Resources */,
+				D5120000000000000001000C /* Dragon_Level_12.json in Resources */,
+				D5120000000000000001000D /* Dragon_Level_13.json in Resources */,
+				D5120000000000000001000E /* Dragon_Level_14.json in Resources */,
+				D5120000000000000001000F /* Dragon_Level_15.json in Resources */,
+				D51200000000000000010010 /* Dragon_Level_16.json in Resources */,
+				D51200000000000000010011 /* Dragon_Level_17.json in Resources */,
+				D51200000000000000010012 /* Dragon_Level_18.json in Resources */,
+				D51200000000000000010013 /* Dragon_Level_19.json in Resources */,
+				D51200000000000000010014 /* Dragon_Level_20.json in Resources */,
+				S4A1E0000000000000001001 /* Snake_Level_1.json in Resources */,
+				S4A1E0000000000000001002 /* Snake_Level_2.json in Resources */,
+				S4A1E0000000000000001003 /* Snake_Level_3.json in Resources */,
+				S4A1E0000000000000001004 /* Snake_Level_4.json in Resources */,
+				S4A1E0000000000000001005 /* Snake_Level_5.json in Resources */,
+				S4A1E0000000000000001006 /* Snake_Level_6.json in Resources */,
+				S4A1E0000000000000001007 /* Snake_Level_7.json in Resources */,
+				S4A1E0000000000000001008 /* Snake_Level_8.json in Resources */,
+				S4A1E0000000000000001009 /* Snake_Level_9.json in Resources */,
+				S4A1E0000000000000001010 /* Snake_Level_10.json in Resources */,
+				S4A1E0000000000000001011 /* Snake_Level_11.json in Resources */,
+				S4A1E0000000000000001012 /* Snake_Level_12.json in Resources */,
+				S4A1E0000000000000001013 /* Snake_Level_13.json in Resources */,
+				S4A1E0000000000000001014 /* Snake_Level_14.json in Resources */,
+				S4A1E0000000000000001015 /* Snake_Level_15.json in Resources */,
+				S4A1E0000000000000001016 /* Snake_Level_16.json in Resources */,
+				S4A1E0000000000000001017 /* Snake_Level_17.json in Resources */,
+				S4A1E0000000000000001018 /* Snake_Level_18.json in Resources */,
+				S4A1E0000000000000001019 /* Snake_Level_19.json in Resources */,
+				S4A1E0000000000000001020 /* Snake_Level_20.json in Resources */,
+				A70F00000000000000010001 /* Horse_Level_1.json in Resources */,
+				A70F00000000000000010002 /* Horse_Level_2.json in Resources */,
+				A70F00000000000000010003 /* Horse_Level_3.json in Resources */,
+				A70F00000000000000010004 /* Horse_Level_4.json in Resources */,
+				A70F00000000000000010005 /* Horse_Level_5.json in Resources */,
+				A70F00000000000000010006 /* Horse_Level_6.json in Resources */,
+				A70F00000000000000010007 /* Horse_Level_7.json in Resources */,
+				A70F00000000000000010008 /* Horse_Level_8.json in Resources */,
+				A70F00000000000000010009 /* Horse_Level_9.json in Resources */,
+				A70F0000000000000001000A /* Horse_Level_10.json in Resources */,
+				A70F0000000000000001000B /* Horse_Level_11.json in Resources */,
+				A70F0000000000000001000C /* Horse_Level_12.json in Resources */,
+				A70F0000000000000001000D /* Horse_Level_13.json in Resources */,
+				A70F0000000000000001000E /* Horse_Level_14.json in Resources */,
+				A70F0000000000000001000F /* Horse_Level_15.json in Resources */,
+				A70F00000000000000010010 /* Horse_Level_16.json in Resources */,
+				A70F00000000000000010011 /* Horse_Level_17.json in Resources */,
+				A70F00000000000000010012 /* Horse_Level_18.json in Resources */,
+				A70F00000000000000010013 /* Horse_Level_19.json in Resources */,
+				A70F00000000000000010014 /* Horse_Level_20.json in Resources */,
 				D51022000000000000010004 /* Rat_Level_18.json in Resources */,
 				D51022000000000000010005 /* Rat_Level_19.json in Resources */,
 				D51022000000000000010006 /* Ox_Level_18.json in Resources */,
@@ -1135,7 +1454,18 @@
 				D51021000000000000010009 /* Tiger_Level_17.json in Resources */,
 				D5102100000000000001000A /* Rabbit_Level_16.json in Resources */,
 				D5102100000000000001000B /* Rabbit_Level_17.json in Resources */,
-				99AA8BF923D99946001EBD04 /* glitter-blast.mp3 in Resources */,
+				A7E01B000000000000000101 /* RatTheme.m4a in Resources */,
+				A7E01B000000000000000102 /* OxTheme.m4a in Resources */,
+				A7E01B000000000000000103 /* TigerTheme.m4a in Resources */,
+				A7E01B000000000000000104 /* RabbitTheme.m4a in Resources */,
+				A7E01B000000000000000105 /* DragonTheme.m4a in Resources */,
+				A7E01B000000000000000106 /* SnakeTheme.m4a in Resources */,
+				A7E01B000000000000000107 /* HorseTheme.m4a in Resources */,
+				A7E01B000000000000000108 /* GoatTheme.m4a in Resources */,
+				A7E01B000000000000000109 /* MonkeyTheme.m4a in Resources */,
+				A7E01B00000000000000010A /* RoosterTheme.m4a in Resources */,
+				A7E01B00000000000000010B /* DogTheme.m4a in Resources */,
+				A7E01B00000000000000010C /* PigTheme.m4a in Resources */,
 				C26091311380000000000A04 /* PrivacyInfo.xcprivacy in Resources */,
 				9955DBDB23D7E8D1007786D5 /* Rat_Level_2.json in Resources */,
 				99CDEC3823F5216C0066B308 /* Ox_Level_4.json in Resources */,
@@ -1181,7 +1511,6 @@
 				9955DB9B23D7E424007786D5 /* LaunchScreen.storyboard in Resources */,
 				99AA8BF623D95E01001EBD04 /* Rat_Level_9.json in Resources */,
 				99CDEC3723F5216C0066B308 /* Rat_Level_10.json in Resources */,
-				99AA8BEB23D95915001EBD04 /* Colorful.mp3 in Resources */,
 				9955DBD823D7E8D1007786D5 /* Rat_Level_8.json in Resources */,
 				9955DBE723D805F8007786D5 /* swap.mp3 in Resources */,
 				9955DBC923D7E852007786D5 /* Scrape.wav in Resources */,
@@ -1231,7 +1560,8 @@
 /* End PBXResourcesBuildPhase section */
 
 /* Begin PBXSourcesBuildPhase section */
-		C20260914000000000000005 = {isa = PBXSourcesBuildPhase; buildActionMask = 2147483647; files = (D51105000000000000010012 /* SpeechAccessibilityPreferenceTests.swift in Sources */, D5110500000000000001000F /* BoardScoutingAccessibilityTests.swift in Sources */, D5110500000000000001000E /* BoardAccessibilityBlastSummaryTests.swift in Sources */, D5110500000000000001000D /* BoardAccessibilityGoalSummaryTests.swift in Sources */, D51105000000000000010009 /* TimedLevelAccessibilityTests.swift in Sources */, D51105000000000000010006 /* BoardAccessibilityTests.swift in Sources */, D5102300000000000001000A /* RetryAdviceTests.swift in Sources */, D5102300000000000001000B /* BoardScoutingLayoutTests.swift in Sources */, D5102300000000000001000C /* CapstoneContentTests.swift in Sources */, D5102200000000000001000C /* GoalAwareHintTests.swift in Sources */, D5102200000000000001000D /* DeliveryTeachingTests.swift in Sources */, D5102200000000000001000E /* MasteryDeliveryContentTests.swift in Sources */, D5102200000000000001000F /* MasteryDeliveryRulesTests.swift in Sources */, D5102100000000000001000E /* ChocolateTurnCadenceTests.swift in Sources */, D5102100000000000001000C /* ExpansionContentTests.swift in Sources */, D5102100000000000001000D /* BlastPreviewInteractionTests.swift in Sources */, C20260914000000000000001, C260913D0000000000000001, C2609250B3B3000000000000, 7E127E7FCDD0CC4F55870073 /* LevelSimulator.swift */, 1F282741F9922248CEC7C1AE /* LevelBalanceTests.swift */); runOnlyForDeploymentPostprocessing = 0; };
+		C20260914000000000000005 = {isa = PBXSourcesBuildPhase; buildActionMask = 2147483647; files = (
+				D51300000000000000010006 /* PremiumAndCollectionTests.swift in Sources */,D51105000000000000010012 /* SpeechAccessibilityPreferenceTests.swift in Sources */, D5110500000000000001000F /* BoardScoutingAccessibilityTests.swift in Sources */, D5110500000000000001000E /* BoardAccessibilityBlastSummaryTests.swift in Sources */, D5110500000000000001000D /* BoardAccessibilityGoalSummaryTests.swift in Sources */, D51105000000000000010009 /* TimedLevelAccessibilityTests.swift in Sources */, D51105000000000000010006 /* BoardAccessibilityTests.swift in Sources */, D5102300000000000001000A /* RetryAdviceTests.swift in Sources */, D5102300000000000001000B /* BoardScoutingLayoutTests.swift in Sources */, D5102300000000000001000C /* CapstoneContentTests.swift in Sources */, D5102200000000000001000C /* GoalAwareHintTests.swift in Sources */, D5102200000000000001000D /* DeliveryTeachingTests.swift in Sources */, D5102200000000000001000E /* MasteryDeliveryContentTests.swift in Sources */, D5102200000000000001000F /* MasteryDeliveryRulesTests.swift in Sources */, D5102100000000000001000E /* ChocolateTurnCadenceTests.swift in Sources */, D5102100000000000001000C /* ExpansionContentTests.swift in Sources */, D5102100000000000001000D /* BlastPreviewInteractionTests.swift in Sources */, D51226000000000000010003 /* PowerUpWorkshopTests.swift in Sources */, C20260914000000000000001, C260913D0000000000000001, C2609250B3B3000000000000, 7E127E7FCDD0CC4F55870073 /* LevelSimulator.swift */, 1F282741F9922248CEC7C1AE /* LevelBalanceTests.swift */); runOnlyForDeploymentPostprocessing = 0; };
 		9955DB8323D7E420007786D5 /* Sources */ = {
 			isa = PBXSourcesBuildPhase;
 			buildActionMask = 2147483647;
@@ -1256,6 +1586,7 @@
 				D51023000000000000010005 /* BoardScoutingCellView.swift in Sources */,
 				D51022000000000000010001 /* Level+GoalAwareHints.swift in Sources */,
 				D51022000000000000010002 /* GameScene+DeliveryExits.swift in Sources */,
+				A70F00000000000000010021 /* DeliveryStationBadge.swift in Sources */,
 				D51022000000000000010003 /* CampaignLevelMetadata.swift in Sources */,
 				D51021000000000000010001 /* BlastPreview.swift in Sources */,
 				D51021000000000000010002 /* Level+BlastPreview.swift in Sources */,
@@ -1284,6 +1615,7 @@
 				73D2C81DAD2A481680B8C01D /* GameScene+PowerAura.swift in Sources */,
 				81D570D2F830429EA1D33109 /* Level+PowerUpCombinations.swift in Sources */,
 				01F14BFFC3D4411797FAE758 /* PowerUpCombination.swift in Sources */,
+				D51226000000000000010001 /* PowerUpPractice.swift in Sources */,
 				C202609200000000000000020 /* GameScene+ResultFeedback.swift in Sources */,
 				C202609210000000000000020 /* LockTileAppearance.swift in Sources */,
 				C202609220000000000000020 /* StarView.swift in Sources */,
@@ -1337,7 +1669,12 @@
 				C2609250B1B1000000000008 /* ContinueOfferView.swift in Sources */,
 				C2609250B1B1000000000009 /* DailyEnvelopeView.swift in Sources */,
 				C2609250B1B100000000000A /* StarChestTrackView.swift in Sources */,
+				D51300000000000000010001 /* PremiumStore.swift in Sources */,
+				D51300000000000000010002 /* PremiumView.swift in Sources */,
+				D51300000000000000010003 /* ZodiacCollection.swift in Sources */,
+				D51300000000000000010004 /* ZodiacCollectionView.swift in Sources */,
 				C2609250B1B1000000000011 /* RuleHandbookView.swift in Sources */,
+				D51226000000000000010002 /* PowerUpWorkshopView.swift in Sources */,
 				C2609250B1B100000000000B /* FestivalRewardArt.swift in Sources */,
 				C2609250B1B100000000000F /* MechanicPictograms.swift in Sources */,
 				B2C3D4E501234567AABBCC16 /* RewardedAdButton.swift in Sources */,
@@ -1347,6 +1684,7 @@
 				994625C12C7860CD00FC2C6A /* SettingModel.swift in Sources */,
 				994625C62C7AC31F00FC2C6A /* LevelTarget.swift in Sources */,
 				99AA8BED23D9597B001EBD04 /* BackgroundMusicManager.swift in Sources */,
+				A7E01B000000000000000120 /* FestivalSoundtrack.swift in Sources */,
 				994625AC2C720E5600FC2C6A /* GameModel.swift in Sources */,
 				9955DBB423D7E4E4007786D5 /* Symbol.swift in Sources */,
 				9955DBB223D7E4E4007786D5 /* Swap.swift in Sources */,
@@ -1543,7 +1881,7 @@
 			buildSettings = {
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
 				CODE_SIGN_STYLE = Automatic;
-				CURRENT_PROJECT_VERSION = 2611052216;
+				CURRENT_PROJECT_VERSION = 2611251043;
 				DEVELOPMENT_TEAM = F694X76A5X;
 				INFOPLIST_FILE = SpringFestivalCrush/Info.plist;
 				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
@@ -1551,17 +1889,17 @@
 					"$(inherited)",
 					"@executable_path/Frameworks",
 				);
-				MARKETING_VERSION = 3.7.0;
+				MARKETING_VERSION = 3.9.0;
 				PRODUCT_BUNDLE_IDENTIFIER = "com.Banghua-Zhao.Spring-Festival-Crush";
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				SUPPORTS_MACCATALYST = YES;
 				DERIVE_MACCATALYST_PRODUCT_BUNDLE_IDENTIFIER = NO;
 				"ASSETCATALOG_COMPILER_APPICON_NAME[sdk=macosx*]" = AppIconMac;
-				"CURRENT_PROJECT_VERSION[sdk=macosx*]" = 2611061130;
+				"CURRENT_PROJECT_VERSION[sdk=macosx*]" = 2611251042;
 				"ENABLE_APP_SANDBOX[sdk=macosx*]" = YES;
 				"GENERATE_INFOPLIST_FILE[sdk=macosx*]" = YES;
 				"INFOPLIST_KEY_LSApplicationCategoryType[sdk=macosx*]" = "public.app-category.puzzle-games";
-				"MARKETING_VERSION[sdk=macosx*]" = 1.0;
+				"MARKETING_VERSION[sdk=macosx*]" = 3.8.0;
 				SWIFT_VERSION = 5.0;
 				TARGETED_DEVICE_FAMILY = "1,2";
 			};
@@ -1572,7 +1910,7 @@
 			buildSettings = {
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
 				CODE_SIGN_STYLE = Automatic;
-				CURRENT_PROJECT_VERSION = 2611052216;
+				CURRENT_PROJECT_VERSION = 2611251043;
 				DEVELOPMENT_TEAM = F694X76A5X;
 				INFOPLIST_FILE = SpringFestivalCrush/Info.plist;
 				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
@@ -1580,17 +1918,17 @@
 					"$(inherited)",
 					"@executable_path/Frameworks",
 				);
-				MARKETING_VERSION = 3.7.0;
+				MARKETING_VERSION = 3.9.0;
 				PRODUCT_BUNDLE_IDENTIFIER = "com.Banghua-Zhao.Spring-Festival-Crush";
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				SUPPORTS_MACCATALYST = YES;
 				DERIVE_MACCATALYST_PRODUCT_BUNDLE_IDENTIFIER = NO;
 				"ASSETCATALOG_COMPILER_APPICON_NAME[sdk=macosx*]" = AppIconMac;
-				"CURRENT_PROJECT_VERSION[sdk=macosx*]" = 2611061130;
+				"CURRENT_PROJECT_VERSION[sdk=macosx*]" = 2611251042;
 				"ENABLE_APP_SANDBOX[sdk=macosx*]" = YES;
 				"GENERATE_INFOPLIST_FILE[sdk=macosx*]" = YES;
 				"INFOPLIST_KEY_LSApplicationCategoryType[sdk=macosx*]" = "public.app-category.puzzle-games";
-				"MARKETING_VERSION[sdk=macosx*]" = 1.0;
+				"MARKETING_VERSION[sdk=macosx*]" = 3.8.0;
 				SWIFT_VERSION = 5.0;
 				TARGETED_DEVICE_FAMILY = "1,2";
 			};

@@ -35,7 +35,7 @@ extension Level {
             }
         }
         guard live.allSatisfy({ isInside($0) && symbol(atColumn: $0.column, row: $0.row) === $0 }) else { return nil }
-        let pieces = live.map {
+        let pieces = live.filter { $0.deliveryStation == nil }.map {
             BlastPreviewPiece(cell: swappedCell(of: $0), type: $0.type,
                               isMatchable: $0.isMatchable(), canConvert: !$0.isFrozen && isUnprotected($0))
         }

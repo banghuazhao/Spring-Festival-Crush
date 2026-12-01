@@ -1,6 +1,22 @@
 import Foundation
 
+enum DeliveryStationKind: String, Codable {
+    case sun, moon, cloud
+}
+
 class LevelData: Codable {
+    struct DeliveryStation: Codable {
+        let kind: DeliveryStationKind
+        let column: Int
+    }
+
+    struct StationGift: Codable {
+        let kind: DeliveryStationKind
+        let column: Int
+        /// Zero-based row counted from the top, like the tiles grid.
+        let row: Int
+    }
+
     let tiles: [[Int]]
     var possibleSymbols: [String]?
     let moves: Int
@@ -20,6 +36,15 @@ class LevelData: Codable {
     var mechanicHint: String?
     var difficulty: Int?
     var boss: BossConfiguration?
+    var deliveryStations: [DeliveryStation]?
+    var stationGifts: [StationGift]?
+
+    init(tiles: [[Int]], moves: Int, levelGoal: LevelGoal, noShuffle: Bool) {
+        self.tiles = tiles
+        self.moves = moves
+        self.levelGoal = levelGoal
+        self.noShuffle = noShuffle
+    }
 
     var hasValidLayout: Bool {
         guard let width = tiles.first?.count, width >= 3, tiles.count >= 3,
@@ -41,6 +66,30 @@ class LevelData: Codable {
             }
         }
         return (boss?.health ?? 1) > 0 && (1...5).contains(difficulty ?? 1)
+            && hasValidStations(width: width)
+    }
+
+    private func hasValidStations(width: Int) -> Bool {
+        let stations = deliveryStations ?? []
+        let gifts = stationGifts ?? []
+        let stationKinds = Set(stations.map(\.kind))
+        let columns = 0..<width
+        let rows = tiles.indices
+        guard let bottom = tiles.last,
+              boss?.kind != .horse || !stations.isEmpty,
+              stationKinds.count == stations.count,
+              Set(stations.map(\.column)).count == stations.count,
+              stationKinds == Set(gifts.map(\.kind)),
+              (levelGoal.levelTarget.stationDelivery ?? gifts.count) == gifts.count,
+              stations.allSatisfy({ columns.contains($0.column) && bottom[$0.column] != Tile.TileType.empty.rawValue })
+        else { return false }
+
+        var giftCells = Set<Int>()
+        return gifts.allSatisfy { gift in
+            columns.contains(gift.column) && rows.contains(gift.row)
+                && tiles[gift.row][gift.column] == Tile.TileType.ingredient.rawValue
+                && giftCells.insert(gift.row * width + gift.column).inserted
+        }
     }
 
     static func loadFrom(file filename: String) -> LevelData? {

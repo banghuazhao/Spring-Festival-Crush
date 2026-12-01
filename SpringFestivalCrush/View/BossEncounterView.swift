@@ -40,7 +40,9 @@ struct BossEncounterView: View {
                         .contentTransition(.numericText())
                 }
                 healthBar
-                if let taunt {
+                if kind == .horse {
+                    horseCue
+                } else if let taunt {
                     Text(taunt)
                         .font(.caption.weight(.heavy))
                         .foregroundStyle(AppTheme.ink)
@@ -82,6 +84,23 @@ struct BossEncounterView: View {
         }
     }
 
+    private var horseCue: some View {
+        HStack(alignment: .top, spacing: 5) {
+            Image(systemName: encounter.chargeInterrupted ? "checkmark.circle.fill" : "flag.checkered")
+                .font(.caption.bold())
+                .accessibilityHidden(true)
+            Text(encounter.cue)
+                .font(.caption.weight(.heavy))
+                .fixedSize(horizontal: false, vertical: true)
+            Spacer(minLength: 0)
+            if !isDefeated {
+                HelpTipButton(size: 15, tint: .black.opacity(0.45)) {
+                    HelpTipRow(Text(kind.instructions))
+                }
+            }
+        }
+    }
+
     /// What hurts the guardian now, and how many moves until it strikes, in one short row.
     @ViewBuilder
     private var cue: some View {
@@ -101,20 +120,28 @@ struct BossEncounterView: View {
                 case .rabbit:
                     PictoTile(asset: "lantern", size: 18)
                     PictoTile(asset: "LockTile", size: 18)
+                case .dragon:
+                    PictoTile(asset: "DragonTile", size: 18)
+                    PictoTile(asset: "LightningTile", size: 18)
+                case .snake:
+                    PictoTile(asset: "SnakeTile", size: 18)
+                    Text(verbatim: "🍫").font(.system(size: 16))
+                case .horse:
+                    EmptyView()
                 }
                 Spacer(minLength: 4)
                 PictoCountdown(moves: encounter.movesUntilAttack, size: 18, tint: .white)
-                Text(verbatim: kind == .tiger ? "❄" : (kind == .rabbit ? "🔒" : "💢")).font(.system(size: 11))
+                Text(verbatim: raidGlyph).font(.system(size: 11))
                 if kind == .tiger {
                     Text(verbatim: "\(9 - encounter.nextAttackLane)")
                         .font(.caption2.weight(.black))
                         .padding(.horizontal, 4)
                         .background(Color.cyan.opacity(0.45), in: Capsule())
-                } else if kind == .rabbit {
+                } else if kind == .rabbit || kind == .dragon || kind == .snake {
                     Text(verbatim: "\(encounter.nextAttackLane + 1)")
                         .font(.caption2.weight(.black))
                         .padding(.horizontal, 4)
-                        .background(Color.pink.opacity(0.45), in: Capsule())
+                        .background(laneBadgeTint.opacity(0.45), in: Capsule())
                 }
                 HelpTipButton(size: 15, tint: .black.opacity(0.45)) {
                     HelpTipRow(Text(encounter.cue)) {
@@ -125,6 +152,24 @@ struct BossEncounterView: View {
             }
             .accessibilityElement(children: .ignore)
             .accessibilityLabel(Text(encounter.cue))
+        }
+    }
+
+    private var raidGlyph: String {
+        switch kind {
+        case .tiger: "❄"
+        case .rabbit: "🔒"
+        case .dragon: encounter.nextBreathIsFrost ? "❄" : "🟨"
+        case .snake: "🌿"
+        case .rat, .ox, .horse: "💢"
+        }
+    }
+
+    private var laneBadgeTint: Color {
+        switch kind {
+        case .dragon: encounter.nextBreathIsFrost ? .cyan : AppTheme.festivalGold
+        case .snake: Color(UIColor(hex: 0x3FAE8A))
+        default: .pink
         }
     }
 
@@ -209,6 +254,9 @@ struct BossEncounterView: View {
             DispatchQueue.main.asyncAfter(deadline: .now() + 0.45) {
                 withAnimation(.spring(response: 0.3, dampingFraction: 0.5)) { lunge = false }
             }
+        case .intercepted:
+            withAnimation(reduceMotion ? nil : .easeInOut(duration: 0.2)) { windUp = false }
+            flinch()
         case .defeated:
             withAnimation(reduceMotion ? nil : .spring(response: 0.5, dampingFraction: 0.6)) {
                 windUp = false
@@ -227,6 +275,7 @@ struct BossEncounterView: View {
     }
 
     private func say(_ line: String, duration: TimeInterval = 1.6) {
+        guard kind != .horse else { return }
         withAnimation(reduceMotion ? nil : .spring(response: 0.3, dampingFraction: 0.7)) { taunt = line }
         DispatchQueue.main.asyncAfter(deadline: .now() + duration) {
             guard taunt == line else { return }

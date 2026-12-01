@@ -18,6 +18,8 @@ struct LevelTarget: Codable {
     var jelly: Int?
     // Escort objective: ingredient symbols that must reach the bottom row.
     var ingredient: Int?
+    // Marked parcels must reach the bottom station with the matching symbol.
+    var stationDelivery: Int?
     // Combo objectives: number of times each special effect must be triggered.
     var lightningCombos: Int?
     var fiveCombos: Int?
@@ -103,6 +105,15 @@ struct LevelTarget: Codable {
                     image: Image.image(from: "🎁", fontSize: 40),
                     imageName: "ingredient",
                     targetNum: ingredient
+                )
+            )
+        }
+        if let stationDelivery {
+            levelTargetDatas.append(
+                LevelTargetData(
+                    image: Image(systemName: "shippingbox.fill"),
+                    imageName: "stationDelivery",
+                    targetNum: stationDelivery
                 )
             )
         }

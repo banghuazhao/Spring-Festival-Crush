@@ -299,17 +299,78 @@ final class FestivalFeaturesTests: XCTestCase {
         }
     }
 
+    func testEachZodiacHasItsOwnThemeAndTheJourneyKeepsTheStreetSong() {
+        let themes = ChineseZodiac.allCases.map { FestivalMusicScene.chapter($0).filename }
+        XCTAssertEqual(Set(themes).count, ChineseZodiac.allCases.count)
+        XCTAssertEqual(FestivalMusicScene.journey.filename, "Chinatown.mp3")
+        XCTAssertFalse(themes.contains(FestivalMusicScene.journey.filename))
+        XCTAssertEqual(FestivalSoundtrack.scene(for: nil), .journey)
+        XCTAssertEqual(FestivalSoundtrack.scene(for: .dragon), .chapter(.dragon))
+        for name in themes + [FestivalMusicScene.journey.filename] {
+            XCTAssertNotNil(Bundle.main.url(forResource: name, withExtension: nil), name)
+        }
+    }
+
     func testGuardiansAttackOnTheirIntervalAndAlwaysHaveALine() throws {
         let level = try XCTUnwrap(Level(filename: "Tiger_Level_15"))
         _ = level.shuffle()
         let interval = try XCTUnwrap(level.boss).configuration.attackInterval
         let attacks = (0 ..< interval * 2).filter { _ in level.advanceBossTurn() }.count
         XCTAssertEqual(attacks, 2)
-        for kind in [BossConfiguration.Kind.rat, .ox, .tiger, .rabbit] {
+        for kind in [BossConfiguration.Kind.rat, .ox, .tiger, .rabbit, .dragon, .snake, .horse] {
             for event in [BossEvent.Kind.hit(3), .windUp, .attack, .defeated] {
                 XCTAssertFalse(kind.taunt(for: event).isEmpty)
             }
         }
+    }
+
+    func testSunriseHorseRewardsTheMarkedDeliveryAndRotatesAfterTheStoppedCharge() {
+        var horse = BossEncounter(configuration: BossConfiguration(kind: .horse, health: 60), stationColumns: [1, 5])
+        XCTAssertEqual(horse.nextStationColumn, 1)
+        horse.receiveStationDelivery(at: 5)
+        XCTAssertEqual(horse.health, 48)
+        XCTAssertFalse(horse.chargeInterrupted)
+        horse.receiveStationDelivery(at: 1)
+        XCTAssertEqual(horse.health, 26)
+        XCTAssertTrue(horse.chargeInterrupted)
+        XCTAssertFalse(horse.advanceTurn())
+        XCTAssertFalse(horse.advanceTurn())
+        XCTAssertFalse(horse.advanceTurn())
+        XCTAssertEqual(horse.nextStationColumn, 5)
+        XCTAssertFalse(horse.chargeInterrupted)
+        XCTAssertEqual(horse.movesUntilAttack, 3)
+        XCTAssertFalse(horse.advanceTurn())
+        XCTAssertFalse(horse.advanceTurn())
+        XCTAssertTrue(horse.advanceTurn())
+        XCTAssertEqual(horse.attackLane, 5)
+        XCTAssertEqual(horse.nextStationColumn, 1)
+    }
+
+    func testSunriseHorseChargeLocksOnlyAboveItsMarkedStation() throws {
+        let level = try XCTUnwrap(Level(filename: "Horse_Level_15"))
+        _ = level.shuffle()
+        let lane = try XCTUnwrap(level.boss?.nextStationColumn)
+        let station = try XCTUnwrap(level.symbol(atColumn: lane, row: 0))
+        let originalLocks = Set((0..<level.numRows).flatMap { row in
+            (0..<level.numColumns).compactMap { column -> ObjectIdentifier? in
+                guard let symbol = level.symbol(atColumn: column, row: row), symbol.type == .lock else { return nil }
+                return ObjectIdentifier(symbol)
+            }
+        })
+        XCTAssertFalse(level.advanceBossTurn())
+        XCTAssertFalse(level.advanceBossTurn())
+        XCTAssertTrue(level.advanceBossTurn())
+        let newLocks = (0..<level.numRows).flatMap { row in
+            (0..<level.numColumns).compactMap { column -> Symbol? in
+                guard let symbol = level.symbol(atColumn: column, row: row), symbol.type == .lock,
+                      !originalLocks.contains(ObjectIdentifier(symbol)) else { return nil }
+                return symbol
+            }
+        }
+        XCTAssertGreaterThan(newLocks.count, 0)
+        XCTAssertLessThanOrEqual(newLocks.count, 2)
+        XCTAssertTrue(newLocks.allSatisfy { $0.column == lane && $0.row > 0 })
+        XCTAssertTrue(level.symbol(atColumn: lane, row: 0) === station)
     }
 
     func testGuardianRecapDistinguishesHealthyNearlyBeatenAndDefeated() throws {
