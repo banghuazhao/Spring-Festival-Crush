@@ -1881,7 +1881,7 @@
 			buildSettings = {
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
 				CODE_SIGN_STYLE = Automatic;
-				CURRENT_PROJECT_VERSION = 2611251043;
+				CURRENT_PROJECT_VERSION = 2612020807;
 				DEVELOPMENT_TEAM = F694X76A5X;
 				INFOPLIST_FILE = SpringFestivalCrush/Info.plist;
 				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
@@ -1895,11 +1895,11 @@
 				SUPPORTS_MACCATALYST = YES;
 				DERIVE_MACCATALYST_PRODUCT_BUNDLE_IDENTIFIER = NO;
 				"ASSETCATALOG_COMPILER_APPICON_NAME[sdk=macosx*]" = AppIconMac;
-				"CURRENT_PROJECT_VERSION[sdk=macosx*]" = 2611251042;
+				"CURRENT_PROJECT_VERSION[sdk=macosx*]" = 2612020807;
 				"ENABLE_APP_SANDBOX[sdk=macosx*]" = YES;
 				"GENERATE_INFOPLIST_FILE[sdk=macosx*]" = YES;
 				"INFOPLIST_KEY_LSApplicationCategoryType[sdk=macosx*]" = "public.app-category.puzzle-games";
-				"MARKETING_VERSION[sdk=macosx*]" = 3.8.0;
+				"MARKETING_VERSION[sdk=macosx*]" = 3.9.0;
 				SWIFT_VERSION = 5.0;
 				TARGETED_DEVICE_FAMILY = "1,2";
 			};
@@ -1910,7 +1910,7 @@
 			buildSettings = {
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
 				CODE_SIGN_STYLE = Automatic;
-				CURRENT_PROJECT_VERSION = 2611251043;
+				CURRENT_PROJECT_VERSION = 2612020807;
 				DEVELOPMENT_TEAM = F694X76A5X;
 				INFOPLIST_FILE = SpringFestivalCrush/Info.plist;
 				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
@@ -1924,11 +1924,11 @@
 				SUPPORTS_MACCATALYST = YES;
 				DERIVE_MACCATALYST_PRODUCT_BUNDLE_IDENTIFIER = NO;
 				"ASSETCATALOG_COMPILER_APPICON_NAME[sdk=macosx*]" = AppIconMac;
-				"CURRENT_PROJECT_VERSION[sdk=macosx*]" = 2611251042;
+				"CURRENT_PROJECT_VERSION[sdk=macosx*]" = 2612020807;
 				"ENABLE_APP_SANDBOX[sdk=macosx*]" = YES;
 				"GENERATE_INFOPLIST_FILE[sdk=macosx*]" = YES;
 				"INFOPLIST_KEY_LSApplicationCategoryType[sdk=macosx*]" = "public.app-category.puzzle-games";
-				"MARKETING_VERSION[sdk=macosx*]" = 3.8.0;
+				"MARKETING_VERSION[sdk=macosx*]" = 3.9.0;
 				SWIFT_VERSION = 5.0;
 				TARGETED_DEVICE_FAMILY = "1,2";
 			};
