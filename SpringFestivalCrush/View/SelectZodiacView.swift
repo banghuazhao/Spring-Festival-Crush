@@ -249,7 +249,7 @@ private struct JourneyDock: View {
                 ZStack {
                     Circle().fill(AppTheme.creamHighlight.gradient)
                     Circle().strokeBorder(AppTheme.goldGradient, lineWidth: 2)
-                    Text(record.zodiacType.emoji).font(.system(size: 26))
+                    HomeZodiacIcon(zodiac: record.zodiacType, size: 34)
                 }
                 .frame(width: 46, height: 46)
                 .accessibilityHidden(true)
@@ -354,8 +354,7 @@ private struct ZodiacMapNode: View {
                         .overlay(Circle().stroke(AppTheme.festivalGoldDark, lineWidth: 2).padding(5))
                         .shadow(color: .black.opacity(0.42), radius: 8, y: 6)
 
-                    Text(zodiac.emoji)
-                        .font(.system(size: size * 0.5))
+                    HomeZodiacIcon(zodiac: zodiac, size: size * 0.64)
                         .grayscale(isUnlocked ? 0 : 1)
                         .opacity(isUnlocked ? 1 : 0.55)
 
@@ -398,5 +397,26 @@ private struct ZodiacMapNode: View {
         // The current landmark moves as zodiacs are unlocked, and a node already on screen
         // never gets a second onAppear — without this the pulse stays on the old landmark.
         .onChange(of: isCurrent) { _, _ in updateBreathing() }
+    }
+}
+
+private struct HomeZodiacIcon: View {
+    let zodiac: ChineseZodiac
+    let size: CGFloat
+
+    var body: some View {
+        Group {
+            if let assetName = Zodiac.all.first(where: { $0.zodiacType == zodiac })?.tileAssetName,
+               let artwork = UIImage(named: assetName) {
+                Image(uiImage: artwork)
+                    .resizable()
+                    .scaledToFit()
+            } else {
+                Text(verbatim: zodiac.emoji)
+                    .font(.system(size: size * 0.78))
+            }
+        }
+        .frame(width: size, height: size)
+        .accessibilityHidden(true)
     }
 }
