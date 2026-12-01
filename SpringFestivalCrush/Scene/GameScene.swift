@@ -436,21 +436,28 @@ class GameScene: SKScene {
         ring.strokeColor = UIColor(hex: 0xFFF0B7)
         ring.fillColor = UIColor(hex: 0xFFD36C).withAlphaComponent(0.10)
         ring.lineWidth = 2.4
+        ring.glowWidth = reduceMotion ? 0 : 1.2
         ring.zPosition = 20
         selectionSprite = ring
         sprite.addChild(ring)
         // A local outline never replaces or recolors the tile's identifying artwork.
         if !reduceMotion {
-            ring.setScale(0.88)
-            let settle = SKAction.scale(to: 1, duration: 0.12)
-            settle.timingMode = .easeOut
-            ring.run(settle)
+            ring.setScale(0.9)
+            let lift = SKAction.scale(to: 1.07, duration: 0.08)
+            lift.timingMode = .easeOut
+            let settle = SKAction.scale(to: 1, duration: 0.11)
+            settle.timingMode = .easeInEaseOut
+            ring.run(.sequence([lift, settle]))
         }
     }
 
     func hideSelectionIndicator() {
         selectionSprite.removeAllActions()
-        selectionSprite.run(.sequence([.fadeOut(withDuration: 0.1), .removeFromParent()]))
+        if reduceMotion {
+            selectionSprite.removeFromParent()
+        } else {
+            selectionSprite.run(.sequence([.fadeOut(withDuration: 0.1), .removeFromParent()]))
+        }
     }
 
     func animateCreatingSpecialSymbols(for specialSymbols: [Symbol]) async {

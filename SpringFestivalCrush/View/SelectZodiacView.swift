@@ -8,12 +8,16 @@ import SwiftUI
 struct SelectChineseZodiacView: View {
     @EnvironmentObject var gameModel: GameModel
     @EnvironmentObject var settingModel: SettingModel
+    @Environment(\.accessibilityReduceMotion) private var systemReduceMotion
+    @Environment(\.gameReducedEffects) private var reducedEffects
 
     @State private var shouldPresentLevel = false
     @State private var presentZodiacUnavailable = false
     @State private var presentZodiacIsLocked = false
+    @State private var hasFocusedInitialLandmark = false
 
     private var unlockAll: Bool { settingModel.unlockAllLevels }
+    private var reduceMotion: Bool { systemReduceMotion || reducedEffects }
 
     /// The last unlocked landmark is the player's current place in the journey.
     private var focusedZodiac: ChineseZodiac {
@@ -147,15 +151,24 @@ struct SelectChineseZodiacView: View {
                         .background(MapScrollBoundary())
                     }
                     .scrollIndicators(.hidden)
+                    .defaultScrollAnchor(.bottom)
                     .onAppear {
                         // One runloop later, so the scroll view has its content laid out.
                         DispatchQueue.main.async {
+                            guard !hasFocusedInitialLandmark, let focusedRowAnchor else { return }
+                            hasFocusedInitialLandmark = true
                             proxy.scrollTo(focusedRowAnchor, anchor: .center)
                         }
                     }
-                    .onChange(of: focusedZodiac) { _, _ in
-                        withAnimation(.spring(response: 0.65, dampingFraction: 0.82)) {
-                            proxy.scrollTo(focusedRowAnchor, anchor: .center)
+                    .onChange(of: focusedRowAnchor) { _, anchor in
+                        guard let anchor else { return }
+                        let isMovingBetweenLandmarks = hasFocusedInitialLandmark
+                        hasFocusedInitialLandmark = true
+                        DispatchQueue.main.async {
+                            withAnimation(isMovingBetweenLandmarks && !reduceMotion
+                                          ? .spring(response: 0.65, dampingFraction: 0.82) : nil) {
+                                proxy.scrollTo(anchor, anchor: .center)
+                            }
                         }
                     }
                 }
@@ -188,6 +201,7 @@ struct SelectChineseZodiacView: View {
                 .frame(maxWidth: 520)
                 .padding(.horizontal, AppTheme.Space.lg)
                 .padding(.bottom, AppTheme.Space.sm)
+                .frame(maxWidth: .infinity)
             }
         }
         .navigationDestination(isPresented: $shouldPresentLevel) {
@@ -235,64 +249,31 @@ struct SelectChineseZodiacView: View {
 
 /// One tap from the map back into the current chapter.
 private struct JourneyDock: View {
+    @Environment(\.dynamicTypeSize) private var dynamicTypeSize
+
     let record: ZodiacRecord
     let action: () -> Void
 
+    private var theme: ZodiacChapterTheme { ZodiacChapterTheme(zodiac: record.zodiacType) }
+    private var total: Int { record.levelRecords.count }
+    private var cleared: Int { record.levelRecords.filter(\.isComplete).count }
+
     var body: some View {
-        let theme = ZodiacChapterTheme(zodiac: record.zodiacType)
-        let levels = record.levelRecords.sorted { $0.number < $1.number }
-        let cleared = levels.filter(\.isComplete).count
-        let next = levels.first { !$0.isComplete } ?? levels.last
-
         Button(action: action) {
-            HStack(spacing: AppTheme.Space.md) {
-                ZStack {
-                    Circle().fill(AppTheme.creamHighlight.gradient)
-                    Circle().strokeBorder(AppTheme.goldGradient, lineWidth: 2)
-                    HomeZodiacIcon(zodiac: record.zodiacType, size: 34)
-                }
-                .frame(width: 46, height: 46)
-                .accessibilityHidden(true)
+            let layout = dynamicTypeSize.isAccessibilitySize
+                ? AnyLayout(VStackLayout(alignment: .leading, spacing: AppTheme.Space.sm))
+                : AnyLayout(HStackLayout(spacing: AppTheme.Space.md))
+            layout {
+                chapterSummary
+                    .frame(maxWidth: .infinity, alignment: .leading)
 
-                VStack(alignment: .leading, spacing: 3) {
-                    Text("CHAPTER \(String(format: "%02d", record.zodiacType.rawValue + 1)) · \(theme.chineseName)")
-                        .font(.caption2.weight(.black))
-                        .tracking(0.8)
-                        .foregroundStyle(AppTheme.festivalGold)
-                    Text(theme.name)
-                        .font(.system(.headline, design: .rounded, weight: .black))
-                        .foregroundStyle(.white)
-                        .lineLimit(1)
-                        .minimumScaleFactor(0.8)
-                    HStack(spacing: 6) {
-                        GeometryReader { geometry in
-                            ZStack(alignment: .leading) {
-                                Capsule().fill(.white.opacity(0.2))
-                                Capsule().fill(AppTheme.goldGradient)
-                                    .frame(width: geometry.size.width * CGFloat(cleared) / CGFloat(max(1, levels.count)))
-                            }
-                        }
-                        .frame(height: 5)
-                        Text(verbatim: "\(cleared)/\(levels.count)")
-                            .font(.system(.caption2, design: .rounded, weight: .heavy))
-                            .monospacedDigit()
-                            .foregroundStyle(.white.opacity(0.85))
-                    }
-                }
-
-                Image(systemName: "play.fill")
-                    .font(.body.weight(.black))
-                    .foregroundStyle(AppTheme.ink)
-                    .frame(width: 44, height: 44)
-                    .background(AppTheme.goldGradient, in: Circle())
-                    .overlay(Circle().strokeBorder(.white.opacity(0.55), lineWidth: 1))
-                    .shadow(color: .black.opacity(0.28), radius: 3, y: 2)
+                continueMedallion
             }
             .padding(10)
             .background(AppTheme.lacquerGradient, in: .rect(cornerRadius: AppTheme.Radius.xl, style: .continuous))
             .overlay(
                 RoundedRectangle(cornerRadius: AppTheme.Radius.xl, style: .continuous)
-                    .strokeBorder(AppTheme.goldGradient, lineWidth: 1.25)
+                    .strokeBorder(AppTheme.goldGradient, lineWidth: 1.5)
             )
             .shadow(color: .black.opacity(0.36), radius: 12, y: 6)
             .contentShape(.rect(cornerRadius: AppTheme.Radius.xl))
@@ -300,17 +281,78 @@ private struct JourneyDock: View {
         .buttonStyle(.gameCard)
         .accessibilityElement(children: .ignore)
         .accessibilityAddTraits(.isButton)
-        .accessibilityLabel(Text(theme.name))
-        .accessibilityValue(Text("\(cleared) of \(levels.count) levels complete"))
-        .accessibilityHint(next.map { Text("Play Level \($0.number)") } ?? Text(verbatim: ""))
+        .accessibilityLabel(Text("Continue to \(theme.name)"))
+        .accessibilityValue(total > 0 ? Text("\(cleared) of \(total) levels complete") : Text(verbatim: ""))
         .accessibilityIdentifier("map-continue-chapter")
+    }
+
+    @ViewBuilder
+    private var continueMedallion: some View {
+        if dynamicTypeSize.isAccessibilitySize {
+            Label("Continue", systemImage: "arrow.forward")
+                .font(.system(.headline, design: .rounded, weight: .heavy))
+                .foregroundStyle(AppTheme.ink)
+                .frame(maxWidth: .infinity, minHeight: 44)
+                .padding(.horizontal, AppTheme.Space.sm)
+                .padding(.vertical, AppTheme.Space.xs)
+                .background(AppTheme.goldGradient, in: Capsule())
+                .overlay(Capsule().strokeBorder(AppTheme.creamHighlight.opacity(0.7), lineWidth: 1))
+        } else {
+            Image(systemName: "arrow.forward")
+                .font(.system(size: 17, weight: .black))
+                .foregroundStyle(AppTheme.ink)
+                .frame(width: 44, height: 44)
+                .background(AppTheme.goldGradient, in: Circle())
+                .overlay(Circle().strokeBorder(AppTheme.creamHighlight.opacity(0.75), lineWidth: 1))
+                .background(Circle().fill(AppTheme.festivalGoldDark).offset(y: 3))
+                .shadow(color: AppTheme.lacquerDeep.opacity(0.64), radius: 4, y: 3)
+        }
+    }
+
+    private var chapterSummary: some View {
+        HStack(spacing: AppTheme.Space.md) {
+            ZodiacJourneyPortrait(zodiac: record.zodiacType, size: 34)
+                .frame(width: 48, height: 48)
+                .background(AppTheme.creamHighlight.gradient, in: Circle())
+                .overlay(Circle().strokeBorder(AppTheme.goldGradient, lineWidth: 2.5))
+
+            VStack(alignment: .leading, spacing: AppTheme.Space.xxs) {
+                Text("CHAPTER \(String(format: "%02d", record.zodiacType.rawValue + 1)) · \(theme.chineseName)")
+                    .font(.caption2.weight(.black))
+                    .tracking(0.7)
+                    .foregroundStyle(AppTheme.festivalGold)
+                Text(theme.name)
+                    .font(.system(.headline, design: .rounded, weight: .black))
+                    .foregroundStyle(AppTheme.creamHighlight)
+                    .fixedSize(horizontal: false, vertical: true)
+                if total > 0 {
+                    HStack(spacing: AppTheme.Space.sm) {
+                        GeometryReader { geometry in
+                            Capsule()
+                                .fill(AppTheme.creamHighlight.opacity(0.24))
+                                .overlay(alignment: .leading) {
+                                    Capsule()
+                                        .fill(AppTheme.goldGradient)
+                                        .frame(width: geometry.size.width * CGFloat(cleared) / CGFloat(total))
+                                }
+                        }
+                        .frame(height: 5)
+
+                        Text(verbatim: "\(cleared)/\(total)")
+                            .font(.system(.caption, design: .rounded, weight: .heavy).monospacedDigit())
+                            .foregroundStyle(AppTheme.creamHighlight)
+                            .fixedSize()
+                    }
+                }
+            }
+        }
     }
 }
 
 private struct ZodiacMapNode: View {
     @Environment(\.accessibilityReduceMotion) private var systemReduceMotion
     @Environment(\.gameReducedEffects) private var reducedEffects
-    private var reduceMotion: Bool { systemReduceMotion || reducedEffects }
+    @State private var focusLanded = false
 
     let zodiac: ChineseZodiac
     let isUnlocked: Bool
@@ -319,51 +361,42 @@ private struct ZodiacMapNode: View {
     let size: CGFloat
     let action: () -> Void
 
-    @State private var breathing = false
+    private var reduceMotion: Bool { systemReduceMotion || reducedEffects }
 
-    private func updateBreathing() {
-        guard isCurrent, !reduceMotion else {
-            breathing = false
-            return
-        }
-        withAnimation(.easeInOut(duration: 1.15).repeatForever(autoreverses: false)) {
-            breathing = true
-        }
+    private var face: LinearGradient {
+        LinearGradient(
+            colors: isUnlocked
+                ? [AppTheme.creamHighlight, AppTheme.festivalGold]
+                : [Color(white: 0.42), Color(white: 0.14)],
+            startPoint: .top,
+            endPoint: .bottom
+        )
     }
 
     var body: some View {
         Button(action: action) {
             VStack(spacing: -3) {
                 ZStack {
-                    if isCurrent {
-                        Circle()
-                            .stroke(AppTheme.festivalGold, lineWidth: 5)
-                            .frame(width: size + 12, height: size + 12)
-                            .scaleEffect(breathing ? 1.16 : 0.96)
-                            .opacity(breathing ? 0.05 : 0.9)
-                    }
-
                     Circle()
-                        .fill(
-                            isUnlocked
-                                ? LinearGradient(colors: [AppTheme.creamHighlight, AppTheme.festivalGold], startPoint: .top, endPoint: .bottom)
-                                : LinearGradient(colors: [Color.gray.opacity(0.85), Color.black.opacity(0.7)], startPoint: .top, endPoint: .bottom)
-                        )
+                        .fill(face)
                         .frame(width: size, height: size)
-                        .overlay(Circle().stroke(.white.opacity(0.85), lineWidth: 3))
-                        .overlay(Circle().stroke(AppTheme.festivalGoldDark, lineWidth: 2).padding(5))
-                        .shadow(color: .black.opacity(0.42), radius: 8, y: 6)
+                        .overlay(Circle().strokeBorder(AppTheme.creamHighlight.opacity(0.9), lineWidth: 3))
+                        .overlay(Circle().strokeBorder(AppTheme.festivalGoldDark.opacity(isUnlocked ? 1 : 0.78), lineWidth: 2).padding(5))
+                        .shadow(color: .black.opacity(0.42), radius: 7, y: 5)
+                        .background {
+                            if isCurrent { focusHalo }
+                        }
 
-                    HomeZodiacIcon(zodiac: zodiac, size: size * 0.64)
-                        .grayscale(isUnlocked ? 0 : 1)
-                        .opacity(isUnlocked ? 1 : 0.55)
+                    ZodiacJourneyPortrait(zodiac: zodiac, size: size * 0.68)
+                        .saturation(isUnlocked ? 1 : 0.2)
+                        .opacity(isUnlocked ? 1 : 0.7)
 
                     if !isUnlocked {
                         Image(systemName: "lock.fill")
                             .font(.system(size: size * 0.25, weight: .black))
                             .foregroundStyle(.white)
-                            .padding(7)
-                            .background(Circle().fill(Color.black.opacity(0.72)))
+                            .padding(6)
+                            .background(Circle().fill(Color.black.opacity(0.85)))
                             .offset(x: size * 0.34, y: size * 0.32)
                     } else if !isAvailable {
                         Image(systemName: "hammer.fill")
@@ -384,8 +417,8 @@ private struct ZodiacMapNode: View {
                     .padding(.vertical, 4)
                     .background(
                         Capsule()
-                            .fill(isUnlocked ? AppTheme.cream.opacity(0.96) : Color.black.opacity(0.72))
-                            .overlay(Capsule().stroke(.white.opacity(0.55), lineWidth: 1))
+                            .fill(isUnlocked ? AppTheme.cream : Color.black.opacity(0.84))
+                            .overlay(Capsule().strokeBorder(AppTheme.cream.opacity(0.55), lineWidth: 1))
                     )
                     .shadow(color: .black.opacity(0.25), radius: 3, y: 2)
             }
@@ -393,14 +426,25 @@ private struct ZodiacMapNode: View {
         .buttonStyle(.gameNode)
         .accessibilityLabel(Text("\(zodiac.localizedName) zodiac landmark"))
         .accessibilityValue(!isUnlocked ? Text("Locked") : (isAvailable ? Text("Unlocked") : Text("Coming soon")))
-        .onAppear { updateBreathing() }
-        // The current landmark moves as zodiacs are unlocked, and a node already on screen
-        // never gets a second onAppear — without this the pulse stays on the old landmark.
-        .onChange(of: isCurrent) { _, _ in updateBreathing() }
+        .accessibilityHint(isUnlocked ? Text(verbatim: "") : Text("Complete the previous zodiac to unlock this landmark."))
+        .onChange(of: isCurrent, initial: true) { _, focused in
+            withAnimation(focused && !reduceMotion ? .spring(response: 0.36, dampingFraction: 0.68) : nil) {
+                focusLanded = focused
+            }
+        }
+    }
+
+    private var focusHalo: some View {
+        Circle()
+            .strokeBorder(AppTheme.festivalGold, lineWidth: 3)
+            .frame(width: size + 10, height: size + 10)
+            .shadow(color: AppTheme.festivalGold.opacity(0.8), radius: 7)
+            .scaleEffect(focusLanded || reduceMotion ? 1 : 0.8)
+            .opacity(focusLanded || reduceMotion ? 1 : 0.35)
     }
 }
 
-private struct HomeZodiacIcon: View {
+struct ZodiacJourneyPortrait: View {
     let zodiac: ChineseZodiac
     let size: CGFloat
 

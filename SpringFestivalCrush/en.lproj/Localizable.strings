@@ -14,6 +14,8 @@
 "Music" = "Music";
 
 /* Level briefing star score targets */
+"Star targets" = "Star targets";
+"Finish the level" = "Finish the level";
 "1 star: %@ points" = "1 star: %@ points";
 "2 stars: %@ points" = "2 stars: %@ points";
 "3 stars: %@ points" = "3 stars: %@ points";

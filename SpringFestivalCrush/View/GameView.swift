@@ -57,70 +57,58 @@ struct GameView: View {
     // attention) takes priority over the one-time tutorial hint.
     private var activeBanner: HUDBanner? {
         if gameModel.gameState == .finishing {
-            return HUDBanner(id: "finishing", text: String(localized: "Festival Finale! Every move left becomes fireworks…"), icon: "sparkles", tint: .orange)
+            return HUDBanner(id: "finishing", text: String(localized: "Festival Finale! Every move left becomes fireworks…"), icon: "sparkles")
         }
         if let notice = gameModel.toolNotice {
-            return HUDBanner(id: notice, text: notice, icon: "shuffle", tint: .black)
+            return HUDBanner(id: notice, text: notice, icon: "shuffle")
         }
         if gameModel.hammerModeActive {
-            return HUDBanner(id: "hammer", text: String(localized: "Tap a tile to clear it; tap Hammer again to cancel."), icon: "hammer.fill", tint: .orange)
+            return HUDBanner(id: "hammer", text: String(localized: "Tap a tile to clear it; tap Hammer again to cancel."), icon: "hammer.fill")
         }
         if gameModel.swapModeActive {
-            return HUDBanner(id: "swap", text: String(localized: "Swipe neighbors; tap Ruyi Swap again to cancel."), icon: "arrow.left.arrow.right", tint: AppTheme.festivalGoldDark)
+            return HUDBanner(id: "swap", text: String(localized: "Swipe neighbors; tap Ruyi Swap again to cancel."), icon: "arrow.left.arrow.right")
         }
         if feedback.blastPreviewVisible {
-            return HUDBanner(id: "blast-preview", text: String(localized: "Direct hits · Release to swap; return to start to cancel."), icon: "scope", tint: AppTheme.festivalGoldDark)
+            return HUDBanner(id: "blast-preview", text: String(localized: "Direct hits · Release to swap; return to start to cancel."), icon: "scope")
         }
         if gameModel.isTutorialHintActive {
-            return HUDBanner(id: "tutorial", text: String(localized: "Swipe two tiles to match 3 or more!"), icon: nil, tint: .black)
+            return HUDBanner(id: "tutorial", text: String(localized: "Swipe two tiles to match 3 or more!"), icon: nil)
         }
         return nil
     }
 
     private var boosters: [BoosterItem] {
-        return [
+        [
             BoosterItem(
-                id: "shuffle", icon: "shuffle", imageName: "ShuffleBoosterIcon",
-                title: String(localized: "Shuffle"), count: gameModel.shuffleCharges, isActive: false,
-                activeGradient: AppTheme.dangerGradient, idleGradient: AppTheme.lacquerGradient,
+                tool: .shuffle, count: gameModel.shuffleCharges, isActive: false,
+                isUnlimited: gameModel.isPremium,
                 action: {
                     if gameModel.canUseShuffle { gameModel.onTapShuffle() }
                     else { refillTool = .shuffle }
                 },
-                onRefill: { refillTool = .shuffle },
-                isUnlimited: gameModel.isPremium
+                onRefill: { refillTool = .shuffle }
             ),
             BoosterItem(
-                id: "hammer",
-                icon: "hammer.fill",
-                imageName: "HammerBoosterIcon",
-                title: String(localized: "Festival Hammer"),
+                tool: .hammer,
                 count: gameModel.hammerCharges,
                 isActive: gameModel.hammerModeActive,
-                activeGradient: AppTheme.dangerGradient,
-                idleGradient: AppTheme.lacquerGradient,
+                isUnlimited: gameModel.isPremium,
                 action: {
                     if gameModel.canUseHammer { gameModel.hammerModeActive.toggle() }
                     else { refillTool = .hammer }
                 },
-                onRefill: { refillTool = .hammer },
-                isUnlimited: gameModel.isPremium
+                onRefill: { refillTool = .hammer }
             ),
             BoosterItem(
-                id: "swap",
-                icon: "arrow.left.arrow.right",
-                imageName: "SwapBoosterIcon",
-                title: String(localized: "Ruyi Swap"),
+                tool: .swap,
                 count: gameModel.swapCharges,
                 isActive: gameModel.swapModeActive,
-                activeGradient: AppTheme.dangerGradient,
-                idleGradient: AppTheme.lacquerGradient,
+                isUnlimited: gameModel.isPremium,
                 action: {
                     if gameModel.canUseSwap { gameModel.swapModeActive.toggle() }
                     else { refillTool = .swap }
                 },
-                onRefill: { refillTool = .swap },
-                isUnlimited: gameModel.isPremium
+                onRefill: { refillTool = .swap }
             )
         ]
     }
@@ -158,6 +146,7 @@ struct GameView: View {
                         .frame(maxWidth: .infinity)
                     }
                     .scrollBounceBehavior(.basedOnSize)
+                    .clipped()
                 } else {
                     VStack(spacing: 0) {
                         statusAndBanner
@@ -168,8 +157,6 @@ struct GameView: View {
             }
             .allowsHitTesting(!isShowingResult && !isGameplayPaused)
             .accessibilityHidden(isShowingResult || showingPause || refillTool != nil)
-            .animation(.spring(response: 0.35, dampingFraction: 0.75), value: gameModel.hammerCharges)
-            .animation(.spring(response: 0.35, dampingFraction: 0.75), value: gameModel.swapCharges)
 
             GoalCollectionOverlay(feedback: feedback)
                 .ignoresSafeArea()
@@ -343,15 +330,13 @@ struct GameView: View {
         BoosterTrayView(boosters: boosters)
         .disabled(gameModel.gameState != .inProgress || gameModel.isResolvingBoard || isGameplayPaused)
         .padding(6)
-        .background(
-            RoundedRectangle(cornerRadius: AppTheme.Radius.xl, style: .continuous)
-                .fill(.ultraThinMaterial)
-                .environment(\.colorScheme, .dark)
-                .overlay(
-                    RoundedRectangle(cornerRadius: AppTheme.Radius.xl, style: .continuous)
-                        .strokeBorder(AppTheme.hairline, lineWidth: 1)
-                )
-        )
+        .background {
+            let tray = RoundedRectangle(cornerRadius: AppTheme.Radius.xl, style: .continuous)
+            tray
+                .fill(AppTheme.lacquerDeep.opacity(0.12))
+                .background(tray.fill(.ultraThinMaterial).environment(\.colorScheme, .dark))
+                .overlay(tray.strokeBorder(AppTheme.goldGradient.opacity(0.52), lineWidth: 1))
+        }
         .shadow(color: .black.opacity(0.24), radius: 8, y: 4)
         .frame(maxWidth: 480)
         .padding(.horizontal, AppTheme.Space.md)
@@ -362,8 +347,11 @@ struct GameView: View {
 struct StarProgressView: View {
     let currentScore: Int
     let levelGoal: LevelGoal
+    @Environment(\.accessibilityReduceMotion) private var systemReduceMotion
+    @Environment(\.gameReducedEffects) private var reducedEffects
 
     private static let starSize: CGFloat = 13
+    private var reduceMotion: Bool { systemReduceMotion || reducedEffects }
 
     /// Each star sits at its own score threshold, so a star lights up exactly when the fill
     /// reaches it. Hardcoded thirds used to place them wherever, and levels don't use even
@@ -399,7 +387,7 @@ struct StarProgressView: View {
                 Capsule()
                     .fill(AppTheme.goldGradient)
                     .frame(width: inset + fraction(for: currentScore) * width, height: 7)
-                    .animation(.spring(response: 0.4, dampingFraction: 0.8), value: currentScore)
+                    .animation(reduceMotion ? nil : .spring(response: 0.4, dampingFraction: 0.8), value: currentScore)
 
                 // Star Indicators, each anchored to the score that earns it
                 ForEach(thresholds.indices, id: \.self) { index in
@@ -417,10 +405,10 @@ struct StarProgressView: View {
     private func progressStar(earned: Bool) -> some View {
         Image(systemName: "star.fill")
             .font(.system(size: Self.starSize))
-            .foregroundColor(earned ? .yellow : .white.opacity(0.5))
-            .shadow(color: earned ? .yellow.opacity(0.7) : .clear, radius: 4)
-            .scaleEffect(earned ? 1.15 : 1.0)
-            .animation(.spring(response: 0.35, dampingFraction: 0.5), value: earned)
+            .foregroundStyle(earned ? AppTheme.festivalGold : .white.opacity(0.5))
+            .shadow(color: earned && !reduceMotion ? AppTheme.festivalGold.opacity(0.65) : .clear, radius: 4)
+            .scaleEffect(earned && !reduceMotion ? 1.15 : 1)
+            .animation(reduceMotion ? nil : .spring(response: 0.35, dampingFraction: 0.5), value: earned)
     }
 }
 
@@ -443,15 +431,23 @@ struct LevelTargetView: View {
                 }
                 .padding(8)
             } else {
-                ScrollView(.horizontal, showsIndicators: false) {
-                    HStack {
+                ViewThatFits(in: .horizontal) {
+                    HStack(spacing: AppTheme.Space.xs) {
                         pills
                     }
-                    .padding(.horizontal, 4)
+                    .fixedSize(horizontal: true, vertical: false)
+
+                    LazyVGrid(columns: [GridItem(.adaptive(minimum: 60), spacing: AppTheme.Space.xs, alignment: .leading)],
+                              alignment: .leading, spacing: AppTheme.Space.xs) {
+                        pills
+                    }
+                    .padding(.vertical, AppTheme.Space.xs)
                 }
-                .frame(height: rowHeight)
+                .padding(.horizontal, AppTheme.Space.xs)
+                .frame(minHeight: rowHeight)
             }
         }
+        .frame(maxWidth: .infinity, alignment: .leading)
         .background {
             if reportsFrames {
                 GeometryReader { geometry in

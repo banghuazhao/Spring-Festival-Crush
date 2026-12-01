@@ -12,8 +12,8 @@ struct BoardScoutingView: View {
                 if isCompact {
                     Label { GameSectionLabel("Board scout") } icon: {
                         Image(systemName: "map")
-                            .font(.caption2.weight(.heavy))
-                            .foregroundStyle(AppTheme.ink.opacity(0.62))
+                            .font(.caption.weight(.black))
+                            .foregroundStyle(AppTheme.festivalGoldDark)
                     }
                 } else {
                     Label("Board scout", systemImage: "map")
@@ -26,6 +26,12 @@ struct BoardScoutingView: View {
             .accessibilityAddTraits(.isHeader)
             .accessibilityIdentifier("board-scouting-summary")
             BoardScoutingGridView(layout: layout)
+                .padding(AppTheme.Space.xs)
+                .background(AppTheme.cream, in: .rect(cornerRadius: AppTheme.Radius.sm))
+                .overlay {
+                    RoundedRectangle(cornerRadius: AppTheme.Radius.sm)
+                        .strokeBorder(AppTheme.festivalGoldDark.opacity(0.52), lineWidth: 1)
+                }
                 .frame(maxWidth: .infinity)
                 .accessibilityElement(children: .contain)
                 .accessibilityIdentifier("board-scouting-layout")
@@ -36,7 +42,6 @@ struct BoardScoutingView: View {
                     .fixedSize(horizontal: false, vertical: true)
             }
         }
-        .gameInset(padding: isCompact ? AppTheme.Space.sm : 10)
         .accessibilityElement(children: .contain)
         .accessibilityIdentifier("level-briefing-board-scout")
     }

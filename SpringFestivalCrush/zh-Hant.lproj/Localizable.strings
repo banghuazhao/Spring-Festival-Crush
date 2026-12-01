@@ -301,6 +301,8 @@
 "%lld/%lld cleared" = "已通關 %lld/%lld";
 "%lld/%lld stars" = "%lld/%lld 顆星";
 "Chapter progress" = "章節進度";
+"Continue" = "繼續";
+"Continue to %@" = "繼續前往%@";
 "%lld of %lld levels complete" = "已完成 %lld/%lld 關";
 "The trail is being built" = "路線建設中";
 "New levels are on their way to %@." = "%@的新關卡正在路上。";
@@ -388,6 +390,8 @@
 "1 star: %@ points" = "1 顆星：%@ 分";
 "2 stars: %@ points" = "2 顆星：%@ 分";
 "3 stars: %@ points" = "3 顆星：%@ 分";
+"Star targets" = "星級目標";
+"Finish the level" = "完成關卡";
 "Saved best: %lld of 3 stars" = "歷史最佳：%lld/3 顆星";
 "NEW BEST!" = "新紀錄！";
 "Best score: %lld" = "最高分：%lld";

@@ -10,6 +10,7 @@ struct PreLevelBoosterView: View {
     @Environment(\.gameReducedEffects) private var reducedEffects
     private var reduceMotion: Bool { systemReduceMotion || reducedEffects }
     @Environment(\.dynamicTypeSize) private var dynamicTypeSize
+    @ScaledMetric(relativeTo: .caption) private var boosterTitleHeight: CGFloat = 30
 
     let levelNumber: Int
     let onClose: () -> Void
@@ -57,8 +58,8 @@ struct PreLevelBoosterView: View {
         ZStack {
             ZodiacChapterScenery(theme: theme).ignoresSafeArea()
 
-            ScrollView(showsIndicators: false) {
-                VStack(spacing: 10) {
+            ScrollView {
+                VStack(spacing: AppTheme.Space.md) {
                     if let previewLevel, let zodiac = gameModel.zodiac {
                         LevelBriefingView(level: previewLevel, levelNumber: levelNumber, zodiac: zodiac,
                                           theme: theme, savedBestStars: savedBestStars)
@@ -70,62 +71,7 @@ struct PreLevelBoosterView: View {
                             .gameInset(padding: AppTheme.Space.lg)
                     }
 
-                    if dynamicTypeSize.isAccessibilitySize {
-                        RewardedAdButton(title: String(localized: "Watch Ad · +\(GameModel.rewardedCoinsAmount) coins"),
-                                         systemImage: "play.rectangle.fill") {
-                            gameModel.grantRewardedCoins()
-                        }
-                    }
-
-                    LazyVGrid(columns: usesListLayout
-                              ? [GridItem(.flexible())]
-                              : Array(repeating: GridItem(.flexible(), spacing: AppTheme.Space.sm), count: 3),
-                              spacing: AppTheme.Space.sm) {
-                        boosterRow(
-                            icon: "plus.circle.fill",
-                            title: String(localized: "+\(GameModel.extraMovesBoosterAmount) Moves"),
-                            detail: "More room to make a comeback",
-                            cost: gameModel.isPremium ? 0 : GameModel.extraMovesBoosterCost,
-                            isSelected: $buyExtraMoves
-                        ) {
-                            HStack(spacing: 3) {
-                                Image(systemName: "arrow.left.arrow.right")
-                                    .font(.system(size: 10, weight: .black))
-                                    .foregroundStyle(theme.accent)
-                                PictoTag(text: "+\(GameModel.extraMovesBoosterAmount)", tint: Color(UIColor(hex: 0x1A7350)), size: 10)
-                            }
-                        }
-                        boosterRow(
-                            icon: "hammer.fill",
-                            imageName: "HammerBoosterIcon",
-                            title: "Festival Hammer",
-                            detail: "Clear any one tile",
-                            cost: GameModel.hammerBoosterCost,
-                            isSelected: $buyHammer,
-                            isIncluded: gameModel.isPremium
-                        ) {
-                            HStack(spacing: 3) {
-                                PictoTile(asset: "dumpling", size: 17)
-                                PictoArrow(size: 8)
-                                PictoClear(size: 17)
-                            }
-                        }
-                        boosterRow(
-                            icon: "arrow.left.arrow.right",
-                            imageName: "SwapBoosterIcon",
-                            title: "Ruyi Swap",
-                            detail: "Swap any two tiles, no match needed",
-                            cost: GameModel.swapBoosterCost,
-                            isSelected: $buySwap,
-                            isIncluded: gameModel.isPremium
-                        ) {
-                            HStack(spacing: 2) {
-                                PictoTile(asset: "redPocket", size: 17)
-                                PictoArrow(systemName: "arrow.left.arrow.right", size: 8)
-                                PictoTile(asset: "lantern", size: 17)
-                            }
-                        }
-                    }
+                    boosters
                 }
                 .padding(.horizontal, AppTheme.Space.lg)
                 .padding(.top, AppTheme.Space.xs)
@@ -135,38 +81,7 @@ struct PreLevelBoosterView: View {
             }
         }
         .safeAreaInset(edge: .top, spacing: 0) { header }
-        .safeAreaInset(edge: .bottom, spacing: 0) {
-            HStack(spacing: 10) {
-                if selectedCost > 0 {
-                    CoinAmountChip(amount: "−\(selectedCost)", size: 13)
-                        .transition(.scale.combined(with: .opacity))
-                        .accessibilityElement(children: .ignore)
-                        .accessibilityLabel(Text("Total: \(selectedCost) coins"))
-                }
-                Button(action: startLevel) {
-                    Label("Let's Play", systemImage: "play.fill")
-                        .frame(maxWidth: .infinity)
-                }
-                .buttonStyle(.gameGold)
-                .disabled(previewLevel == nil || isStarting)
-                .opacity(previewLevel == nil ? 0.5 : 1)
-                .keyboardShortcut(.defaultAction)
-                .accessibilityIdentifier("level-briefing-start")
-            }
-            .animation(reduceMotion ? nil : .spring(response: 0.3, dampingFraction: 0.7), value: selectedCost > 0)
-            .padding(.horizontal, AppTheme.Space.lg)
-            .padding(.top, 10)
-            .padding(.bottom, AppTheme.Space.xs)
-            .frame(maxWidth: 520)
-            .frame(maxWidth: .infinity)
-            .background {
-                Rectangle()
-                    .fill(.regularMaterial)
-                    .overlay(AppTheme.creamHighlight.opacity(0.72))
-                    .ignoresSafeArea(edges: .bottom)
-                    .overlay(alignment: .top) { Rectangle().fill(AppTheme.hairline).frame(height: 0.75) }
-            }
-        }
+        .safeAreaInset(edge: .bottom, spacing: 0) { startBar }
         .presentationDetents([.large])
         .presentationDragIndicator(.visible)
         .presentationCornerRadius(28)
@@ -182,7 +97,7 @@ struct PreLevelBoosterView: View {
             ZStack {
                 Circle().fill(AppTheme.creamHighlight.gradient)
                 Circle().strokeBorder(AppTheme.goldGradient, lineWidth: 2)
-                Text(theme.zodiac.emoji).font(.system(size: 22))
+                ZodiacJourneyPortrait(zodiac: theme.zodiac, size: 30)
             }
             .frame(width: 40, height: 40)
             .accessibilityHidden(true)
@@ -190,32 +105,24 @@ struct PreLevelBoosterView: View {
             VStack(alignment: .leading, spacing: 0) {
                 Text(theme.name)
                     .font(.caption.weight(.bold))
-                    .foregroundStyle(theme.accent)
-                    .lineLimit(1)
-                    .minimumScaleFactor(0.8)
-                Text(String(localized: "LEVEL \(levelNumber)"))
-                    .font(.system(.title3, design: .rounded, weight: .black))
+                    .foregroundStyle(AppTheme.ink.opacity(0.74))
+                    .fixedSize(horizontal: false, vertical: true)
+                Text("Level \(levelNumber)")
+                    .textCase(dynamicTypeSize.isAccessibilitySize ? nil : .uppercase)
+                    .font(.system(dynamicTypeSize.isAccessibilitySize ? .title3 : .title2, design: .rounded, weight: .black))
                     .foregroundStyle(AppTheme.ink)
-                    .lineLimit(1)
-                    .minimumScaleFactor(0.8)
+                    .fixedSize(horizontal: false, vertical: true)
                     .accessibilityAddTraits(.isHeader)
             }
             .layoutPriority(1)
 
             Spacer(minLength: 0)
 
-            GameStatPill(systemImage: "circle.inset.filled", value: "\(coinsRemaining)", tint: AppTheme.festivalGoldDark)
+            GameStatPill(systemImage: "circle.inset.filled", value: coinsRemaining.formatted(), tint: AppTheme.festivalGoldDark)
+                .fixedSize(horizontal: true, vertical: false)
                 .contentTransition(.numericText())
                 .animation(reduceMotion ? nil : .spring(response: 0.3, dampingFraction: 0.7), value: coinsRemaining)
                 .accessibilityLabel(Text("\(coinsRemaining) coins"))
-
-            if !dynamicTypeSize.isAccessibilitySize {
-                RewardedAdButton(title: String(localized: "Watch Ad · +\(GameModel.rewardedCoinsAmount) coins"),
-                                 systemImage: "play.rectangle.fill",
-                                 compactLabel: "+\(GameModel.rewardedCoinsAmount)") {
-                    gameModel.grantRewardedCoins()
-                }
-            }
 
             Button("Close", systemImage: "xmark", action: onClose)
                 .labelStyle(.iconOnly)
@@ -239,6 +146,75 @@ struct PreLevelBoosterView: View {
         .background(theme.sky)
     }
 
+    private var boosters: some View {
+        VStack(alignment: .leading, spacing: AppTheme.Space.sm) {
+            HStack(spacing: AppTheme.Space.sm) {
+                GameSectionLabel("CHOOSE YOUR BOOSTERS")
+                    .fixedSize(horizontal: false, vertical: true)
+
+                HelpTipButton(size: 17, tint: theme.accent) {
+                    HelpTipRow(Text("More room to make a comeback"), systemImage: "plus.circle.fill", tint: theme.accent)
+                    HelpTipRow(Text("Clear any one tile"), systemImage: "hammer.fill", tint: theme.accent)
+                    HelpTipRow(Text("Swap any two tiles, no match needed"), systemImage: "arrow.left.arrow.right", tint: theme.accent)
+                }
+
+                Spacer(minLength: 0)
+                if !dynamicTypeSize.isAccessibilitySize {
+                    rewardedCoins(compact: true)
+                }
+            }
+
+            if dynamicTypeSize.isAccessibilitySize {
+                rewardedCoins(compact: false)
+            }
+
+            LazyVGrid(columns: Array(repeating: GridItem(.flexible(), spacing: AppTheme.Space.sm),
+                                     count: usesListLayout ? 1 : 3), spacing: AppTheme.Space.sm) {
+                boosterOptions
+            }
+        }
+    }
+
+    private func rewardedCoins(compact: Bool) -> some View {
+        RewardedAdButton(title: String(localized: "Watch Ad · +\(GameModel.rewardedCoinsAmount) coins"),
+                        systemImage: "play.rectangle.fill", expandsForLargeText: true,
+                        compactLabel: compact ? "+\(GameModel.rewardedCoinsAmount)" : nil) {
+            gameModel.grantRewardedCoins()
+        }
+    }
+
+    private var startBar: some View {
+        VStack(spacing: AppTheme.Space.xs) {
+            if selectedCost > 0 {
+                Text("Total: \(selectedCost) coins")
+                    .font(.footnote.weight(.semibold))
+                    .foregroundStyle(AppTheme.ink)
+                    .multilineTextAlignment(.center)
+                    .contentTransition(.numericText())
+            }
+            Button(action: startLevel) {
+                Label("Let's Play", systemImage: "play.fill")
+                    .frame(maxWidth: .infinity)
+            }
+            .buttonStyle(.gameGold)
+            .disabled(previewLevel == nil || isStarting)
+            .opacity(previewLevel == nil ? 0.5 : 1)
+            .keyboardShortcut(.defaultAction)
+            .accessibilityIdentifier("level-briefing-start")
+        }
+        .padding(.horizontal, AppTheme.Space.lg)
+        .padding(.top, AppTheme.Space.sm)
+        .padding(.bottom, AppTheme.Space.xs)
+        .frame(maxWidth: 520)
+        .frame(maxWidth: .infinity)
+        .background {
+            Rectangle()
+                .fill(AppTheme.creamHighlight)
+                .ignoresSafeArea(edges: .bottom)
+                .overlay(alignment: .top) { Rectangle().fill(AppTheme.hairline).frame(height: 0.75) }
+        }
+    }
+
     private func startLevel() {
         guard previewLevel != nil, !isStarting else { return }
         guard gameModel.coins >= selectedCost else {
@@ -255,7 +231,41 @@ struct PreLevelBoosterView: View {
         onClose()
     }
 
-    private func boosterRow<Art: View>(
+    @ViewBuilder
+    private var boosterOptions: some View {
+        boosterOption(icon: "plus.circle.fill",
+                      title: String(localized: "+\(GameModel.extraMovesBoosterAmount) Moves"),
+                      detail: "More room to make a comeback",
+                      cost: gameModel.isPremium ? 0 : GameModel.extraMovesBoosterCost,
+                      isSelected: $buyExtraMoves) {
+            HStack(spacing: AppTheme.Space.xs) {
+                Image(systemName: "arrow.left.arrow.right")
+                    .font(.caption2.weight(.black))
+                    .foregroundStyle(theme.accent)
+                PictoTag(text: "+\(GameModel.extraMovesBoosterAmount)", tint: Color(UIColor(hex: 0x1A7350)), size: 11)
+            }
+        }
+        boosterOption(icon: "hammer.fill", imageName: "HammerBoosterIcon",
+                      title: "Festival Hammer", detail: "Clear any one tile",
+                      cost: GameModel.hammerBoosterCost, isSelected: $buyHammer, isIncluded: gameModel.isPremium) {
+            HStack(spacing: 3) {
+                PictoTile(asset: "dumpling", size: 18)
+                PictoArrow(size: 9)
+                PictoClear(size: 18)
+            }
+        }
+        boosterOption(icon: "arrow.left.arrow.right", imageName: "SwapBoosterIcon",
+                      title: "Ruyi Swap", detail: "Swap any two tiles, no match needed",
+                      cost: GameModel.swapBoosterCost, isSelected: $buySwap, isIncluded: gameModel.isPremium) {
+            HStack(spacing: 3) {
+                PictoTile(asset: "redPocket", size: 18)
+                PictoArrow(systemName: "arrow.left.arrow.right", size: 9)
+                PictoTile(asset: "lantern", size: 18)
+            }
+        }
+    }
+
+    private func boosterOption<Diagram: View>(
         icon: String,
         imageName: String? = nil,
         title: String,
@@ -263,7 +273,7 @@ struct PreLevelBoosterView: View {
         cost: Int,
         isSelected: Binding<Bool>,
         isIncluded: Bool = false,
-        @ViewBuilder art: () -> Art
+        @ViewBuilder diagram: () -> Diagram
     ) -> some View {
         // Already-selected rows stay tappable so a selection can always be undone.
         let affordable = isIncluded || isSelected.wrappedValue || coinsRemaining >= cost
@@ -279,86 +289,50 @@ struct PreLevelBoosterView: View {
             HapticManager.buttonTap()
             isSelected.wrappedValue.toggle()
         } label: {
-            VStack(spacing: AppTheme.Space.xs) {
-                Group {
-                    if let imageName {
-                        Image(imageName)
-                            .resizable()
-                            .scaledToFit()
+            let art = boosterArtwork(icon: icon, imageName: imageName, affordable: affordable)
+            let price = boosterPrice(cost: cost, isIncluded: isIncluded, affordable: affordable)
+            let name = Text(LocalizedStringKey(title))
+                .font(.caption.weight(.heavy))
+                .fixedSize(horizontal: false, vertical: true)
+            Group {
+                if usesListLayout {
+                    HStack(alignment: .top, spacing: AppTheme.Space.sm) {
+                        art
+                        VStack(alignment: .leading, spacing: AppTheme.Space.xs) {
+                            name
+                            Text(LocalizedStringKey(detail))
+                                .font(.caption)
+                                .foregroundStyle(AppTheme.ink.opacity(0.8))
+                                .fixedSize(horizontal: false, vertical: true)
+                            price
+                        }
+                        Spacer(minLength: 0)
+                        boosterStatus(isChosen: isChosen, affordable: affordable, isIncluded: isIncluded)
+                    }
+                } else {
+                    VStack(spacing: AppTheme.Space.xs) {
+                        art
+                        name
+                            .multilineTextAlignment(.center)
+                            .frame(minHeight: boosterTitleHeight)
+                        diagram()
+                            .frame(height: 20)
                             .accessibilityHidden(true)
-                    } else {
-                        Image(systemName: icon)
-                            .font(.system(size: 16, weight: .black))
-                            .foregroundStyle(.white)
-                            .frame(maxWidth: .infinity, maxHeight: .infinity)
-                            .background(Circle().fill(affordable ? theme.gradient : AppTheme.neutralGradient))
+                        price
+                    }
+                    .frame(maxWidth: .infinity)
+                    .overlay(alignment: .topTrailing) {
+                        boosterStatus(isChosen: isChosen, affordable: affordable, isIncluded: isIncluded)
                     }
                 }
-                .frame(width: 36, height: 36)
-
-                Text(LocalizedStringKey(title))
-                    .font(.caption.weight(.heavy))
-                    .multilineTextAlignment(.center)
-                    .lineLimit(usesListLayout ? nil : 2)
-                    .minimumScaleFactor(0.85)
-                    .frame(minHeight: usesListLayout ? nil : 30)
-
-                art()
-                    .frame(height: 18)
-
-                HStack(spacing: 3) {
-                    if isIncluded {
-                        Image(systemName: "infinity")
-                            .font(.system(size: 13, weight: .black))
-                            .foregroundStyle(AppTheme.festivalGoldDark)
-                    } else if cost == 0 {
-                        Text("FREE")
-                            .font(.system(size: 11, weight: .black, design: .rounded))
-                    } else {
-                        Image(systemName: "circle.inset.filled")
-                            .font(.system(size: 10, weight: .bold))
-                            .foregroundStyle(AppTheme.festivalGoldDark)
-                        Text("\(cost)")
-                            .font(.system(size: 13, weight: .black, design: .rounded))
-                            .monospacedDigit()
-                    }
-                }
-                .padding(.horizontal, AppTheme.Space.sm)
-                .padding(.vertical, 2)
-                .background(AppTheme.cream, in: Capsule())
             }
             .foregroundStyle(AppTheme.ink)
-            .padding(.top, AppTheme.Space.sm)
-            .padding(.bottom, 6)
-            .padding(.horizontal, AppTheme.Space.xs)
-            .frame(maxWidth: .infinity)
-            .background(
-                RoundedRectangle(cornerRadius: AppTheme.Radius.md, style: .continuous)
-                    .fill(isChosen ? theme.sky : AppTheme.paper)
-            )
-            .overlay(
-                RoundedRectangle(cornerRadius: AppTheme.Radius.md, style: .continuous)
-                    .strokeBorder(isChosen ? theme.accent : AppTheme.hairline,
-                                  lineWidth: isChosen ? 2 : 1)
-            )
-            .overlay(alignment: .topTrailing) {
-                if isChosen {
-                    Image(systemName: "checkmark.circle.fill")
-                        .font(.system(size: 17, weight: .bold))
-                        .symbolRenderingMode(.palette)
-                        .foregroundStyle(.white, theme.accent)
-                        .padding(AppTheme.Space.xs)
-                        .transition(.scale.combined(with: .opacity))
-                }
-            }
-            .overlay(alignment: .topLeading) {
-                // Its own button inside the tile, so asking doesn't select the booster.
-                HelpTipButton(Text(LocalizedStringKey(detail)), size: 15, tint: theme.accent)
-                    .padding(AppTheme.Space.xs)
-            }
+            .padding(AppTheme.Space.sm)
+            .frame(maxWidth: .infinity, alignment: .leading)
+            .contentShape(.rect(cornerRadius: AppTheme.Radius.md))
         }
-        .buttonStyle(.plain)
-        .opacity(affordable ? 1.0 : 0.48)
+        .buttonStyle(BoosterButtonStyle(isChosen: isChosen, tint: theme.accent))
+        .disabled(isIncluded)
         .animation(reduceMotion ? nil : .spring(response: 0.28, dampingFraction: 0.65), value: isSelected.wrappedValue)
         .accessibilityElement(children: .ignore)
         .accessibilityAddTraits(.isButton)
@@ -368,5 +342,80 @@ struct PreLevelBoosterView: View {
         .accessibilityValue(isIncluded ? Text("Included with Premium")
             : (isSelected.wrappedValue ? Text("Selected") : (affordable ? Text("Not selected") : Text("Not enough coins"))))
         .accessibilityAddTraits(isChosen ? .isSelected : [])
+    }
+
+    private func boosterArtwork(icon: String, imageName: String?, affordable: Bool) -> some View {
+        Group {
+            if let imageName {
+                Image(imageName).resizable().scaledToFit()
+            } else {
+                Image(systemName: icon)
+                    .font(.system(size: 16, weight: .black))
+                    .foregroundStyle(.white)
+                    .frame(maxWidth: .infinity, maxHeight: .infinity)
+                    .background(affordable ? theme.gradient : AppTheme.neutralGradient, in: Circle())
+            }
+        }
+        .frame(width: 40, height: 40)
+        .accessibilityHidden(true)
+    }
+
+    private func boosterPrice(cost: Int, isIncluded: Bool, affordable: Bool) -> some View {
+        Group {
+            if isIncluded {
+                Image(systemName: "infinity")
+            } else if cost == 0 {
+                Text("FREE")
+            } else {
+                Label {
+                    Text(cost, format: .number).monospacedDigit()
+                } icon: {
+                    Image(systemName: "circle.inset.filled")
+                        .foregroundStyle(AppTheme.festivalGoldDark)
+                }
+                .labelStyle(.titleAndIcon)
+            }
+        }
+        .font(.system(.caption, design: .rounded, weight: .bold))
+        .foregroundStyle(AppTheme.ink.opacity(affordable ? 1 : 0.76))
+        .padding(.horizontal, AppTheme.Space.sm)
+        .padding(.vertical, AppTheme.Space.xxs)
+        .background(AppTheme.cream, in: Capsule())
+        .overlay(Capsule().strokeBorder(AppTheme.hairline, lineWidth: 1))
+    }
+
+    private func boosterStatus(isChosen: Bool, affordable: Bool, isIncluded: Bool) -> some View {
+        Image(systemName: isIncluded ? "checkmark.seal.fill" : isChosen ? "checkmark.circle.fill" : affordable ? "circle" : "lock.fill")
+            .font(.caption.weight(.bold))
+            .foregroundStyle(isChosen ? theme.accent : AppTheme.ink.opacity(0.48))
+            .accessibilityHidden(true)
+    }
+}
+
+private struct BoosterButtonStyle: ButtonStyle {
+    @Environment(\.accessibilityReduceMotion) private var systemReduceMotion
+    @Environment(\.gameReducedEffects) private var reducedEffects
+
+    let isChosen: Bool
+    let tint: Color
+
+    func makeBody(configuration: Configuration) -> some View {
+        let reduceMotion = systemReduceMotion || reducedEffects
+        let face = RoundedRectangle(cornerRadius: AppTheme.Radius.md)
+        let pressed = configuration.isPressed
+
+        return configuration.label
+            .background {
+                face.fill(.linearGradient(
+                    colors: [AppTheme.creamHighlight, isChosen ? AppTheme.festivalGold : AppTheme.cream],
+                    startPoint: .top, endPoint: .bottom
+                ))
+            }
+            .overlay(face.strokeBorder(isChosen ? tint : AppTheme.hairline, lineWidth: isChosen ? 2 : 1))
+            .brightness(pressed ? -0.06 : 0)
+            .offset(y: pressed && !reduceMotion ? 3 : 0)
+            .background(face.fill(tint.opacity(isChosen ? 0.68 : 0.32)).offset(y: 4))
+            .padding(.bottom, 4)
+            .animation(reduceMotion ? nil : .spring(response: 0.21, dampingFraction: 0.7), value: pressed)
     }
 }

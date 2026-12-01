@@ -3,38 +3,45 @@
 // Copyright Apps Bay Limited. All rights reserved.
 //
 
+import SwiftData
 import SwiftUI
 
-/// The red envelope in the map toolbar, with a dot while today's gift is unopened.
-private struct DailyEnvelopeToolbarIcon: View {
-    let isReady: Bool
+private struct FestivalToolbarIcon<Icon: View>: View {
     @Environment(\.accessibilityReduceMotion) private var systemReduceMotion
     @Environment(\.gameReducedEffects) private var reducedEffects
-    @State private var bounce = false
+    var hasUpdate = false
+    @ViewBuilder var icon: () -> Icon
 
     var body: some View {
-        RedEnvelopeArt(width: 22)
-            .rotationEffect(.degrees(bounce ? -8 : 0))
+        icon()
+            .font(.system(size: 16, weight: .bold))
+            .foregroundStyle(AppTheme.goldGradient)
+            .shadow(color: .black.opacity(0.45), radius: 1, y: 1)
+            .frame(width: 33, height: 33)
+            .background {
+                Circle()
+                    .fill(AppTheme.lacquerGradient)
+                    .overlay {
+                        Circle().strokeBorder(AppTheme.goldGradient.opacity(0.72), lineWidth: 1)
+                    }
+                    .background {
+                        Circle().fill(AppTheme.lacquerDeep).offset(y: 2)
+                    }
+                    .shadow(color: .black.opacity(0.35), radius: 3, y: 2)
+            }
             .overlay(alignment: .topTrailing) {
-                if isReady {
+                if hasUpdate {
                     Circle()
-                        .fill(AppTheme.festivalGold)
-                        .overlay(Circle().stroke(.white, lineWidth: 1.5))
-                        .frame(width: 10, height: 10)
-                        .offset(x: 4, y: -3)
+                        .fill(AppTheme.goldGradient)
+                        .overlay(Circle().strokeBorder(AppTheme.lacquerDeep, lineWidth: 1.5))
+                        .frame(width: 11, height: 11)
+                        .transition(.scale.combined(with: .opacity))
                 }
             }
+            .animation(systemReduceMotion || reducedEffects ? nil : .spring(response: 0.25, dampingFraction: 0.65),
+                       value: hasUpdate)
             .frame(width: 44, height: 44)
-            .onAppear { updateBounce() }
-            .onChange(of: isReady) { _, _ in updateBounce() }
-    }
-
-    private func updateBounce() {
-        guard isReady, !systemReduceMotion, !reducedEffects else {
-            bounce = false
-            return
-        }
-        withAnimation(.easeInOut(duration: 0.5).repeatForever(autoreverses: true)) { bounce = true }
+            .contentShape(Rectangle())
     }
 }
 
@@ -45,8 +52,6 @@ struct MainView: View {
     @Environment(\.scenePhase) private var scenePhase
     @StateObject private var dailyEnvelope = DailyEnvelopeModel()
     @State private var showDailyEnvelope = false
-    /// The envelope pops up by itself at most once per launch; the toolbar button stays.
-    @State private var didAutoPresentEnvelope = false
     @State private var showRuleHandbook = false
     /// A rule has unlocked that the player hasn't opened in the handbook yet.
     @State private var hasNewRules = false
@@ -59,21 +64,6 @@ struct MainView: View {
     #if DEBUG
     @State private var showDebugMenu = false
     #endif
-
-    private func presentEnvelopeIfReady() {
-        dailyEnvelope.refresh()
-        guard !didAutoPresentEnvelope, dailyEnvelope.isReady,
-              !gameModel.shouldPresentGame, gameModel.gameState == .notStart,
-              !ReviewPromptStore.isRunningTests else { return }
-        #if DEBUG
-        guard !gameModel.shouldPresentDebugDemo else { return }
-        #endif
-        #if !targetEnvironment(macCatalyst)
-        guard !ToolRewardAdManager.shared.isPresenting else { return }
-        #endif
-        didAutoPresentEnvelope = true
-        showDailyEnvelope = true
-    }
 
     private func refreshRuleHandbookDot() {
         let curriculum = RuleCurriculum.shared
@@ -102,9 +92,7 @@ struct MainView: View {
     var body: some View {
         NavigationStack {
             SelectChineseZodiacView()
-                // No title: the map is the screen, and a bar title only covers it. The bar
-                // itself stays for the gear (and the DEBUG bug), with its background hidden
-                // so the artwork runs behind it up to the status bar.
+                // Keep the festival artwork visible beneath the map's controls.
                 .navigationBarTitleDisplayMode(.inline)
                 .toolbarBackground(.hidden, for: .navigationBar)
                 .toolbarColorScheme(.dark, for: .navigationBar)
@@ -112,10 +100,14 @@ struct MainView: View {
                     ToolbarItem(placement: .navigationBarLeading) {
                         Button {
                             HapticManager.buttonTap()
+                            dailyEnvelope.refresh()
                             showDailyEnvelope = true
                         } label: {
-                            DailyEnvelopeToolbarIcon(isReady: dailyEnvelope.isReady)
+                            FestivalToolbarIcon(hasUpdate: dailyEnvelope.isReady) {
+                                RedEnvelopeArt(width: 17)
+                            }
                         }
+                        .buttonStyle(.gameIcon)
                         .accessibilityLabel(Text("Daily red envelope"))
                         .accessibilityValue(dailyEnvelope.isReady ? Text("Ready to open") : Text("Opened today"))
                         .accessibilityIdentifier("daily-envelope-toolbar")
@@ -126,9 +118,11 @@ struct MainView: View {
                                 HapticManager.buttonTap()
                                 showPremium = true
                             } label: {
-                                Image(systemName: "crown.fill")
-                                    .foregroundStyle(AppTheme.festivalGold)
+                                FestivalToolbarIcon {
+                                    Image(systemName: "crown.fill")
+                                }
                             }
+                            .buttonStyle(.gameIcon)
                             .accessibilityLabel(Text("Premium"))
                             .accessibilityIdentifier("premium-toolbar")
                         }
@@ -138,18 +132,11 @@ struct MainView: View {
                             HapticManager.buttonTap()
                             showCollection = true
                         } label: {
-                            Image(systemName: "rectangle.stack.fill")
-                                .foregroundStyle(AppTheme.festivalGold)
-                                .overlay(alignment: .topTrailing) {
-                                    if hasNewCards {
-                                        Circle()
-                                            .fill(AppTheme.festivalRed)
-                                            .overlay(Circle().stroke(.white, lineWidth: 1.5))
-                                            .frame(width: 10, height: 10)
-                                            .offset(x: 6, y: -5)
-                                    }
-                                }
+                            FestivalToolbarIcon(hasUpdate: hasNewCards) {
+                                Image(systemName: "rectangle.stack.fill")
+                            }
                         }
+                        .buttonStyle(.gameIcon)
                         .accessibilityLabel(Text("Zodiac collection"))
                         .accessibilityValue(hasNewCards ? Text("New card") : Text(verbatim: ""))
                         .accessibilityIdentifier("collection-toolbar")
@@ -159,27 +146,22 @@ struct MainView: View {
                             HapticManager.buttonTap()
                             showRuleHandbook = true
                         } label: {
-                            Image(systemName: "book.closed.fill")
-                                .foregroundStyle(AppTheme.festivalGold)
-                                .overlay(alignment: .topTrailing) {
-                                    if hasNewRules {
-                                        Circle()
-                                            .fill(AppTheme.festivalGold)
-                                            .overlay(Circle().stroke(.white, lineWidth: 1.5))
-                                            .frame(width: 10, height: 10)
-                                            .offset(x: 6, y: -5)
-                                    }
-                                }
+                            FestivalToolbarIcon(hasUpdate: hasNewRules) {
+                                Image(systemName: "book.closed.fill")
+                            }
                         }
+                        .buttonStyle(.gameIcon)
                         .accessibilityLabel(Text("Rule handbook"))
                         .accessibilityValue(hasNewRules ? Text("New rule") : Text(verbatim: ""))
                         .accessibilityIdentifier("rule-handbook-toolbar")
                     }
                     ToolbarItem(placement: .navigationBarTrailing) {
                         NavigationLink(destination: SettingsView()) {
-                            Image(systemName: "gearshape.fill")
-                                .foregroundStyle(AppTheme.creamHighlight)
+                            FestivalToolbarIcon {
+                                Image(systemName: "gearshape.fill")
+                            }
                         }
+                        .buttonStyle(.gameIcon)
                         .accessibilityLabel(Text("Settings"))
                     }
                     #if DEBUG
@@ -224,15 +206,6 @@ struct MainView: View {
                 .sheet(isPresented: $showDailyEnvelope) {
                     DailyEnvelopeView(envelope: dailyEnvelope)
                         .environmentObject(gameModel)
-                }
-                .task {
-                    // Never stack the envelope on the privacy form: wait for consent first,
-                    // then give the map a moment to settle.
-                    #if !targetEnvironment(macCatalyst)
-                    _ = await ConsentManager.shared.gatherConsent()
-                    #endif
-                    try? await Task.sleep(for: .seconds(0.8))
-                    presentEnvelopeIfReady()
                 }
                 .onChange(of: scenePhase) { _, phase in
                     guard phase == .active else { return }

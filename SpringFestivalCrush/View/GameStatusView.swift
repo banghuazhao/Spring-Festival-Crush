@@ -5,20 +5,20 @@ struct GameStatusView: View {
     @ObservedObject var feedback: GameFeedback
     let onPause: () -> Void
     @Environment(\.dynamicTypeSize) private var dynamicTypeSize
-    @ScaledMetric(relativeTo: .caption) private var scoreLabelSize = 9
+    @ScaledMetric(relativeTo: .caption) private var labelSize = 9
     @ScaledMetric(relativeTo: .headline) private var scoreSize = 15
-    @ScaledMetric(relativeTo: .caption2) private var goalLabelSize = 9
+    @ScaledMetric(relativeTo: .caption2) private var goalIconSize = 14
 
     private var usesExpandedLayout: Bool { dynamicTypeSize >= .xxLarge }
 
     var body: some View {
         VStack(spacing: 6) {
             if usesExpandedLayout {
-                VStack(alignment: .leading, spacing: 12) {
-                    HStack(alignment: .top, spacing: 12) {
+                VStack(alignment: .leading, spacing: AppTheme.Space.sm) {
+                    HStack(spacing: AppTheme.Space.md) {
                         Group {
                             if gameModel.currentLevel >= 1 {
-                                Text("Level") + Text(verbatim: " \(gameModel.currentLevel)")
+                                Text("Level \(gameModel.currentLevel)")
                             } else {
                                 Text("DEMO")
                             }
@@ -29,20 +29,14 @@ struct GameStatusView: View {
                         pauseButton
                     }
                     scoreProgress
-                    HUDStatTile(
-                        icon: "arrow.triangle.2.circlepath", title: "MOVES",
-                        value: "\(gameModel.movesLeft)", isCritical: gameModel.movesLeft <= 5
-                    )
+                    HUDMovesTile(movesLeft: gameModel.movesLeft)
                 }
             } else {
                 HStack(spacing: 7) {
                     HUDLevelMedallion(level: gameModel.currentLevel)
                     scoreProgress
                         .frame(maxWidth: .infinity)
-                    HUDStatTile(
-                        icon: "arrow.triangle.2.circlepath", title: "MOVES",
-                        value: "\(gameModel.movesLeft)", isCritical: gameModel.movesLeft <= 5
-                    )
+                    HUDMovesTile(movesLeft: gameModel.movesLeft)
                     pauseButton
                 }
             }
@@ -66,21 +60,19 @@ struct GameStatusView: View {
                     goals
                 }
             }
-
         }
         .padding(.vertical, AppTheme.Space.sm)
         .padding(.horizontal, 9)
         .frame(maxWidth: 600)
         .fixedSize(horizontal: false, vertical: true)
-        .background(
-            RoundedRectangle(cornerRadius: AppTheme.panelCornerRadius, style: .continuous)
+        .background {
+            let panel = RoundedRectangle(cornerRadius: AppTheme.panelCornerRadius, style: .continuous)
+            panel
                 .fill(AppTheme.lacquerGradient)
-                .overlay(
-                    RoundedRectangle(cornerRadius: AppTheme.panelCornerRadius, style: .continuous)
-                        .strokeBorder(AppTheme.goldGradient, lineWidth: 1.5)
-                )
+                .overlay(AppTheme.shineOverlay(cornerShape: panel).opacity(0.36))
+                .overlay(panel.strokeBorder(AppTheme.goldGradient, lineWidth: 1.5))
                 .shadow(color: AppTheme.cardShadowColor, radius: AppTheme.cardShadowRadius, x: 0, y: AppTheme.cardShadowY)
-        )
+        }
     }
 
     private var scoreProgress: some View {
@@ -90,11 +82,12 @@ struct GameStatusView: View {
                 : AnyLayout(HStackLayout(alignment: .firstTextBaseline, spacing: 5))
             layout {
                 Text("SCORE")
-                    .font(.system(size: scoreLabelSize, weight: .black, design: .rounded))
-                    .foregroundStyle(.white.opacity(0.72))
+                    .font(.system(size: labelSize, weight: .heavy, design: .rounded))
+                    .foregroundStyle(AppTheme.cream.opacity(0.86))
                 Text("\(gameModel.score)")
                     .font(.system(size: scoreSize, weight: .black, design: .rounded))
                     .foregroundStyle(.white)
+                    .monospacedDigit()
                     .contentTransition(.numericText())
             }
             .accessibilityElement(children: .combine)
@@ -121,7 +114,7 @@ struct GameStatusView: View {
         } label: {
             pauseArtwork
         }
-        .buttonStyle(.gameIcon)
+        .buttonStyle(HUDButtonPressStyle())
         .accessibilityLabel("Pause")
         .accessibilityIdentifier("game-pause")
         #endif
@@ -133,9 +126,12 @@ struct GameStatusView: View {
             .foregroundStyle(AppTheme.ink)
             .frame(minWidth: 36, minHeight: 36)
             .padding(usesExpandedLayout ? 8 : 0)
-            .background(Circle().fill(AppTheme.goldGradient))
-            .overlay(Circle().strokeBorder(.white.opacity(0.55), lineWidth: 1))
-            .shadow(color: .black.opacity(0.24), radius: 3, y: 2)
+            .background {
+                Circle().fill(AppTheme.goldGradient)
+                    .overlay(AppTheme.shineOverlay(cornerShape: Circle()))
+                    .overlay(Circle().strokeBorder(AppTheme.creamHighlight.opacity(0.8), lineWidth: 1))
+                    .shadow(color: AppTheme.lacquerDeep.opacity(0.7), radius: 3, y: 2)
+            }
             // The visible disc is 36pt; the target stays a full 44pt.
             .frame(minWidth: 44, minHeight: 44)
             .contentShape(Rectangle())
@@ -157,27 +153,28 @@ struct GameStatusView: View {
     }
 
     private var goals: some View {
-        VStack(alignment: .leading, spacing: 4) {
+        let targets = gameModel.createLevelTargetDatas()
+        let layout = usesExpandedLayout
+            ? AnyLayout(VStackLayout(alignment: .leading, spacing: AppTheme.Space.xs))
+            : AnyLayout(HStackLayout(spacing: 6))
+        return layout {
             if usesExpandedLayout {
                 Text("GOALS")
-                    .font(.caption.weight(.black))
-                    .foregroundStyle(.white.opacity(0.72))
+                    .font(.caption.weight(.heavy))
+                    .foregroundStyle(AppTheme.cream)
+                    .accessibilityAddTraits(.isHeader)
+            } else {
+                Image(systemName: "target")
+                    .font(.system(size: goalIconSize, weight: .black))
+                    .foregroundStyle(AppTheme.festivalGold)
+                    .accessibilityLabel("GOALS")
             }
-            HStack(spacing: 6) {
-                if !usesExpandedLayout {
-                    Image(systemName: "target")
-                        .font(.system(size: goalLabelSize + 4, weight: .black))
-                        .foregroundStyle(AppTheme.festivalGold)
-                        .accessibilityLabel(Text("GOALS"))
-                }
-                LevelTargetView(
-                    levelTargetDatas: gameModel.createLevelTargetDatas(),
-                    pendingAmounts: Dictionary(uniqueKeysWithValues: gameModel.createLevelTargetDatas().map {
-                        ($0.id, feedback.pendingAmount(for: $0.id))
-                    }), impacts: feedback.impacts, reportsFrames: true
-                )
-                .frame(maxWidth: .infinity, alignment: .leading)
-            }
+            LevelTargetView(
+                levelTargetDatas: targets,
+                pendingAmounts: Dictionary(uniqueKeysWithValues: targets.map {
+                    ($0.id, feedback.pendingAmount(for: $0.id))
+                }), impacts: feedback.impacts, reportsFrames: true
+            )
         }
     }
 
@@ -205,44 +202,51 @@ private struct HUDLevelMedallion: View {
         .background(Circle().fill(AppTheme.creamHighlight.gradient))
         .overlay(Circle().strokeBorder(AppTheme.goldGradient, lineWidth: 2))
         .shadow(color: .black.opacity(0.22), radius: 3, y: 2)
+        .accessibilityElement(children: .ignore)
+        .accessibilityLabel(level >= 1 ? Text("Level \(level)") : Text("DEMO"))
     }
 }
 
-private struct HUDStatTile: View {
-    let icon: String
-    let title: String
-    let value: String
-    let isCritical: Bool
-    @ScaledMetric(relativeTo: .caption2) private var labelSize = 7
-    @ScaledMetric(relativeTo: .title2) private var valueSize = 17
+private struct HUDMovesTile: View {
+    let movesLeft: Int
+    @Environment(\.accessibilityReduceMotion) private var systemReduceMotion
+    @Environment(\.gameReducedEffects) private var reducedEffects
+    @ScaledMetric(relativeTo: .caption2) private var labelSize = 8
+    @ScaledMetric(relativeTo: .title2) private var valueSize = 18
+
+    private var isCritical: Bool { movesLeft <= 5 }
+    private var reduceMotion: Bool { systemReduceMotion || reducedEffects }
 
     var body: some View {
-        VStack(spacing: 0) {
-            HStack(spacing: 3) {
-                Image(systemName: icon)
-                Text(LocalizedStringKey(title))
-            }
-            .font(.system(size: labelSize, weight: .black, design: .rounded))
-            .opacity(0.78)
-
-            Text(value)
+        VStack(spacing: -2) {
+            Label("MOVES", systemImage: isCritical ? "exclamationmark.circle.fill" : "arrow.triangle.2.circlepath")
+                .font(.system(size: labelSize, weight: .heavy, design: .rounded))
+                .opacity(0.84)
+            Text("\(movesLeft)")
                 .font(.system(size: valueSize, weight: .black, design: .rounded))
-                .contentTransition(.numericText())
+                .monospacedDigit()
+                .contentTransition(.numericText(countsDown: true))
         }
         .foregroundStyle(isCritical ? Color.white : AppTheme.ink)
         .padding(.horizontal, 5)
         .padding(.vertical, 3)
         .frame(minWidth: 50, minHeight: 42)
-        .background(
-            RoundedRectangle(cornerRadius: AppTheme.Radius.sm + 1, style: .continuous)
-                .fill(isCritical ? AnyShapeStyle(AppTheme.dangerGradient) : AnyShapeStyle(AppTheme.creamHighlight.gradient))
-        )
-        .overlay(
-            RoundedRectangle(cornerRadius: AppTheme.Radius.sm + 1, style: .continuous)
-                .strokeBorder(isCritical ? AnyShapeStyle(Color.white.opacity(0.75)) : AnyShapeStyle(AppTheme.goldGradient), lineWidth: 1.5)
-        )
-        .shadow(color: .black.opacity(0.2), radius: 3, y: 2)
-        .animation(.spring(response: 0.3, dampingFraction: 0.62), value: value)
+        .background {
+            let plaque = RoundedRectangle(cornerRadius: AppTheme.Radius.sm + 1, style: .continuous)
+            plaque.fill(isCritical ? AnyShapeStyle(AppTheme.lacquerDeep) : AnyShapeStyle(AppTheme.creamHighlight.gradient))
+                .overlay(plaque.strokeBorder(AppTheme.goldGradient, lineWidth: 1.5))
+                .shadow(color: .black.opacity(0.24), radius: 3, y: 2)
+        }
+        .animation(reduceMotion ? nil : .easeOut(duration: 0.18), value: movesLeft)
+        .phaseAnimator([false, true, false], trigger: movesLeft) { content, emphasized in
+            content.scaleEffect(emphasized && !reduceMotion ? 1.08 : 1)
+        } animation: { emphasized in
+            guard !reduceMotion else { return nil }
+            return emphasized ? .easeOut(duration: 0.08) : .spring(response: 0.22, dampingFraction: 0.58)
+        }
+        .accessibilityElement(children: .ignore)
+        .accessibilityLabel("MOVES")
+        .accessibilityValue(Text("\(movesLeft)"))
     }
 }
 

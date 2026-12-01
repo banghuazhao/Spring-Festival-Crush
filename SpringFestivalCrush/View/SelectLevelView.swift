@@ -1,4 +1,7 @@
 import SwiftUI
+#if !targetEnvironment(macCatalyst)
+import UIKit
+#endif
 
 struct SelectLevelView: View {
     @EnvironmentObject private var gameModel: GameModel
@@ -9,6 +12,7 @@ struct SelectLevelView: View {
     private var reduceMotion: Bool { systemReduceMotion || reducedEffects }
     @Environment(\.dismiss) private var dismiss
     @Environment(\.dynamicTypeSize) private var dynamicTypeSize
+    @Environment(\.colorScheme) private var colorScheme
 
     @State private var presentLevelIsLocked = false
     @State private var presentOutOfLives = false
@@ -53,6 +57,10 @@ struct SelectLevelView: View {
         StarChestTrack(levelCount: gameModel.currentLevelRecords.count)
     }
 
+    private var canGoBack: Bool {
+        selectedLevel == nil && openedChest == nil && !gameModel.shouldPresentGame
+    }
+
     var body: some View {
         ZStack {
             ZodiacChapterScenery(theme: theme).ignoresSafeArea()
@@ -85,7 +93,11 @@ struct SelectLevelView: View {
                             }
                         }
                         .gameInset(padding: AppTheme.Space.md, radius: AppTheme.Radius.lg)
-                        .shadow(color: theme.accent.opacity(0.12), radius: 8, y: 4)
+                        .overlay {
+                            RoundedRectangle(cornerRadius: AppTheme.Radius.lg)
+                                .strokeBorder(AppTheme.goldGradient.opacity(0.7), lineWidth: 1.5)
+                        }
+                        .shadow(color: theme.accent.opacity(0.2), radius: 7, y: 4)
                         .padding(.horizontal, AppTheme.Space.lg)
                         .padding(.top, AppTheme.Space.xs)
                         .padding(.bottom, AppTheme.Space.sm)
@@ -106,23 +118,21 @@ struct SelectLevelView: View {
                                 select: selectLevel
                             )
 
-                            VStack(spacing: AppTheme.Space.xs) {
-                                Image(systemName: completedCount == gameModel.currentLevelRecords.count ? "checkmark.seal.fill" : "flag.checkered")
-                                    .font(.title3)
-                                Text(completedCount == gameModel.currentLevelRecords.count ? "Chapter complete!" : "A little closer to good fortune" as LocalizedStringKey)
-                                    .font(.subheadline.weight(.bold))
-                                Text(completedCount == gameModel.currentLevelRecords.count ? "Replay your favorite levels and collect every star." : "Clear the trail, one level at a time." as LocalizedStringKey)
-                                    .font(.caption)
-                                if completedCount == gameModel.currentLevelRecords.count {
+                            if completedCount == gameModel.currentLevelRecords.count {
+                                VStack(spacing: AppTheme.Space.xs) {
+                                    Label("Chapter complete!", systemImage: "checkmark.seal.fill")
+                                        .font(.subheadline.weight(.bold))
+                                    Text("Replay your favorite levels and collect every star.")
+                                        .font(.caption)
                                     Button("Back to Zodiac Map", systemImage: "map", action: { dismiss() })
                                         .buttonStyle(.gameSecondary(tint: theme.accent))
                                         .padding(.top, AppTheme.Space.sm)
                                 }
+                                .foregroundStyle(theme.accent)
+                                .multilineTextAlignment(.center)
+                                .padding(.horizontal, AppTheme.Space.xl)
+                                .padding(.vertical, AppTheme.Space.lg)
                             }
-                            .foregroundStyle(theme.accent)
-                            .multilineTextAlignment(.center)
-                            .padding(.horizontal, AppTheme.Space.xl)
-                            .padding(.vertical, AppTheme.Space.lg)
                         }
                     }
                     .frame(maxWidth: 560)
@@ -139,18 +149,14 @@ struct SelectLevelView: View {
                                 unlockAll: settingModel.unlockAllLevels
                               ) else { return }
                         hasFocusedInitialLevel = true
-                        proxy.scrollTo(number, anchor: .center)
+                        // The first level is already within reach below the chapter overview.
+                        if number > 1 {
+                            proxy.scrollTo(number, anchor: .center)
+                        }
                     }
                 }
                 .safeAreaInset(edge: .top, spacing: 0) {
-                    if !dynamicTypeSize.isAccessibilitySize {
-                        LivesHeaderView(tint: theme.accent)
-                            .padding(.horizontal, AppTheme.Space.lg)
-                            .padding(.vertical, AppTheme.Space.xs)
-                            .frame(maxWidth: 600)
-                            .frame(maxWidth: .infinity)
-                            .background(theme.sky.opacity(0.96))
-                    }
+                    chapterHUD
                 }
                 .safeAreaInset(edge: .bottom, spacing: 0) {
                     if let recommendedLevel {
@@ -229,7 +235,6 @@ struct SelectLevelView: View {
                 .accessibilityAddTraits(.isModal)
             }
         }
-        .toolbar(selectedLevel == nil && !gameModel.shouldPresentGame ? .visible : .hidden, for: .navigationBar)
         #else
         // Start only after sheet dismissal, avoiding overlapping UIKit presentations.
         .sheet(item: $selectedLevel, onDismiss: startPendingLevel) { record in
@@ -239,11 +244,13 @@ struct SelectLevelView: View {
             .environmentObject(gameModel)
             .environment(\.gameReducedEffects, settingModel.reducedEffects)
         }
+        .background {
+            ChapterEdgeSwipe(isAllowed: canGoBack)
+                .allowsHitTesting(false)
+                .accessibilityHidden(true)
+        }
         #endif
-        .navigationTitle(theme.zodiac.localizedTitle)
-        .navigationBarTitleDisplayMode(.inline)
-        .toolbarBackground(theme.sky, for: .navigationBar)
-        .toolbarBackground(.visible, for: .navigationBar)
+        .toolbar(.hidden, for: .navigationBar)
         .tint(theme.accent)
         .gameNotice(isPresented: $presentLevelIsLocked, message: "Complete the previous level to unlock this one.", icon: "lock.fill", tint: theme.accent)
         .gameNotice(isPresented: $presentOutOfLives, message: "Out of lives. A new heart is on the way!", icon: "heart.slash.fill", tint: AppTheme.festivalRed)
@@ -257,6 +264,70 @@ struct SelectLevelView: View {
             guard !gameModel.shouldPresentGame, selectedLevel == nil, levelToStart == nil else { return }
             Task { await BackgroundMusicManager.shared.play(.journey) }
         }
+    }
+
+    private var chapterHUD: some View {
+        Group {
+            if dynamicTypeSize.isAccessibilitySize {
+                backButton
+                    .frame(maxWidth: .infinity, alignment: .leading)
+            } else {
+                let frame = RoundedRectangle(cornerRadius: AppTheme.Radius.lg)
+                ViewThatFits(in: .horizontal) {
+                    HStack(spacing: AppTheme.Space.md) {
+                        backButton
+                        LivesHeaderView(tint: theme.accent)
+                    }
+                    VStack(alignment: .leading, spacing: AppTheme.Space.sm) {
+                        backButton
+                        LivesHeaderView(tint: theme.accent)
+                    }
+                }
+                .padding(AppTheme.Space.sm)
+                .background(AppTheme.lacquerGradient, in: frame)
+                .overlay(frame.strokeBorder(AppTheme.goldGradient, lineWidth: 1.5))
+                .shadow(color: AppTheme.ink.opacity(0.28), radius: 5, y: 3)
+            }
+        }
+        .padding(.horizontal, AppTheme.Space.lg)
+        .padding(.vertical, AppTheme.Space.sm)
+        .frame(maxWidth: 600)
+        .frame(maxWidth: .infinity)
+        .background {
+            (colorScheme == .dark ? AppTheme.lacquerDeep : theme.sky)
+                .ignoresSafeArea(edges: .top)
+        }
+    }
+
+    private var backButton: some View {
+        Button {
+            HapticManager.buttonTap()
+            dismiss()
+        } label: {
+            Group {
+                if dynamicTypeSize.isAccessibilitySize {
+                    Label("Back to Zodiac Map", systemImage: "chevron.backward")
+                        .font(.system(.headline, design: .rounded, weight: .heavy))
+                        .padding(.horizontal, AppTheme.Space.md)
+                        .padding(.vertical, AppTheme.Space.sm)
+                } else {
+                    Image(systemName: "chevron.backward")
+                        .font(.system(size: 17, weight: .black))
+                        .frame(width: 44)
+                }
+            }
+            .foregroundStyle(AppTheme.ink)
+            .frame(minHeight: 44)
+            .background(AppTheme.goldGradient, in: Capsule())
+            .overlay(Capsule().strokeBorder(AppTheme.creamHighlight.opacity(0.75), lineWidth: 1))
+            .background(Capsule().fill(AppTheme.festivalGoldDark).offset(y: 3))
+            .shadow(color: AppTheme.lacquerDeep.opacity(0.42), radius: 3, y: 2)
+        }
+        .buttonStyle(.gameIcon)
+        .keyboardShortcut(.cancelAction)
+        .disabled(!canGoBack)
+        .accessibilityLabel("Back to Zodiac Map")
+        .accessibilityIdentifier("chapter-back")
     }
 
     /// Grants the chest once; the store refuses a second claim for the same chest.
@@ -320,3 +391,52 @@ struct SelectLevelView: View {
         }
     }
 }
+
+#if !targetEnvironment(macCatalyst)
+/// Keep the native interactive pop while the chapter's custom HUD hides the system bar.
+private struct ChapterEdgeSwipe: UIViewControllerRepresentable {
+    let isAllowed: Bool
+
+    func makeUIViewController(context: Context) -> Controller {
+        Controller()
+    }
+
+    func updateUIViewController(_ controller: Controller, context: Context) {
+        controller.isAllowed = isAllowed
+    }
+
+    final class Controller: UIViewController, UIGestureRecognizerDelegate {
+        var isAllowed = true
+        private weak var popGesture: UIGestureRecognizer?
+        private weak var previousDelegate: (any UIGestureRecognizerDelegate)?
+        private var wasEnabled = false
+
+        override func viewDidAppear(_ animated: Bool) {
+            super.viewDidAppear(animated)
+            guard let gesture = navigationController?.interactivePopGestureRecognizer,
+                  gesture.delegate !== self else { return }
+            popGesture = gesture
+            previousDelegate = gesture.delegate
+            wasEnabled = gesture.isEnabled
+            gesture.delegate = self
+            gesture.isEnabled = true
+        }
+
+        override func viewDidDisappear(_ animated: Bool) {
+            super.viewDidDisappear(animated)
+            guard let gesture = popGesture, gesture.delegate === self else { return }
+            gesture.delegate = previousDelegate
+            gesture.isEnabled = wasEnabled
+        }
+
+        func gestureRecognizerShouldBegin(_ gestureRecognizer: UIGestureRecognizer) -> Bool {
+            guard isAllowed, let navigationController,
+                  navigationController.viewControllers.count > 1,
+                  navigationController.transitionCoordinator == nil,
+                  navigationController.presentedViewController == nil else { return false }
+            return sequence(first: self as UIViewController, next: { $0.parent })
+                .contains { $0 === navigationController.topViewController }
+        }
+    }
+}
+#endif
