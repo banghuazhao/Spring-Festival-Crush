@@ -1,0 +1,28 @@
+{
+  "tiles": [
+    [0, 0, 1, 1, 0, 0],
+    [0, 1, 1, 1, 1, 0],
+    [1, 1, 5, 1, 1, 1],
+    [1, 1, 1, 1, 1, 1],
+    [1, 1, 1, 1, 1, 1],
+    [0, 1, 1, 1, 1, 0]
+  ],
+  "moves": 11,
+  "levelGoal": {
+    "firstStarScore": 900,
+    "secondStarScore": 3100,
+    "thirdStarScore": 3800,
+    "levelTarget": {}
+  },
+  "difficulty": 1,
+  "possibleSymbols": ["firecracker", "redPocket", "lantern", "zodiac"],
+  "mechanicHint": "Ring the left bell first, then follow the right bell's three-move countdown.",
+  "morningBells": [
+    [0, 0, 0, 0, 0, 0],
+    [0, 0, 0, 0, 0, 0],
+    [0, 1, 0, 0, 0, 0],
+    [0, 0, 0, 0, 2, 0],
+    [0, 0, 0, 0, 0, 0],
+    [0, 0, 0, 0, 0, 0]
+  ]
+}

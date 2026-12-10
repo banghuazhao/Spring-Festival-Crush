@@ -1,0 +1,34 @@
+{
+  "tiles": [
+    [0, 0, 1, 1, 1, 1, 0, 0],
+    [0, 1, 9, 1, 9, 1, 1, 0],
+    [1, 1, 1, 1, 1, 1, 9, 1],
+    [1, 1, 1, 5, 1, 1, 1, 1],
+    [1, 1, 1, 1, 1, 1, 1, 1],
+    [1, 1, 1, 6, 1, 5, 1, 1],
+    [1, 1, 1, 1, 1, 1, 1, 1],
+    [0, 1, 1, 1, 1, 1, 1, 0]
+  ],
+  "moves": 16,
+  "levelGoal": {
+    "firstStarScore": 1500,
+    "secondStarScore": 7100,
+    "thirdStarScore": 8800,
+    "levelTarget": {
+      "lantern": 17
+    }
+  },
+  "difficulty": 4,
+  "possibleSymbols": ["firecracker", "redPocket", "dumpling", "lantern", "zodiac"],
+  "mechanicHint": "The middle basket is the closest. Clear lanterns as you open both outer lanes.",
+  "peachBaskets": [
+    {"column": 2, "row": 6},
+    {"column": 4, "row": 4},
+    {"column": 6, "row": 7}
+  ],
+  "peaches": [
+    {"column": 2, "row": 1},
+    {"column": 4, "row": 1},
+    {"column": 6, "row": 2}
+  ]
+}

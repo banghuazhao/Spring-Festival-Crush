@@ -1,0 +1,32 @@
+{
+  "tiles": [
+    [0, 1, 1, 1, 1, 1, 0],
+    [1, 1, 5, 1, 1, 1, 1],
+    [1, 1, 1, 1, 1, 1, 1],
+    [1, 1, 1, 1, 1, 1, 1],
+    [1, 1, 1, 1, 1, 1, 1],
+    [1, 1, 1, 1, 5, 1, 1],
+    [0, 1, 1, 1, 1, 1, 0]
+  ],
+  "moves": 15,
+  "levelGoal": {
+    "firstStarScore": 1100,
+    "secondStarScore": 6300,
+    "thirdStarScore": 8500,
+    "levelTarget": {
+      "zodiac": 12
+    }
+  },
+  "difficulty": 2,
+  "possibleSymbols": ["firecracker", "redPocket", "dumpling", "lantern", "zodiac"],
+  "mechanicHint": "The center plot needs a third clear. Gather Goat tiles along the way.",
+  "meadow": [
+    [0, 0, 0, 0, 0, 0, 0],
+    [0, 0, 0, 0, 0, 0, 0],
+    [0, 0, 2, 0, 2, 0, 0],
+    [0, 0, 0, 3, 0, 0, 0],
+    [0, 0, 1, 0, 1, 0, 0],
+    [0, 0, 0, 0, 0, 0, 0],
+    [0, 0, 0, 0, 0, 0, 0]
+  ]
+}

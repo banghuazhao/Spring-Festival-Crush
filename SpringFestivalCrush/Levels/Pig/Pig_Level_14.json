@@ -1,0 +1,29 @@
+{
+  "tiles": [
+    [1, 1, 1, 0, 0, 0, 1, 1, 1],
+    [1, 1, 1, 1, 1, 1, 1, 1, 1],
+    [1, 5, 1, 1, 1, 1, 1, 1, 1],
+    [1, 1, 6, 1, 1, 1, 5, 4, 1],
+    [1, 1, 1, 1, 0, 1, 1, 1, 1],
+    [1, 1, 5, 1, 1, 1, 6, 1, 1],
+    [1, 1, 6, 1, 1, 1, 1, 5, 1],
+    [1, 1, 1, 0, 0, 0, 1, 1, 1],
+    [1, 5, 1, 0, 0, 0, 1, 1, 1]
+  ],
+  "moves": 21,
+  "levelGoal": {
+    "firstStarScore": 1500,
+    "secondStarScore": 18600,
+    "thirdStarScore": 20050,
+    "levelTarget": {}
+  },
+  "difficulty": 4,
+  "possibleSymbols": ["firecracker", "redPocket", "dumpling", "bowl", "lantern", "zodiac"],
+  "mechanicHint": "Save a blast for the other side of the courtyard when the next bowl asks for its colors.",
+  "fortuneBowls": [
+    [{"symbol": "firecracker", "count": 5}, {"symbol": "redPocket", "count": 4}, {"symbol": "dumpling", "count": 4}],
+    [{"symbol": "bowl", "count": 4}, {"symbol": "zodiac", "count": 4}, {"symbol": "lantern", "count": 3}],
+    [{"symbol": "dumpling", "count": 5}, {"symbol": "redPocket", "count": 4}],
+    [{"symbol": "bowl", "count": 3}, {"symbol": "firecracker", "count": 4}, {"symbol": "lantern", "count": 3}]
+  ]
+}

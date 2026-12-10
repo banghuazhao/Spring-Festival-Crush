@@ -1,0 +1,43 @@
+{
+  "tiles": [
+    [0, 1, 1, 1, 1, 1, 1, 0],
+    [1, 1, 1, 1, 1, 1, 1, 1],
+    [1, 5, 1, 1, 1, 1, 5, 1],
+    [1, 1, 1, 1, 1, 1, 1, 1],
+    [1, 1, 0, 1, 1, 0, 1, 1],
+    [1, 1, 1, 1, 1, 1, 1, 1],
+    [1, 1, 1, 4, 1, 1, 1, 1],
+    [0, 1, 1, 1, 1, 1, 1, 0]
+  ],
+  "moves": 17,
+  "levelGoal": {
+    "firstStarScore": 1300,
+    "secondStarScore": 9800,
+    "thirdStarScore": 11900,
+    "levelTarget": {}
+  },
+  "difficulty": 4,
+  "possibleSymbols": ["firecracker", "redPocket", "dumpling", "lantern", "zodiac"],
+  "mechanicHint": "Start on the three-clear plots early. One blast can tend multiple plots, but cascades do not add extra growth.",
+  "meadow": [
+    [0, 0, 0, 0, 0, 0, 0, 0],
+    [0, 0, 0, 0, 0, 0, 0, 0],
+    [0, 0, 2, 0, 0, 2, 0, 0],
+    [0, 0, 0, 2, 2, 0, 0, 0],
+    [0, 0, 0, 0, 0, 0, 0, 0],
+    [0, 0, 0, 3, 3, 0, 0, 0],
+    [0, 0, 1, 0, 0, 1, 0, 0],
+    [0, 0, 0, 0, 0, 0, 0, 0]
+  ],
+  "ice": [
+    [0, 0, 0, 0, 0, 0, 0, 0],
+    [0, 0, 0, 0, 0, 0, 0, 0],
+    [0, 0, 0, 0, 0, 0, 0, 0],
+    [0, 0, 0, 1, 1, 0, 0, 0],
+    [0, 0, 0, 0, 0, 0, 0, 0],
+    [0, 0, 0, 0, 0, 0, 0, 0],
+    [0, 0, 1, 0, 0, 1, 0, 0],
+    [0, 0, 0, 0, 0, 0, 0, 0]
+  ],
+  "snow": true
+}

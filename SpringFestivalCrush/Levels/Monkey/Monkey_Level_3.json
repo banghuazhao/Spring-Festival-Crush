@@ -1,0 +1,27 @@
+{
+  "tiles": [
+    [1, 1, 1, 9, 1, 1],
+    [1, 1, 1, 1, 1, 1],
+    [1, 1, 1, 9, 1, 1],
+    [1, 1, 5, 1, 1, 1],
+    [1, 1, 1, 1, 1, 1],
+    [1, 1, 1, 1, 1, 1]
+  ],
+  "moves": 10,
+  "levelGoal": {
+    "firstStarScore": 1000,
+    "secondStarScore": 3100,
+    "thirdStarScore": 3800,
+    "levelTarget": {}
+  },
+  "difficulty": 1,
+  "possibleSymbols": ["firecracker", "redPocket", "lantern", "zodiac"],
+  "mechanicHint": "Send two peaches down the same chute. Keep clearing below them until both reach the basket.",
+  "peachBaskets": [
+    {"column": 3, "row": 4}
+  ],
+  "peaches": [
+    {"column": 3, "row": 0},
+    {"column": 3, "row": 2}
+  ]
+}

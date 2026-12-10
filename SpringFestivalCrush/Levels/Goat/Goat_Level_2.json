@@ -1,0 +1,28 @@
+{
+  "tiles": [
+    [0, 1, 1, 1, 1, 1],
+    [1, 1, 1, 1, 1, 1],
+    [1, 1, 1, 1, 1, 1],
+    [1, 1, 5, 1, 1, 1],
+    [1, 1, 1, 1, 1, 1],
+    [1, 1, 1, 1, 1, 0]
+  ],
+  "moves": 11,
+  "levelGoal": {
+    "firstStarScore": 1000,
+    "secondStarScore": 3400,
+    "thirdStarScore": 4400,
+    "levelTarget": {}
+  },
+  "difficulty": 1,
+  "possibleSymbols": ["firecracker", "redPocket", "lantern", "zodiac"],
+  "mechanicHint": "Line a blast up with three meadow plots. The middle plot needs a second clear.",
+  "meadow": [
+    [0, 0, 0, 0, 0, 0],
+    [0, 0, 0, 0, 0, 0],
+    [0, 0, 0, 0, 0, 0],
+    [0, 1, 0, 2, 1, 0],
+    [0, 0, 0, 0, 0, 0],
+    [0, 0, 0, 0, 0, 0]
+  ]
+}

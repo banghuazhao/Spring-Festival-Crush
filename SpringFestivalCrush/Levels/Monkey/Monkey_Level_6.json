@@ -1,0 +1,28 @@
+{
+  "tiles": [
+    [1, 9, 1, 1, 1, 1, 1],
+    [1, 1, 1, 1, 1, 9, 1],
+    [1, 1, 1, 1, 5, 1, 1],
+    [1, 1, 1, 1, 1, 1, 1],
+    [1, 1, 5, 1, 1, 1, 0],
+    [1, 1, 1, 1, 1, 0, 0]
+  ],
+  "moves": 10,
+  "levelGoal": {
+    "firstStarScore": 1200,
+    "secondStarScore": 4800,
+    "thirdStarScore": 5200,
+    "levelTarget": {}
+  },
+  "difficulty": 2,
+  "possibleSymbols": ["firecracker", "redPocket", "dumpling", "lantern", "zodiac"],
+  "mechanicHint": "The basket by the short ledge catches the right peach well before it reaches the bottom.",
+  "peachBaskets": [
+    {"column": 1, "row": 5},
+    {"column": 5, "row": 3}
+  ],
+  "peaches": [
+    {"column": 1, "row": 0},
+    {"column": 5, "row": 1}
+  ]
+}

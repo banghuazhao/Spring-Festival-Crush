@@ -1,0 +1,36 @@
+{
+  "tiles": [
+    [0, 1, 1, 1, 1, 1, 0],
+    [1, 1, 1, 1, 1, 1, 1],
+    [1, 1, 1, 9, 1, 1, 1],
+    [1, 1, 5, 1, 1, 1, 1],
+    [1, 1, 1, 1, 1, 1, 1],
+    [1, 1, 1, 1, 5, 1, 1],
+    [1, 1, 1, 1, 1, 1, 1]
+  ],
+  "moves": 12,
+  "levelGoal": {
+    "firstStarScore": 1200,
+    "secondStarScore": 6100,
+    "thirdStarScore": 7200,
+    "levelTarget": {}
+  },
+  "difficulty": 3,
+  "possibleSymbols": ["firecracker", "redPocket", "lantern", "zodiac"],
+  "mechanicHint": "Clear below the Cloud Gift to grow flowers and open its path to the Cloud Station.",
+  "meadow": [
+    [0, 0, 0, 0, 0, 0, 0],
+    [0, 0, 0, 0, 0, 0, 0],
+    [0, 0, 0, 0, 0, 0, 0],
+    [0, 0, 0, 2, 0, 0, 0],
+    [0, 0, 1, 0, 1, 0, 0],
+    [0, 0, 0, 2, 0, 0, 0],
+    [0, 0, 0, 0, 0, 0, 0]
+  ],
+  "deliveryStations": [
+    {"kind": "cloud", "column": 3}
+  ],
+  "stationGifts": [
+    {"kind": "cloud", "column": 3, "row": 2}
+  ]
+}

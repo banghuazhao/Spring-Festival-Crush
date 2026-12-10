@@ -14,6 +14,7 @@ struct PictoTile: View {
         case lockStrength(Int)
         /// A moon blossom under the tile, deep pink while it needs more than one clear.
         case blossom(Int)
+        case meadow(Int)
     }
 
     let asset: String
@@ -33,6 +34,11 @@ struct PictoTile: View {
                     .fill(Color(AppTheme.blossom(layers: layers)))
                     .padding(size * 0.05)
             }
+            if case .meadow = overlay {
+                RoundedRectangle(cornerRadius: size * 0.2, style: .continuous)
+                    .fill(Color(AppTheme.meadowInk))
+                    .padding(size * 0.05)
+            }
             artwork
                 .resizable()
                 .scaledToFit()
@@ -48,6 +54,8 @@ struct PictoTile: View {
                 frame(color: .clear, badge: "\(hits)")
             case let .blossom(layers):
                 frame(color: Color(AppTheme.blossom(layers: layers)), badge: "\(layers)")
+            case let .meadow(layers):
+                frame(color: Color(AppTheme.meadowMint), badge: "\(layers)", badgeColor: Color(AppTheme.meadowInk))
             case .none, .enhanced:
                 EmptyView()
             }
@@ -76,7 +84,10 @@ struct PictoTile: View {
         return Image(uiImage: image)
     }
 
-    private func frame(color: Color, badge: String) -> some View {
+    private func frame(
+        color: Color, badge: String,
+        badgeColor: Color = Color(UIColor(red: 0.38, green: 0.16, blue: 0.03, alpha: 1))
+    ) -> some View {
         RoundedRectangle(cornerRadius: size * 0.2, style: .continuous)
             .stroke(color, lineWidth: max(1.5, size * 0.08))
             .overlay(alignment: .bottomTrailing) {
@@ -84,7 +95,7 @@ struct PictoTile: View {
                     .font(.system(size: size * 0.3, weight: .heavy, design: .rounded))
                     .foregroundStyle(.white)
                     .frame(width: size * 0.42, height: size * 0.42)
-                    .background(Circle().fill(Color(UIColor(red: 0.38, green: 0.16, blue: 0.03, alpha: 1))))
+                    .background(Circle().fill(badgeColor))
                     .overlay(Circle().stroke(color, lineWidth: 1))
                     .offset(x: size * 0.1, y: size * 0.1)
             }
@@ -343,6 +354,50 @@ struct RuleArt: View {
                 PictoArrow(size: 11)
                 DeliveryStationBadge(kind: .sun, size: tile * 0.82)
             }
+        case .peachBaskets:
+            HStack(spacing: 8) {
+                VStack(spacing: 3) {
+                    Text(verbatim: "🍑").font(.system(size: tile))
+                    TileRun(asset: "lantern", count: 3, size: tile * 0.62)
+                }
+                PictoArrow(size: 11)
+                VStack(spacing: 3) {
+                    Text(verbatim: "🍑").font(.system(size: tile * 0.8))
+                    PeachBasketPicto(size: tile * 0.84)
+                }
+            }
+        case .morningBells:
+            NeighborMatchPicto(tile: tile, target: MorningBellPicto(size: tile, clears: 2)) {
+                HStack(spacing: 4) {
+                    MorningBellPicto(size: tile, clears: 1)
+                    PictoCountdown(moves: 3, size: tile * 0.8)
+                }
+            }
+        case .fortunePaths:
+            HStack(spacing: 5) {
+                PictoTile(asset: "redPocket", size: tile)
+                    .overlay(alignment: .bottomTrailing) {
+                        FortuneSealPicto(size: tile * 0.60, step: 1, current: true)
+                    }
+                PictoArrow(size: 11)
+                FortuneSealPicto(size: tile * 0.80, step: 2)
+                PictoArrow(size: 11)
+                Image(systemName: "gift.fill")
+                    .font(.system(size: tile * 0.76, weight: .bold))
+                    .foregroundStyle(Color(AppTheme.fortunePathInk))
+            }
+        case .fortuneBowls:
+            HStack(spacing: 5) {
+                PictoTile(asset: "dumpling", size: tile)
+                PictoTile(asset: "redPocket", size: tile)
+                PictoArrow(size: 11)
+                PictoTile(asset: "bowl", size: tile)
+                    .overlay(alignment: .bottomTrailing) {
+                        Image(systemName: "checkmark.circle.fill")
+                            .font(.system(size: tile * 0.44, weight: .bold))
+                            .foregroundStyle(AppTheme.festivalGoldDark)
+                    }
+            }
         case .doubleLock:
             HStack(spacing: 4) {
                 PictoTile(asset: "LockTile", overlay: .lockStrength(2), size: tile)
@@ -387,6 +442,16 @@ struct RuleArt: View {
                     Text(verbatim: "🌸").font(.system(size: tile * 0.75))
                 }
             }
+        case .meadow:
+            HStack(spacing: 4) {
+                PictoTile(asset: "lantern", overlay: .meadow(2), size: tile)
+                PictoArrow(size: 11)
+                PictoTile(asset: "dumpling", overlay: .meadow(1), size: tile)
+                PictoArrow(size: 11)
+                Image(systemName: "camera.macro")
+                    .font(.system(size: tile * 0.74, weight: .bold))
+                    .foregroundStyle(Color(AppTheme.meadowInk))
+            }
         case .ice:
             NeighborMatchPicto(tile: tile, target: PictoTile(asset: "lantern", overlay: .ice, size: tile)) {
                 PictoTile(asset: "lantern", size: tile)
@@ -422,9 +487,69 @@ struct RuleArt: View {
                     PictoTag(text: "×3", size: 11)
                 }
             }
-        case .ratGuardian, .oxGuardian, .tigerGuardian, .rabbitGuardian, .dragonGuardian, .snakeGuardian, .horseGuardian:
+        case .ratGuardian, .oxGuardian, .tigerGuardian, .rabbitGuardian, .dragonGuardian, .snakeGuardian, .horseGuardian, .goatGuardian, .monkeyGuardian, .roosterGuardian, .dogGuardian, .pigGuardian:
             if let kind = rule.guardian { BossRulesView(kind: kind) }
         }
+    }
+}
+
+private struct PeachBasketPicto: View {
+    let size: CGFloat
+    var marked = false
+
+    var body: some View {
+        Image(systemName: "basket.fill")
+            .font(.system(size: size * 0.68, weight: .bold))
+            .foregroundStyle(Color(AppTheme.peachBasketInk))
+            .frame(width: size, height: size)
+            .background(Color(AppTheme.peachBasket), in: Circle())
+            .overlay(alignment: .topTrailing) {
+                if marked {
+                    Image(systemName: "star.fill")
+                        .font(.system(size: size * 0.37))
+                        .foregroundStyle(AppTheme.festivalGoldDark)
+                }
+            }
+            .accessibilityHidden(true)
+    }
+}
+
+private struct MorningBellPicto: View {
+    let size: CGFloat
+    var clears: Int?
+
+    var body: some View {
+        Image(systemName: "bell.fill")
+            .font(.system(size: size * 0.64, weight: .bold))
+            .foregroundStyle(Color(AppTheme.morningBellInk))
+            .frame(width: size, height: size)
+            .background(Color(AppTheme.morningBell), in: Circle())
+            .overlay(alignment: .bottomTrailing) {
+                if let clears {
+                    Text(clears, format: .number)
+                        .font(.system(size: size * 0.29, weight: .black, design: .rounded))
+                        .foregroundStyle(.white)
+                        .frame(width: size * 0.39, height: size * 0.39)
+                        .background(Color(AppTheme.morningBellInk), in: Circle())
+                }
+            }
+            .accessibilityHidden(true)
+    }
+}
+
+private struct FortuneSealPicto: View {
+    let size: CGFloat
+    let step: Int
+    var current = false
+
+    var body: some View {
+        Text(step, format: .number)
+            .font(.system(size: size * 0.55, weight: .black, design: .rounded))
+            .foregroundStyle(Color(current ? AppTheme.fortunePathInk : AppTheme.fortunePathGold))
+            .frame(width: size, height: size)
+            .background(Color(current ? AppTheme.fortunePathGold : AppTheme.fortunePathInk), in: Circle())
+            .overlay(Circle().stroke(Color(AppTheme.fortunePathGold), lineWidth: 1))
+            .accessibilityHidden(true)
     }
 }
 
@@ -492,9 +617,9 @@ private struct TileRun: View {
 }
 
 /// Three matching tiles sitting right above a blocker, then what the blocker becomes.
-private struct NeighborMatchPicto<Result: View>: View {
+private struct NeighborMatchPicto<Target: View, Result: View>: View {
     let tile: CGFloat
-    let target: PictoTile
+    let target: Target
     @ViewBuilder let result: Result
 
     var body: some View {
@@ -655,6 +780,109 @@ struct BossRulesView: View {
                 raid(every: 3) {
                     PictoTile(asset: "LockTile", size: tile)
                     PictoTag(text: "×2", size: 11)
+                }
+            case .goat:
+                rule {
+                    Image(systemName: "camera.macro")
+                        .foregroundStyle(Color(AppTheme.meadowInk))
+                } result: { hit("−6") }
+                rule {
+                    Image(systemName: "cloud.fill")
+                        .foregroundStyle(Color(AppTheme.meadowInk))
+                    PictoTile(asset: "lantern", overlay: .meadow(1), size: tile)
+                } result: {
+                    Image(systemName: "shield.slash")
+                        .foregroundStyle(Color(AppTheme.meadowInk))
+                }
+                rule {
+                    Image(systemName: "shield.slash")
+                        .foregroundStyle(Color(AppTheme.meadowInk))
+                    PictoTile(asset: "GoatTile", size: tile)
+                } result: { hit("−1") }
+                raid(every: 3) {
+                    Image(systemName: "cloud.fill")
+                        .foregroundStyle(Color(AppTheme.meadowInk))
+                    Image(systemName: "arrow.down")
+                        .foregroundStyle(AppTheme.festivalGoldDark)
+                }
+            case .monkey:
+                rule { PictoTile(asset: "MonkeyTile", size: tile) } result: { hit("−1") }
+                rule {
+                    Text(verbatim: "🍑").font(.system(size: tile * 0.8))
+                    PeachBasketPicto(size: tile, marked: true)
+                } result: { hit("−12") }
+                rule {
+                    Image(systemName: "sparkles").foregroundStyle(AppTheme.festivalGoldDark)
+                    PictoTag(text: "2+", size: 11)
+                } result: {
+                    PeachBasketPicto(size: tile, marked: true)
+                    PeachBasketPicto(size: tile, marked: true)
+                }
+                raid(every: 3) {
+                    PeachBasketPicto(size: tile, marked: true)
+                    PictoArrow(systemName: "arrow.triangle.2.circlepath", size: 11)
+                    PeachBasketPicto(size: tile)
+                }
+            case .rooster:
+                rule { PictoTile(asset: "RoosterTile", size: tile) } result: { hit("−1") }
+                rule { MorningBellPicto(size: tile) } result: { hit("−8") }
+                rule {
+                    PictoTile(asset: "FiveTile", size: tile)
+                    PictoArrow(systemName: "arrow.left.arrow.right", size: 10)
+                    PictoTile(asset: "LightningTile", size: tile)
+                } result: {
+                    hit("−6")
+                    Image(systemName: "bell.slash.fill")
+                        .foregroundStyle(Color(AppTheme.morningBellInk))
+                }
+                raid(every: 3) {
+                    Image(systemName: "arrow.down")
+                        .foregroundStyle(AppTheme.festivalGoldDark)
+                    PictoTile(asset: "lantern", overlay: .ice, size: tile)
+                    PictoTag(text: "×2", size: 11)
+                }
+            case .dog:
+                rule {
+                    PictoTile(asset: "DogTile", size: tile)
+                    Image(systemName: "lock.fill").foregroundStyle(Color(AppTheme.fortunePathInk))
+                } result: { hit("−1") }
+                rule {
+                    FortuneSealPicto(size: tile, step: 1, current: true)
+                    PictoArrow(size: 10)
+                    FortuneSealPicto(size: tile, step: 2)
+                } result: {
+                    hit("−12")
+                    OpenLockPicto(size: tile)
+                }
+                rule {
+                    PictoTile(asset: "DogTile", size: tile)
+                    OpenLockPicto(size: tile)
+                } result: { hit("−3") }
+                raid(every: 3) {
+                    PictoTile(asset: "LockTile", size: tile)
+                    PictoTag(text: "×2", size: 11)
+                }
+            case .pig:
+                rule {
+                    PictoTile(asset: "PigTile", size: tile)
+                    Image(systemName: "shield.fill").foregroundStyle(AppTheme.festivalGoldDark)
+                } result: { hit("−1") }
+                rule {
+                    PictoTile(asset: "dumpling", size: tile)
+                    PictoTile(asset: "redPocket", size: tile)
+                } result: {
+                    hit("−10")
+                    Image(systemName: "shield.slash").foregroundStyle(AppTheme.festivalGoldDark)
+                }
+                rule {
+                    PictoTile(asset: "PigTile", size: tile)
+                    Image(systemName: "shield.slash").foregroundStyle(AppTheme.festivalGoldDark)
+                } result: { hit("−3") }
+                rule { PictoTile(asset: "bowl", size: tile) } result: { hit("−12") }
+                rule { PictoCountdown(moves: 3, size: tile) } result: {
+                    PictoArrow(systemName: "arrow.triangle.2.circlepath", size: 11)
+                    PictoTile(asset: "lantern", size: tile)
+                    PictoTile(asset: "firecracker", size: tile)
                 }
             }
         }

@@ -1,0 +1,39 @@
+{
+  "tiles": [
+    [1, 1, 9, 1, 1, 1, 1],
+    [1, 1, 1, 1, 9, 1, 1],
+    [0, 1, 1, 1, 1, 1, 0],
+    [1, 1, 1, 5, 1, 1, 1],
+    [1, 1, 1, 1, 1, 1, 1],
+    [1, 1, 1, 1, 1, 1, 1],
+    [1, 1, 1, 1, 1, 1, 1]
+  ],
+  "moves": 13,
+  "levelGoal": {
+    "firstStarScore": 1200,
+    "secondStarScore": 3900,
+    "thirdStarScore": 4500,
+    "levelTarget": {}
+  },
+  "difficulty": 3,
+  "possibleSymbols": ["firecracker", "redPocket", "dumpling", "lantern", "zodiac"],
+  "mechanicHint": "The ice lies below each peach. Clear neighboring tiles first, then send the fruit through.",
+  "peachBaskets": [
+    {"column": 2, "row": 5},
+    {"column": 4, "row": 6}
+  ],
+  "peaches": [
+    {"column": 2, "row": 0},
+    {"column": 4, "row": 1}
+  ],
+  "ice": [
+    [0, 0, 0, 0, 0, 0, 0],
+    [0, 0, 0, 0, 0, 0, 0],
+    [0, 0, 0, 0, 0, 0, 0],
+    [0, 0, 1, 0, 0, 0, 0],
+    [0, 0, 0, 0, 1, 0, 0],
+    [0, 0, 0, 0, 0, 0, 0],
+    [0, 0, 0, 0, 0, 0, 0]
+  ],
+  "snow": true
+}

@@ -1,0 +1,58 @@
+{
+  "tiles": [
+    [1, 1, 9, 0, 0, 0, 1, 1, 1],
+    [1, 1, 1, 1, 0, 1, 9, 1, 1],
+    [1, 1, 9, 1, 9, 1, 1, 1, 1],
+    [1, 5, 1, 1, 1, 5, 1, 1, 1],
+    [1, 1, 1, 6, 1, 1, 1, 5, 1],
+    [1, 1, 1, 1, 1, 4, 1, 1, 1],
+    [1, 1, 1, 5, 1, 1, 1, 1, 1],
+    [0, 1, 1, 1, 1, 1, 1, 1, 0],
+    [0, 1, 1, 1, 1, 1, 1, 1, 0]
+  ],
+  "moves": 23,
+  "levelGoal": {
+    "firstStarScore": 1500,
+    "secondStarScore": 20900,
+    "thirdStarScore": 26200,
+    "levelTarget": {}
+  },
+  "difficulty": 5,
+  "possibleSymbols": ["firecracker", "redPocket", "dumpling", "lantern", "zodiac"],
+  "mechanicHint": "The rematch spreads peaches across three chutes. Time big cascades for deliveries outside the marked basket.",
+  "peachBaskets": [
+    {"column": 2, "row": 7},
+    {"column": 4, "row": 6},
+    {"column": 6, "row": 8}
+  ],
+  "peaches": [
+    {"column": 2, "row": 0},
+    {"column": 2, "row": 2},
+    {"column": 4, "row": 2},
+    {"column": 6, "row": 1}
+  ],
+  "armor": [
+    [0, 0, 0, 0, 0, 0, 0, 0, 0],
+    [0, 0, 0, 0, 0, 0, 0, 0, 0],
+    [0, 0, 0, 0, 0, 0, 0, 0, 0],
+    [0, 0, 0, 0, 0, 0, 0, 0, 0],
+    [0, 0, 0, 0, 0, 0, 0, 0, 0],
+    [0, 0, 0, 0, 1, 0, 0, 0, 0],
+    [0, 0, 0, 0, 0, 0, 0, 0, 0],
+    [0, 0, 0, 0, 0, 0, 0, 0, 0],
+    [0, 0, 0, 0, 0, 0, 0, 0, 0]
+  ],
+  "ice": [
+    [0, 0, 0, 0, 0, 0, 0, 0, 0],
+    [0, 0, 0, 0, 0, 0, 0, 0, 0],
+    [0, 0, 0, 0, 0, 0, 0, 0, 0],
+    [0, 0, 0, 0, 0, 0, 0, 0, 0],
+    [0, 0, 0, 0, 0, 0, 0, 0, 0],
+    [0, 0, 0, 0, 0, 0, 1, 0, 0],
+    [0, 0, 0, 0, 0, 0, 0, 0, 0],
+    [0, 0, 0, 0, 0, 0, 0, 0, 0],
+    [0, 0, 0, 0, 0, 0, 0, 0, 0]
+  ],
+  "snow": true,
+  "boss": {"kind": "monkey", "health": 62}
+}

@@ -1,0 +1,27 @@
+{
+  "tiles": [
+    [0, 1, 1, 1, 1, 1, 0],
+    [1, 1, 1, 1, 1, 1, 1],
+    [1, 5, 1, 1, 6, 1, 1],
+    [1, 1, 1, 0, 1, 1, 1],
+    [1, 1, 6, 1, 1, 5, 1],
+    [1, 1, 1, 1, 1, 1, 1],
+    [0, 1, 1, 1, 1, 1, 0]
+  ],
+  "moves": 12,
+  "levelGoal": {
+    "firstStarScore": 850,
+    "secondStarScore": 5750,
+    "thirdStarScore": 6550,
+    "levelTarget": {}
+  },
+  "difficulty": 2,
+  "possibleSymbols": ["firecracker", "redPocket", "dumpling", "lantern", "zodiac"],
+  "mechanicHint": "Bowl ingredients can come from cascades.",
+  "fortuneBowls": [
+    [{"symbol": "redPocket", "count": 4}, {"symbol": "zodiac", "count": 4}],
+    [{"symbol": "dumpling", "count": 4}, {"symbol": "firecracker", "count": 4}],
+    [{"symbol": "lantern", "count": 4}, {"symbol": "redPocket", "count": 3}]
+  ],
+  "snow": true
+}

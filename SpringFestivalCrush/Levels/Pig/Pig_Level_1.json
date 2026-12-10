@@ -1,0 +1,22 @@
+{
+  "tiles": [
+    [0, 1, 1, 1, 0],
+    [1, 1, 1, 1, 1],
+    [5, 1, 1, 6, 1],
+    [1, 1, 1, 1, 1],
+    [0, 1, 1, 1, 0]
+  ],
+  "moves": 6,
+  "levelGoal": {
+    "firstStarScore": 250,
+    "secondStarScore": 2200,
+    "thirdStarScore": 2300,
+    "levelTarget": {}
+  },
+  "difficulty": 1,
+  "possibleSymbols": ["firecracker", "redPocket", "lantern", "zodiac"],
+  "mechanicHint": "Swipe the Lightning toward the center to start filling your first Fortune Bowl.",
+  "fortuneBowls": [
+    [{"symbol": "firecracker", "count": 1}, {"symbol": "redPocket", "count": 1}]
+  ]
+}

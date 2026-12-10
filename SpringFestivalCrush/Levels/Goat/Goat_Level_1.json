@@ -1,0 +1,26 @@
+{
+  "tiles": [
+    [1, 1, 1, 1, 1],
+    [1, 5, 1, 1, 1],
+    [1, 1, 1, 1, 1],
+    [1, 1, 1, 1, 1],
+    [1, 1, 1, 5, 1]
+  ],
+  "moves": 9,
+  "levelGoal": {
+    "firstStarScore": 900,
+    "secondStarScore": 3800,
+    "thirdStarScore": 4100,
+    "levelTarget": {}
+  },
+  "difficulty": 1,
+  "possibleSymbols": ["firecracker", "redPocket", "lantern", "zodiac"],
+  "mechanicHint": "Move the opening Lightning into the middle column. Clear above the same meadow plot on a second move to bloom it.",
+  "meadow": [
+    [0, 0, 0, 0, 0],
+    [0, 0, 0, 0, 0],
+    [0, 0, 2, 0, 0],
+    [0, 0, 0, 0, 0],
+    [0, 0, 0, 0, 0]
+  ]
+}

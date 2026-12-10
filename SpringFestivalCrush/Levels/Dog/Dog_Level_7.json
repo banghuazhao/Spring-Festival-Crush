@@ -1,0 +1,36 @@
+{
+  "tiles": [
+    [0, 1, 1, 1, 1, 1, 0],
+    [1, 1, 1, 1, 1, 1, 1],
+    [1, 1, 0, 1, 0, 1, 1],
+    [1, 1, 1, 5, 1, 1, 1],
+    [1, 1, 1, 1, 5, 1, 1],
+    [0, 1, 1, 1, 1, 1, 1],
+    [0, 1, 1, 1, 1, 1, 0]
+  ],
+  "moves": 16,
+  "levelGoal": {
+    "firstStarScore": 1200,
+    "secondStarScore": 5250,
+    "thirdStarScore": 6050,
+    "levelTarget": {}
+  },
+  "difficulty": 3,
+  "possibleSymbols": ["firecracker", "redPocket", "dumpling", "lantern", "zodiac"],
+  "mechanicHint": "Thaw the ice by the garden openings and recover three fortune pouches.",
+  "fortunePaths": [
+    [{"column": 1, "row": 1}, {"column": 2, "row": 1}, {"column": 3, "row": 1}],
+    [{"column": 5, "row": 1}, {"column": 5, "row": 2}, {"column": 5, "row": 3}],
+    [{"column": 2, "row": 5}, {"column": 3, "row": 5}, {"column": 4, "row": 5}]
+  ],
+  "ice": [
+    [0, 0, 0, 0, 0, 0, 0],
+    [0, 0, 0, 0, 0, 0, 0],
+    [0, 1, 0, 0, 0, 1, 0],
+    [0, 0, 0, 0, 0, 0, 0],
+    [0, 0, 0, 0, 0, 0, 1],
+    [0, 0, 0, 0, 0, 0, 0],
+    [0, 0, 0, 0, 0, 0, 0]
+  ],
+  "snow": true
+}

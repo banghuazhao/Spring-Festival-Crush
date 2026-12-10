@@ -160,6 +160,68 @@ final class PremiumAndCollectionTests: XCTestCase {
         XCTAssertNotNil(ZodiacCollection.story(for: .horse))
     }
 
+    func testGoatChapterIsPlayableWithItsOwnArtAndLessons() throws {
+        let goat = try XCTUnwrap(Zodiac.all.first { $0.zodiacType == .goat })
+        XCTAssertTrue(goat.isAvailable)
+        XCTAssertEqual(goat.numLevels, 20)
+        XCTAssertNotNil(UIImage(named: try XCTUnwrap(goat.tileAssetName)))
+        XCTAssertNotNil(UIImage(named: goat.gameBackground))
+        XCTAssertEqual(ZodiacCollection.guardianLevel(for: .goat), 15)
+        XCTAssertEqual(RuleCurriculum.shared.introductions[.meadow], LevelRef(zodiac: .goat, number: 1))
+        XCTAssertEqual(RuleCurriculum.shared.introductions[.goatGuardian], LevelRef(zodiac: .goat, number: 15))
+        XCTAssertNotNil(ZodiacCollection.story(for: .goat))
+    }
+
+    func testMonkeyChapterIsPlayableWithItsOwnArtAndLessons() throws {
+        let monkey = try XCTUnwrap(Zodiac.all.first { $0.zodiacType == .monkey })
+        XCTAssertTrue(monkey.isAvailable)
+        XCTAssertEqual(monkey.numLevels, 20)
+        XCTAssertNotNil(UIImage(named: try XCTUnwrap(monkey.tileAssetName)))
+        XCTAssertNotNil(UIImage(named: monkey.gameBackground))
+        XCTAssertEqual(ZodiacCollection.guardianLevel(for: .monkey), 15)
+        XCTAssertEqual(RuleCurriculum.shared.introductions[.peachBaskets], LevelRef(zodiac: .monkey, number: 1))
+        XCTAssertEqual(RuleCurriculum.shared.introductions[.monkeyGuardian], LevelRef(zodiac: .monkey, number: 15))
+        XCTAssertNotNil(ZodiacCollection.story(for: .monkey))
+    }
+
+    func testRoosterChapterIsPlayableWithItsOwnArtAndLessons() throws {
+        let rooster = try XCTUnwrap(Zodiac.all.first { $0.zodiacType == .rooster })
+        XCTAssertTrue(rooster.isAvailable)
+        XCTAssertEqual(rooster.numLevels, 20)
+        XCTAssertNotNil(UIImage(named: try XCTUnwrap(rooster.tileAssetName)))
+        XCTAssertNotNil(UIImage(named: rooster.gameBackground))
+        XCTAssertEqual(ZodiacCollection.guardianLevel(for: .rooster), 15)
+        XCTAssertEqual(RuleCurriculum.shared.introductions[.morningBells], LevelRef(zodiac: .rooster, number: 1))
+        XCTAssertEqual(RuleCurriculum.shared.introductions[.roosterGuardian], LevelRef(zodiac: .rooster, number: 15))
+        XCTAssertNotNil(ZodiacCollection.story(for: .rooster))
+    }
+
+    func testDogChapterIsPlayableWithItsOwnArtAndLessons() throws {
+        let dog = try XCTUnwrap(Zodiac.all.first { $0.zodiacType == .dog })
+        XCTAssertTrue(dog.isAvailable)
+        XCTAssertEqual(dog.numLevels, 20)
+        XCTAssertNotNil(UIImage(named: try XCTUnwrap(dog.tileAssetName)))
+        XCTAssertNotNil(UIImage(named: dog.gameBackground))
+        XCTAssertEqual(ZodiacCollection.guardianLevel(for: .dog), 15)
+        XCTAssertEqual(RuleCurriculum.shared.introductions[.fortunePaths], LevelRef(zodiac: .dog, number: 1))
+        XCTAssertEqual(RuleCurriculum.shared.introductions[.dogGuardian], LevelRef(zodiac: .dog, number: 15))
+        XCTAssertNotNil(ZodiacCollection.story(for: .dog))
+    }
+
+    func testPigChapterCompletesTheZodiacCampaign() throws {
+        let pig = try XCTUnwrap(Zodiac.all.last)
+        XCTAssertEqual(pig.zodiacType, .pig)
+        XCTAssertTrue(Zodiac.all.allSatisfy(\.isAvailable))
+        XCTAssertEqual(Zodiac.all.reduce(0) { $0 + $1.numLevels }, 240)
+        XCTAssertEqual(pig.numLevels, 20)
+        XCTAssertNotNil(UIImage(named: try XCTUnwrap(pig.tileAssetName)))
+        XCTAssertNotNil(UIImage(named: pig.gameBackground))
+        XCTAssertEqual(ZodiacCollection.guardianLevel(for: .pig), 15)
+        XCTAssertEqual(RuleCurriculum.shared.introductions[.fortuneBowls], LevelRef(zodiac: .pig, number: 1))
+        XCTAssertEqual(RuleCurriculum.shared.introductions[.pigGuardian], LevelRef(zodiac: .pig, number: 15))
+        XCTAssertNotNil(ZodiacCollection.story(for: .pig))
+    }
+
     func testJadeSnakeSlithersAVineThenGrowsAnother() throws {
         let level = try XCTUnwrap(Level(filename: "Snake_Level_15"))
         let pieces = level.shuffle()
@@ -200,7 +262,8 @@ final class PremiumAndCollectionTests: XCTestCase {
     func testEveryPlayableChapterHasAStoryInEveryLanguage() throws {
         let stories = Zodiac.all.filter(\.isAvailable).map { ZodiacCollection.story(for: $0.zodiacType) }
         XCTAssertEqual(stories.compactMap { $0 }.count, Zodiac.all.filter(\.isAvailable).count)
-        let keys = ["Go Premium", "Restore Purchase", "ZODIAC COLLECTION", "🐲 Cloud Dragon",
+        let keys = ["Go Premium", "Restore Purchase", "ZODIAC COLLECTION", "🐲 Cloud Dragon", "🐑 Cloud Goat", "🐵 Peachwood Monkey",
+                    "🐔 Golden Rooster", "🐶 Gatekeeper Dog", "🐷 Fortune Pig",
                     "Match Dragon tiles or activate power-ups to damage the Dragon."]
         for language in ["zh-Hans", "zh-Hant"] {
             let path = try XCTUnwrap(Bundle.main.path(forResource: "Localizable", ofType: "strings",

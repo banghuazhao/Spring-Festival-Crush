@@ -26,6 +26,11 @@ enum GameRule: String, CaseIterable, Identifiable {
     case chocolate
     case giftDelivery
     case stationDelivery
+    case meadow
+    case peachBaskets
+    case morningBells
+    case fortunePaths
+    case fortuneBowls
     case ratGuardian
     case oxGuardian
     case tigerGuardian
@@ -33,6 +38,11 @@ enum GameRule: String, CaseIterable, Identifiable {
     case dragonGuardian
     case snakeGuardian
     case horseGuardian
+    case goatGuardian
+    case monkeyGuardian
+    case roosterGuardian
+    case dogGuardian
+    case pigGuardian
 
     var id: String { rawValue }
 
@@ -55,7 +65,12 @@ enum GameRule: String, CaseIterable, Identifiable {
         case .chocolate: String(localized: "Chocolate")
         case .giftDelivery: String(localized: "Gift Delivery")
         case .stationDelivery: String(localized: "Station Delivery")
-        case .ratGuardian, .oxGuardian, .tigerGuardian, .rabbitGuardian, .dragonGuardian, .snakeGuardian, .horseGuardian: guardian!.title
+        case .meadow: String(localized: "Meadow Flowers")
+        case .peachBaskets: String(localized: "Peach Baskets")
+        case .morningBells: String(localized: "Morning Bells")
+        case .fortunePaths: String(localized: "Fortune Paths")
+        case .fortuneBowls: String(localized: "Fortune Bowls")
+        case .ratGuardian, .oxGuardian, .tigerGuardian, .rabbitGuardian, .dragonGuardian, .snakeGuardian, .horseGuardian, .goatGuardian, .monkeyGuardian, .roosterGuardian, .dogGuardian, .pigGuardian: guardian!.title
         }
     }
 
@@ -79,7 +94,12 @@ enum GameRule: String, CaseIterable, Identifiable {
         case .chocolate: String(localized: "Match beside chocolate to clear it. Any chocolate left can spread to one neighboring unprotected tile after each move.")
         case .giftDelivery: String(localized: "Clear tiles beneath gifts to help them reach a marked exit on the board's bottom row. A higher ledge is not an exit. Blasts and the Hammer can also collect gifts directly.")
         case .stationDelivery: String(localized: "Guide each marked gift to the bottom station with the same symbol. Blasts clear the route and leave the gift on the board.")
-        case .ratGuardian, .oxGuardian, .tigerGuardian, .rabbitGuardian, .dragonGuardian, .snakeGuardian, .horseGuardian: guardian!.instructions
+        case .meadow: String(localized: "Clear the tile on a marked meadow plot to lower its counter. A plot advances once per move, even during a cascade. When its counter reaches zero, a flower blooms.")
+        case .peachBaskets: String(localized: "Peaches fall straight down when you clear the tiles below them. Baskets can sit above the bottom row. Power-ups clear the route and leave the peach on the board.")
+        case .morningBells: String(localized: "Clear a tile directly beside a bell to charge it. After the first charge on a two-hit bell, clear beside it again within your next 3 moves to ring it.")
+        case .fortunePaths: String(localized: "Clear the tile on the glowing seal, then follow the path in order. A blast can connect several consecutive seals at once. Finish the path to collect its fortune pouch.")
+        case .fortuneBowls: String(localized: "Clear the ingredients shown in the active bowl in any order. Fill every ingredient slot to serve that bowl and bring out the next recipe.")
+        case .ratGuardian, .oxGuardian, .tigerGuardian, .rabbitGuardian, .dragonGuardian, .snakeGuardian, .horseGuardian, .goatGuardian, .monkeyGuardian, .roosterGuardian, .dogGuardian, .pigGuardian: guardian!.instructions
         }
     }
 
@@ -92,6 +112,11 @@ enum GameRule: String, CaseIterable, Identifiable {
         case .dragonGuardian: .dragon
         case .snakeGuardian: .snake
         case .horseGuardian: .horse
+        case .goatGuardian: .goat
+        case .monkeyGuardian: .monkey
+        case .roosterGuardian: .rooster
+        case .dogGuardian: .dog
+        case .pigGuardian: .pig
         default: nil
         }
     }
@@ -118,9 +143,15 @@ enum GameRule: String, CaseIterable, Identifiable {
             return [target.lightningCombos, target.fiveCombos, target.enhancedCombos].contains { ($0 ?? 0) > 0 }
         case .giftDelivery:
             let gifts = data.tiles.joined().filter { $0 == Tile.TileType.ingredient.rawValue }.count
-            return gifts > (data.stationGifts?.count ?? 0) || (data.levelGoal.levelTarget.ingredient ?? 0) > 0
+            let taggedIngredients = (data.stationGifts?.count ?? 0) + (data.peaches?.count ?? 0)
+            return gifts > taggedIngredients || (data.levelGoal.levelTarget.ingredient ?? 0) > 0
         case .stationDelivery: return data.stationGifts?.isEmpty == false
-        case .ratGuardian, .oxGuardian, .tigerGuardian, .rabbitGuardian, .dragonGuardian, .snakeGuardian, .horseGuardian: return data.boss?.kind == guardian
+        case .meadow: return any(data.meadow)
+        case .peachBaskets: return data.peaches?.isEmpty == false
+        case .morningBells: return any(data.morningBells)
+        case .fortunePaths: return data.fortunePaths?.isEmpty == false
+        case .fortuneBowls: return data.fortuneBowls?.isEmpty == false
+        case .ratGuardian, .oxGuardian, .tigerGuardian, .rabbitGuardian, .dragonGuardian, .snakeGuardian, .horseGuardian, .goatGuardian, .monkeyGuardian, .roosterGuardian, .dogGuardian, .pigGuardian: return data.boss?.kind == guardian
         case .goals, .swapMatch, .combos, .cascade: return false
         }
     }

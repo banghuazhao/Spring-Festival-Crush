@@ -1,0 +1,22 @@
+{
+  "tiles": [
+    [0, 1, 1, 1, 1],
+    [1, 1, 1, 1, 1],
+    [5, 1, 1, 1, 1],
+    [1, 1, 1, 1, 1],
+    [1, 1, 1, 1, 0]
+  ],
+  "moves": 7,
+  "levelGoal": {
+    "firstStarScore": 850,
+    "secondStarScore": 2250,
+    "thirdStarScore": 2600,
+    "levelTarget": {}
+  },
+  "difficulty": 1,
+  "possibleSymbols": ["firecracker", "redPocket", "lantern", "zodiac"],
+  "mechanicHint": "Slide Lightning right. The same blast can clear both seals from the highlighted end.",
+  "fortunePaths": [
+    [{"column": 2, "row": 2}, {"column": 3, "row": 2}]
+  ]
+}

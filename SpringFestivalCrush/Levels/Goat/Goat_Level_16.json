@@ -1,0 +1,26 @@
+{
+  "tiles": [
+    [1, 1, 5, 1, 1],
+    [1, 1, 1, 1, 1],
+    [1, 1, 1, 1, 1],
+    [1, 1, 1, 1, 1],
+    [1, 5, 1, 1, 1]
+  ],
+  "moves": 10,
+  "levelGoal": {
+    "firstStarScore": 1300,
+    "secondStarScore": 4200,
+    "thirdStarScore": 4800,
+    "levelTarget": {}
+  },
+  "difficulty": 5,
+  "possibleSymbols": ["firecracker", "redPocket", "lantern", "zodiac"],
+  "mechanicHint": "Work two nearby columns on this compact board. The lower left plot needs three clears.",
+  "meadow": [
+    [0, 0, 0, 0, 0],
+    [0, 2, 0, 0, 0],
+    [0, 0, 0, 2, 0],
+    [0, 3, 0, 1, 0],
+    [0, 0, 0, 0, 0]
+  ]
+}

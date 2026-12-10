@@ -65,6 +65,12 @@ struct LevelBriefingView: View {
 
             scoutingAndObjectives
                 .padding(AppTheme.Space.md)
+
+            if !level.fortuneBowls.isEmpty {
+                Divider().overlay(AppTheme.hairline)
+                fortuneBowlRecipes
+                    .padding(AppTheme.Space.md)
+            }
         }
         .background(AppTheme.paper, in: frame)
         .clipShape(frame)
@@ -98,7 +104,7 @@ struct LevelBriefingView: View {
         if let boss = level.boss {
             let kind = boss.configuration.kind
             HStack(spacing: 6) {
-                Text(verbatim: kind.avatar)
+                kind.portrait(size: 22)
                 Text(kind.title.replacingOccurrences(of: kind.avatar, with: "")
                     .trimmingCharacters(in: .whitespaces))
                     .fixedSize(horizontal: false, vertical: true)
@@ -187,7 +193,7 @@ struct LevelBriefingView: View {
 
             if let boss = level.boss {
                 goalRow(count: boss.configuration.health, label: Text("Boss health")) {
-                    Text(verbatim: boss.configuration.kind.avatar).font(.title3)
+                    boss.configuration.kind.portrait(size: goalMedallionSize * 2 / 3)
                 }
             }
             ForEach(targets) { target in
@@ -196,6 +202,26 @@ struct LevelBriefingView: View {
                 }
             }
         }
+    }
+
+    private var fortuneBowlRecipes: some View {
+        VStack(alignment: .leading, spacing: AppTheme.Space.sm) {
+            GameSectionLabel("Fortune Bowls")
+                .accessibilityAddTraits(.isHeader)
+            ForEach(level.fortuneBowls.indices, id: \.self) { index in
+                FortuneBowlRecipeRow(bowl: FortuneBowlStatus(
+                    number: index + 1,
+                    total: level.fortuneBowls.count,
+                    ingredients: level.fortuneBowls[index].ingredients,
+                    zodiac: zodiac.zodiacType
+                ))
+                .padding(AppTheme.Space.sm)
+                .background(AppTheme.cream, in: .rect(cornerRadius: AppTheme.Radius.sm))
+            }
+        }
+        .foregroundStyle(AppTheme.ink)
+        .accessibilityElement(children: .contain)
+        .accessibilityIdentifier("fortune-bowl-recipes")
     }
 
     private func goalRow<Art: View>(count: Int, label: Text, @ViewBuilder art: () -> Art) -> some View {
@@ -298,7 +324,7 @@ struct LevelBriefingView: View {
     private var legend: some View {
         if let boss = level.boss {
             HelpTipRow(Text(boss.configuration.kind.instructions)) {
-                Text(verbatim: boss.configuration.kind.avatar).font(.system(size: 20))
+                boss.configuration.kind.portrait(size: 24)
             }
         } else {
             HelpTipRow(Text("CHALLENGE \(level.difficulty) / 5"), systemImage: "flame.fill", tint: theme.accent)
@@ -337,8 +363,13 @@ struct LevelBriefingView: View {
         case "zodiac": String(localized: "\(zodiac.zodiacType.localizedName) tiles")
         case "lock": String(localized: "locks")
         case "jelly": String(localized: "moon blossoms")
+        case "meadow": String(localized: "meadow flowers")
+        case "morningBells": String(localized: "morning bells")
+        case "fortunePaths": String(localized: "fortune paths")
+        case "fortuneBowls": String(localized: "fortune bowls")
         case "ingredient": String(localized: "gifts to deliver")
         case "stationDelivery": String(localized: "gifts for matching stations")
+        case "peachDelivery": String(localized: "peaches to deliver")
         case "lightningCombos": String(localized: "Lightning activations")
         case "fiveCombos": String(localized: "Lucky Five activations")
         case "enhancedCombos": String(localized: "Blast Tile activations")

@@ -1,0 +1,33 @@
+{
+  "tiles": [
+    [0, 1, 1, 1, 1, 1, 1, 1, 0],
+    [1, 1, 1, 1, 1, 1, 1, 1, 1],
+    [1, 1, 5, 1, 1, 1, 5, 1, 1],
+    [1, 1, 1, 6, 1, 6, 1, 1, 1],
+    [1, 1, 1, 1, 5, 1, 1, 1, 1],
+    [1, 1, 1, 1, 6, 1, 1, 1, 1],
+    [0, 1, 1, 1, 1, 1, 1, 1, 0]
+  ],
+  "moves": 15,
+  "levelGoal": {
+    "firstStarScore": 1500,
+    "secondStarScore": 14600,
+    "thirdStarScore": 15200,
+    "levelTarget": {
+      "lightningCombos": 3,
+      "enhancedCombos": 2
+    }
+  },
+  "difficulty": 5,
+  "possibleSymbols": ["firecracker", "redPocket", "dumpling", "lantern", "zodiac"],
+  "mechanicHint": "Activate Lightning and Enhanced tiles to keep four bells ringing.",
+  "morningBells": [
+    [0, 0, 0, 0, 0, 0, 0, 0, 0],
+    [0, 0, 2, 0, 0, 0, 2, 0, 0],
+    [0, 0, 0, 0, 0, 0, 0, 0, 0],
+    [0, 0, 0, 0, 0, 0, 0, 0, 0],
+    [0, 0, 0, 0, 0, 0, 0, 0, 0],
+    [0, 0, 2, 0, 0, 0, 2, 0, 0],
+    [0, 0, 0, 0, 0, 0, 0, 0, 0]
+  ]
+}

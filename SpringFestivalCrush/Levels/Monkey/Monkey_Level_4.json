@@ -1,0 +1,30 @@
+{
+  "tiles": [
+    [0, 0, 1, 1, 1, 0, 0],
+    [0, 1, 9, 1, 1, 1, 0],
+    [1, 1, 1, 1, 9, 1, 1],
+    [1, 2, 1, 5, 1, 1, 1],
+    [1, 1, 1, 1, 1, 5, 1],
+    [0, 1, 1, 1, 1, 1, 0]
+  ],
+  "moves": 14,
+  "levelGoal": {
+    "firstStarScore": 1200,
+    "secondStarScore": 5200,
+    "thirdStarScore": 5500,
+    "levelTarget": {
+      "lock": 1
+    }
+  },
+  "difficulty": 2,
+  "possibleSymbols": ["firecracker", "redPocket", "dumpling", "lantern", "zodiac"],
+  "mechanicHint": "Break the lock beside the left route as you clear space under the peaches.",
+  "peachBaskets": [
+    {"column": 2, "row": 4},
+    {"column": 4, "row": 5}
+  ],
+  "peaches": [
+    {"column": 2, "row": 1},
+    {"column": 4, "row": 2}
+  ]
+}

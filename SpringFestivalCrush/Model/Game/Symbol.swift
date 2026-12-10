@@ -25,6 +25,8 @@ enum SymbolType: String {
     case lanternEnhanced
     case zodiacEnhanced
 
+    static let normalMatchableTypes: [Self] = [.firecracker, .redPocket, .dumpling, .bowl, .lantern, .zodiac]
+
     var spriteName: String {
         switch self {
         case .unknown: "unknown"
@@ -70,8 +72,7 @@ enum SymbolType: String {
     }
 
     var isNormalMatchable: Bool {
-        [.firecracker, .redPocket, .dumpling,
-         .bowl, .lantern, .zodiac].contains(self)
+        Self.normalMatchableTypes.contains(self)
     }
 
     var enhancedType: Self {
@@ -122,7 +123,7 @@ enum SymbolType: String {
         if let possibleSymbols {
             candidateSymbolTypes = possibleSymbols.compactMap { SymbolType(rawValue: $0) }
         } else {
-            candidateSymbolTypes = [.firecracker, .redPocket, .dumpling, .bowl, .lantern, .zodiac]
+            candidateSymbolTypes = normalMatchableTypes
         }
         return candidateSymbolTypes.randomElement() ?? .zodiac
     }
@@ -155,6 +156,8 @@ class Symbol: CustomStringConvertible, Hashable {
     var row: Int
     var type: SymbolType
     let deliveryStation: DeliveryStationKind?
+    let isPeach: Bool
+    var mustReachDestination: Bool { isPeach || deliveryStation != nil }
     var sprite: SKSpriteNode?
     // Conversion changes the power, but collecting it still credits its original color.
     var convertedFromType: SymbolType?
@@ -168,17 +171,20 @@ class Symbol: CustomStringConvertible, Hashable {
     // A cracked tile survives the current move, including overlapping blasts and cascades.
     var armorHitThisTurn = false
 
-    init(column: Int, row: Int, symbolType: SymbolType, deliveryStation: DeliveryStationKind? = nil) {
+    init(column: Int, row: Int, symbolType: SymbolType, deliveryStation: DeliveryStationKind? = nil, isPeach: Bool = false) {
         self.column = column
         self.row = row
         type = symbolType
         self.deliveryStation = deliveryStation
+        self.isPeach = isPeach
     }
 
     @MainActor
     func createSpriteNode(zodiac: Zodiac) -> SKSpriteNode {
-        SKSpriteNode(texture: TileArtwork.texture(for: type, zodiac: zodiac))
+        SKSpriteNode(texture: TileArtwork.texture(for: type, zodiac: zodiac, isPeach: isPeach))
     }
+
+    var isSwappable: Bool { isMovable() && !isPeach }
 
     func isMovable() -> Bool {
         switch type {

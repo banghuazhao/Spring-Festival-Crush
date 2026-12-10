@@ -1,0 +1,24 @@
+{
+  "tiles": [
+    [1, 1, 0, 1, 1],
+    [5, 1, 1, 1, 1],
+    [1, 6, 1, 6, 1],
+    [1, 1, 1, 5, 1],
+    [0, 1, 1, 1, 0]
+  ],
+  "moves": 9,
+  "levelGoal": {
+    "firstStarScore": 1500,
+    "secondStarScore": 6550,
+    "thirdStarScore": 7200,
+    "levelTarget": {}
+  },
+  "difficulty": 5,
+  "possibleSymbols": ["firecracker", "redPocket", "lantern", "zodiac"],
+  "mechanicHint": "Fill three small bowls in order on a compact board.",
+  "fortuneBowls": [
+    [{"symbol": "firecracker", "count": 3}, {"symbol": "lantern", "count": 3}],
+    [{"symbol": "redPocket", "count": 3}, {"symbol": "zodiac", "count": 3}],
+    [{"symbol": "firecracker", "count": 4}, {"symbol": "redPocket", "count": 4}]
+  ]
+}

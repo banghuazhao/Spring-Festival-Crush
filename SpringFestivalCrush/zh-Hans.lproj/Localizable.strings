@@ -709,3 +709,127 @@
 "Ride onward, courier!" = "快递使者，继续前进吧！";
 "You stopped the charge!" = "你阻止了冲锋！";
 "The Sunrise Horse carried the festival gifts across the meadows. Its golden trail now guides every traveler to the next station." = "日晖骏马驮着新春礼物穿过草原。如今，它留下的金色足迹指引旅人前往下一座驿站。";
+
+/* Peach Blossom Hills */
+"Meadow Flowers" = "祥云花朵";
+"meadow flowers" = "祥云花朵";
+"Clear the tile on a marked meadow plot to lower its counter. A plot advances once per move, even during a cascade. When its counter reaches zero, a flower blooms." = "消除标记草地上的方块，剩余次数就会减少。每步只能让同一格成长一次，连锁也不例外。次数归零后，花朵就会盛开。";
+"🐑 Cloud Goat" = "🐑 祥云羊";
+"Each meadow flower deals 6 damage. Bloom a flower in the marked row to break the cloud shield. Clear Goat tiles for 1 damage each while the shield is down. Every 3 moves the shield moves to an unfinished row." = "每朵草地花造成 6 点伤害。在标记行内开花即可解除云盾。云盾解除后，每消除一个羊方块造成 1 点伤害。每 3 步，云盾会移到仍有未开花草地的一行。";
+"Bloom a flower in the marked row · shield shifts in %lld moves" = "让标记行开花 · 云盾将在 %lld 步后移动";
+"Clear Goat tiles · shield returns in %lld moves" = "消除羊方块 · 云盾将在 %lld 步后恢复";
+"Shield down · clear Goat tiles" = "云盾已解除 · 消除羊方块";
+"Meadow clears remaining: %lld" = "草地还需消除 %lld 次";
+"Meadow plots: %lld." = "草地共有 %lld 格。";
+"Cloud shield plot" = "云盾覆盖的草地";
+"Cloud shield row %lld." = "云盾覆盖第 %lld 行。";
+"Bloom a flower in the highlighted row to open the cloud shield, then clear Goat tiles." = "先让高亮行中的一格草地开花来解除云盾，再消除羊方块。";
+"Clear Goat tiles to damage the Cloud Goat." = "消除羊方块可对祥云羊造成伤害。";
+"Clear tiles on marked meadow plots on separate moves to make them bloom." = "分几步消除标记草地上的方块，让草地开花。";
+"The clouds are drifting…" = "云朵在飘动……";
+"Cloud shield rising!" = "云盾升起了！";
+"A flower through the clouds!" = "有朵花穿过了云层！";
+"The hills are yours to explore." = "尽情探索这片山丘吧。";
+"You opened the cloud shield!" = "你解除了云盾！";
+"The Cloud Goat tucked the meadow under a blanket of mist. When the first flowers opened, it lifted the clouds so the whole hillside could bloom." = "祥云羊为草地盖上了一层薄雾。第一批花朵绽放时，它拨开云雾，让整片山坡都开满了花。";
+
+/* Peachwood Village */
+"Peach Baskets" = "桃篮";
+"Peaches fall straight down when you clear the tiles below them. Baskets can sit above the bottom row. Power-ups clear the route and leave the peach on the board." = "消除桃子下方的方块，桃子便会沿原列直落。桃篮也可以放在棋盘中间。特效能清开落下的路线，桃子会留在棋盘上。";
+"🐵 Peachwood Monkey" = "🐵 桃木灵猴";
+"The Peachwood Monkey hid its best peaches among the village baskets. When you saw through its trick, it shared the harvest with the whole festival." = "桃木灵猴把最甜的桃子藏进村里的桃篮。你识破它的小把戏后，它把收成分给了过节的乡亲。";
+"Peach" = "桃子";
+"Peach basket" = "桃篮";
+"Marked peach basket" = "标记桃篮";
+"Revealed peach basket" = "已揭示的桃篮";
+"Peaches: %lld. Peach baskets: %lld." = "桃子 %lld 个。桃篮 %lld 个。";
+"peaches to deliver" = "待收集的桃子";
+"Marked basket: row %lld, column %lld." = "标记桃篮在第 %lld 行、第 %lld 列。";
+"All peach baskets are revealed." = "所有桃篮均已揭示。";
+"Clear beneath peaches to drop them into baskets." = "消除桃子下方的方块，让它们落入桃篮。";
+"Catch peaches in the marked basket or trigger a chain reaction to reveal every basket." = "让桃子落入标记桃篮，或触发连锁来揭示所有桃篮。";
+"Match Monkey tiles to damage the Peachwood Monkey." = "消除猴方块可对桃木灵猴造成伤害。";
+"The baskets are about to switch!" = "桃篮就要换位置了！";
+"Try another basket!" = "换个桃篮试试！";
+"The peach tree is shaking!" = "桃树摇起来了！";
+"Well played, peach picker!" = "干得好，摘桃高手！";
+
+/* Peachwood Monkey encounter */
+"Drop peaches into the marked basket for 12 damage each. The Monkey moves the mark every 3 moves. From the second cascade of a move onward, every basket deals damage. Clear Monkey tiles for 1 damage each." = "每个落入标记桃篮的桃子造成 12 点伤害。灵猴每 3 步更换标记。同一步从第二轮连锁起，所有桃篮都能造成伤害。每消除一个猴方块也会造成 1 点伤害。";
+"Clear Monkey tiles" = "消除猴方块";
+"All baskets deal damage this move" = "这一步所有桃篮都能造成伤害";
+"Marked basket changes in %lld moves" = "标记桃篮将在 %lld 步后切换";
+"Peaches can only fall into a basket." = "桃子需要落入桃篮。";
+
+/* Dawn Pavilion */
+"Morning Bells" = "晨钟";
+"morning bells" = "晨钟";
+"Clear a tile directly beside a bell to charge it. After the first charge on a two-hit bell, clear beside it again within your next 3 moves to ring it." = "消除紧邻晨钟的方块来为它充能。需要两次充能的晨钟在首次充能后，须在接下来 3 步内再次消除相邻方块才能敲响。";
+"🐔 Golden Rooster" = "🐔 金鸡";
+"Clear Rooster tiles for 1 damage and ring bells for 8 each. Swap two power-ups together for 6 damage and stop the next crow. Every 3 moves, a crow freezes up to two tiles in the marked column." = "每消除一个鸡方块造成 1 点伤害，敲响一口晨钟造成 8 点伤害。交换两个特效方块可造成 6 点伤害，并打断下一次啼鸣。金鸡每 3 步啼鸣一次，冰封标记列中最多两个方块。";
+"Marked column freezes in %lld moves" = "标记列将在 %lld 步后冰封";
+"Crow stopped · next call in %lld moves" = "啼鸣已打断 · 下次啼鸣还有 %lld 步";
+"The Golden Rooster once woke the village before the sun. Now it waits for the bells to ring, and the whole pavilion greets the dawn together." = "从前，金鸡总在日出前唤醒村庄。现在它会等晨钟响起，与亭中乡亲一同迎接黎明。";
+"Morning bells: %lld." = "晨钟共有 %lld 口。";
+"Morning bell, adjacent clears remaining: %lld" = "晨钟，还需相邻消除 %lld 次";
+"Ring within %lld moves" = "须在 %lld 步内敲响";
+"Crow target column" = "啼鸣目标列";
+"Crow target column: %lld." = "啼鸣将影响第 %lld 列。";
+"Clear beside a morning bell on separate moves. Once charged, ring it before its timer expires." = "分步消除晨钟旁的方块。晨钟充能后，请在倒计时结束前敲响它。";
+"Swap two power-ups to stop the Golden Rooster’s next crow." = "交换两个特效方块，打断金鸡的下一次啼鸣。";
+"Dawn is breaking!" = "天亮了！";
+"Hear the morning crow!" = "听我报晓！";
+"That shook the pavilion!" = "这一下震动了晨曦亭！";
+"The morning is yours!" = "这片晨光属于你！";
+"You stopped the crow!" = "你打断了啼鸣！";
+
+/* Fortune Courtyard */
+"Fortune Paths" = "福印路径";
+"fortune paths" = "福印路径";
+"Clear the tile on the glowing seal, then follow the path in order. A blast can connect several consecutive seals at once. Finish the path to collect its fortune pouch." = "消除发光福印上的方块，然后按顺序走完路径。一次爆破可以连通多个连续的福印。完成路径即可收集福袋。";
+"🐶 Gatekeeper Dog" = "🐶 守门天犬";
+"Complete a fortune path for 12 damage and open the gate for two more moves. The gate stays open once every path is complete. Clear Dog tiles for 1 damage while the gate is closed and 3 while it is open. The closed gate locks up to two tiles in the marked column every 3 moves." = "每完成一条福印路径造成 12 点伤害，并打开大门，持续接下来的 2 步。完成所有路径后，大门会一直开启。关门时，每消除一个狗方块造成 1 点伤害，开门时造成 3 点伤害。关门时每 3 步会锁住标记列中最多两个方块。";
+"Gate open for %lld more moves" = "大门还将开启 %lld 步";
+"Gate stays open · clear Dog tiles" = "大门持续开启 · 消除狗方块";
+"Marked column locks in %lld moves" = "标记列将在 %lld 步后落锁";
+"The Gatekeeper Dog watched over the courtyard when the fortune paths fell into disrepair. With the paths restored, it opens the gate to every traveler." = "福印路径失修后，守门天犬一直守着庭院。如今路径已经修好，它为每一位旅人敞开大门。";
+"Fortune paths: %lld." = "福印路径共有 %lld 条。";
+"Fortune path %lld, seal %lld of %lld" = "第 %lld 条福印路径，第 %lld 个福印，共 %lld 个";
+"Next seal" = "下一个福印";
+"Seal repaired" = "福印已点亮";
+"Finish the earlier seals first" = "请先点亮前面的福印";
+"Gate lock target column" = "守门落锁目标列";
+"Gate lock target column: %lld." = "第 %lld 列是落锁目标。";
+"Clear the highlighted seal on each fortune path, then follow the arrows." = "消除每条路径高亮福印上的方块，再沿箭头继续。";
+"Clear Dog tiles while the gate is open." = "趁大门开启时消除狗方块。";
+"I guard this gate!" = "这扇门由我守护！";
+"The gate is locked!" = "大门上锁了！";
+"Steady paws!" = "脚步挺稳！";
+"The courtyard is yours!" = "欢迎到庭院来！";
+"You opened the gate!" = "你打开了大门！";
+
+/* Prosperity Springs */
+"Fortune Bowls" = "聚宝盆";
+"fortune bowls" = "聚宝盆";
+"Clear the ingredients shown in the active bowl in any order. Fill every ingredient slot to serve that bowl and bring out the next recipe." = "按任意顺序消除当前聚宝盆所需的年货。填满所有格子后即可上桌，并开始下一份配方。";
+"🐷 Fortune Pig" = "🐷 福猪";
+"Complete a Fortune Bowl for 12 damage. Clear both menu tiles in one move for 10 damage and open the shield. Pig tiles deal 1 damage each while the shield is closed and 3 while it is open. The menu changes every 3 moves." = "每完成一个聚宝盆造成 12 点伤害。同一步内消除菜单上的两种方块可造成 10 点伤害，并解除护盾。护盾生效时，每消除一个猪方块造成 1 点伤害，护盾解除时造成 3 点伤害。菜单每 3 步更换一次。";
+"Clear both menu tiles · next menu in %lld moves" = "消除菜单上的两种方块 · %lld 步后换菜单";
+"Shield open · clear Pig tiles" = "护盾已解除 · 消除猪方块";
+"The Fortune Pig saved a place for each traveler at the spring banquet. With the last bowl served, all twelve guardians gathered to welcome the new year." = "福猪在泉畔的新春宴席为每位旅人留了座。最后一个聚宝盆上桌后，十二位守护者齐聚迎新。";
+"Bowl %lld of %lld" = "第 %lld 盆，共 %lld 盆";
+"%@, %lld remaining" = "%@，还需 %lld 个";
+"Current menu" = "当前菜单";
+"Current menu: %@." = "当前菜单：%@。";
+"Menu shield closed" = "宴席护盾生效";
+"Menu shield open" = "宴席护盾已解除";
+"Next menu in %lld moves" = "%lld 步后更换菜单";
+"Bowl ingredient" = "聚宝盆所需年货";
+"Menu ingredient" = "菜单所需年货";
+"Fill the current Fortune Bowl using the tiles shown before starting the next recipe." = "按图示收集年货，填满当前聚宝盆后再开始下一份配方。";
+"Clear both shown menu tiles in one move to open the Fortune Pig’s shield." = "同一步内消除菜单上显示的两种方块，解除福猪的护盾。";
+"The menu is about to change!" = "菜单马上要换了！";
+"A fresh menu!" = "新菜单上来啦！";
+"That was a feast!" = "好丰盛的一餐！";
+"The banquet is yours!" = "请入席享用吧！";
+"You opened the menu shield!" = "你解除了宴席护盾！";

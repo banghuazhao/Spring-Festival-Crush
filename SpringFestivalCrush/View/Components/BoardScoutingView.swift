@@ -58,6 +58,18 @@ struct BoardScoutingView: View {
         if layout.blossomLayerCount > 0 {
             summary = summary + separator + Text("Moon blossom layers: \(layout.blossomLayerCount).")
         }
+        if layout.meadowCount > 0 {
+            summary = summary + separator + Text("Meadow plots: \(layout.meadowCount).")
+        }
+        if layout.morningBellCount > 0 {
+            summary = summary + separator + Text("Morning bells: \(layout.morningBellCount).")
+        }
+        if layout.fortunePathCount > 0 {
+            summary = summary + separator + Text("Fortune paths: \(layout.fortunePathCount).")
+        }
+        if layout.peachBasketCount > 0 {
+            summary = summary + separator + Text("Peaches: \(layout.peachCount). Peach baskets: \(layout.peachBasketCount).")
+        }
         if layout.chocolateCount > 0 {
             summary = summary + separator + Text("Chocolate tiles: \(layout.chocolateCount).")
         }

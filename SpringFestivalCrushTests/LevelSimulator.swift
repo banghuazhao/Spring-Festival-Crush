@@ -66,12 +66,18 @@ fileprivate struct Game {
             case .random:
                 swap = candidates.randomElement()!
             case .greedy:
-                let stationHint = (level.levelGoal.levelTarget.stationDelivery ?? 0) > 0 ? level.goalAwareHintSwap() : nil
-                swap = stationHint ?? bestSwap(from: candidates)
+                let target = level.levelGoal.levelTarget
+                let activeBoss = level.boss.flatMap { $0.health > 0 ? $0.configuration.kind : nil }
+                let wantsGoalHint = (target.stationDelivery ?? 0) > 0 || (target.meadow ?? 0) > 0
+                    || !level.peachBaskets.isEmpty || (target.morningBells ?? 0) > 0 || (target.fortunePaths ?? 0) > 0
+                    || (target.fortuneBowls ?? 0) > 0
+                    || activeBoss == .goat || activeBoss == .rooster || activeBoss == .dog || activeBoss == .pig
+                let goalHint = wantsGoalHint ? level.goalAwareHintSwap() : nil
+                swap = goalHint ?? bestSwap(from: candidates)
             }
             playMove(swap)
             // beginNextTurn
-            level.finishArmorTurn()
+            level.finishBoardAction(advancesBellTimer: true)
             if level.doesReachLevelTarget() {
                 playFinale()
                 return finish(won: true, stuck: false)
@@ -111,11 +117,18 @@ fileprivate struct Game {
         let allChains = chains.union(level.explodeSpecialSymbols(for: chains))
         _ = level.createSpecialSymbols(for: chains)
         score += allChains.reduce(0) { $0 + $1.score }
-        level.updateLevelTarget(by: allChains)
-        if inProgress { level.boss?.receive(chains: allChains, cascadeDepth: cascadeDepth) }
+        let meadowBlooms = level.updateLevelTarget(by: allChains)
+        let rungBells = level.updateMorningBells(by: allChains)
+        let completedPaths = level.updateFortunePaths(by: allChains)
+        let completedBowls = level.updateFortuneBowls(by: allChains)
+        if inProgress {
+            level.boss?.receive(chains: allChains, cascadeDepth: cascadeDepth, meadowBlooms: meadowBlooms,
+                                rungBells: rungBells.count, completedPaths: completedPaths.count,
+                                completedBowls: completedBowls)
+        }
         _ = level.fillHoles()
         while true {
-            let delivered = level.collectIngredientsAtBottom()
+            let delivered = level.collectDeliveries()
             guard !delivered.isEmpty else { break }
             score += 50 * delivered.count
             _ = level.fillHoles()
@@ -157,7 +170,9 @@ fileprivate struct Game {
         let target = level.levelGoal.levelTarget
         return ["firecracker": target.firecracker, "redPocket": target.redPocket, "dumpling": target.dumpling,
                 "bowl": target.bowl, "lantern": target.lantern, "zodiac": target.zodiac, "lock": target.lock,
-                "blossom": target.jelly, "ingredient": target.ingredient, "stationDelivery": target.stationDelivery,
+                "blossom": target.jelly, "meadow": target.meadow, "morningBells": target.morningBells,
+                "fortunePaths": target.fortunePaths, "fortuneBowls": target.fortuneBowls,
+                "ingredient": target.ingredient, "stationDelivery": target.stationDelivery, "peachDelivery": target.peachDelivery,
                 "lightningCombos": target.lightningCombos,
                 "fiveCombos": target.fiveCombos, "enhancedCombos": target.enhancedCombos]
     }

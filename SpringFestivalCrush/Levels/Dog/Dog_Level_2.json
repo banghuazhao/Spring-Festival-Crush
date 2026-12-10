@@ -1,0 +1,23 @@
+{
+  "tiles": [
+    [0, 1, 1, 1, 1, 0],
+    [5, 1, 1, 1, 1, 1],
+    [1, 1, 1, 1, 1, 1],
+    [1, 1, 1, 1, 1, 5],
+    [1, 1, 1, 1, 1, 1],
+    [0, 0, 1, 1, 1, 0]
+  ],
+  "moves": 10,
+  "levelGoal": {
+    "firstStarScore": 850,
+    "secondStarScore": 3100,
+    "thirdStarScore": 4400,
+    "levelTarget": {}
+  },
+  "difficulty": 1,
+  "possibleSymbols": ["firecracker", "redPocket", "lantern", "zodiac"],
+  "mechanicHint": "Follow the highlighted seal around the corner. Clearing farther ahead leaves that seal waiting.",
+  "fortunePaths": [
+    [{"column": 2, "row": 1}, {"column": 2, "row": 2}, {"column": 3, "row": 2}, {"column": 4, "row": 2}]
+  ]
+}

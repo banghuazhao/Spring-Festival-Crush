@@ -1,0 +1,25 @@
+{
+  "tiles": [
+    [0, 1, 0, 0, 0, 1, 0],
+    [1, 1, 1, 1, 1, 1, 1],
+    [1, 5, 1, 1, 1, 1, 1],
+    [1, 1, 1, 6, 1, 1, 1],
+    [1, 1, 1, 1, 1, 5, 1],
+    [0, 1, 6, 1, 1, 1, 0],
+    [0, 0, 1, 1, 1, 0, 0]
+  ],
+  "moves": 11,
+  "levelGoal": {
+    "firstStarScore": 850,
+    "secondStarScore": 5300,
+    "thirdStarScore": 6450,
+    "levelTarget": {}
+  },
+  "difficulty": 2,
+  "possibleSymbols": ["firecracker", "redPocket", "dumpling", "lantern", "zodiac"],
+  "mechanicHint": "Read all three ingredients before choosing where to clear.",
+  "fortuneBowls": [
+    [{"symbol": "dumpling", "count": 4}, {"symbol": "lantern", "count": 4}],
+    [{"symbol": "firecracker", "count": 4}, {"symbol": "redPocket", "count": 4}, {"symbol": "zodiac", "count": 3}]
+  ]
+}

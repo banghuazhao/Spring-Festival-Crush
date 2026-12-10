@@ -1,0 +1,24 @@
+{
+  "tiles": [
+    [0, 0, 1, 1, 0, 0],
+    [0, 1, 1, 1, 1, 0],
+    [5, 1, 1, 6, 1, 1],
+    [1, 1, 1, 1, 1, 5],
+    [1, 1, 1, 1, 1, 1],
+    [0, 1, 1, 1, 1, 0]
+  ],
+  "moves": 9,
+  "levelGoal": {
+    "firstStarScore": 500,
+    "secondStarScore": 3400,
+    "thirdStarScore": 4300,
+    "levelTarget": {}
+  },
+  "difficulty": 1,
+  "possibleSymbols": ["firecracker", "redPocket", "lantern", "zodiac"],
+  "mechanicHint": "Finish both ingredients in the first bowl to reveal the next recipe.",
+  "fortuneBowls": [
+    [{"symbol": "firecracker", "count": 3}, {"symbol": "redPocket", "count": 2}],
+    [{"symbol": "lantern", "count": 3}, {"symbol": "zodiac", "count": 2}]
+  ]
+}

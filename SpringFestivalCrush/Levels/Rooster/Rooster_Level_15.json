@@ -1,0 +1,36 @@
+{
+  "tiles": [
+    [0, 1, 1, 1, 1, 1, 1, 1, 0],
+    [1, 1, 1, 1, 1, 1, 1, 1, 1],
+    [1, 1, 1, 1, 1, 1, 1, 1, 1],
+    [1, 1, 1, 5, 5, 1, 1, 1, 1],
+    [1, 1, 1, 1, 1, 1, 5, 1, 1],
+    [1, 1, 1, 1, 1, 6, 1, 1, 1],
+    [1, 1, 5, 1, 1, 1, 1, 1, 1],
+    [0, 1, 1, 1, 1, 1, 1, 1, 0]
+  ],
+  "moves": 20,
+  "levelGoal": {
+    "firstStarScore": 1500,
+    "secondStarScore": 18200,
+    "thirdStarScore": 20100,
+    "levelTarget": {}
+  },
+  "difficulty": 5,
+  "possibleSymbols": ["firecracker", "redPocket", "dumpling", "lantern", "zodiac"],
+  "mechanicHint": "Ring bells for extra damage and pair power-ups before the Rooster crows.",
+  "morningBells": [
+    [0, 0, 0, 0, 0, 0, 0, 0, 0],
+    [0, 0, 0, 0, 0, 0, 0, 0, 0],
+    [0, 0, 1, 0, 0, 0, 2, 0, 0],
+    [0, 0, 0, 0, 0, 0, 0, 0, 0],
+    [0, 0, 0, 0, 0, 0, 0, 0, 0],
+    [0, 0, 2, 0, 0, 0, 2, 0, 0],
+    [0, 0, 0, 0, 0, 0, 0, 0, 0],
+    [0, 0, 0, 0, 0, 0, 0, 0, 0]
+  ],
+  "boss": {
+    "kind": "rooster",
+    "health": 66
+  }
+}

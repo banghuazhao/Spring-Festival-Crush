@@ -29,7 +29,7 @@ final class ProgressionTests: XCTestCase {
             XCTAssertEqual(tile.armorLayers, 0)
         }
         XCTAssertTrue(level.removeMatches().isEmpty, "A stationary match must not instantly hit again")
-        level.finishArmorTurn()
+        level.finishBoardAction()
         let second = level.removeMatches()
         XCTAssertEqual(second.flatMap(\.clearedSymbols).count, 3)
         level.updateLevelTarget(by: second)
@@ -41,7 +41,7 @@ final class ProgressionTests: XCTestCase {
         let hit = try XCTUnwrap(level.useHammer(atColumn: 0, row: 0))
         XCTAssertTrue(hit.clearedSymbols.isEmpty)
         XCTAssertTrue(level.symbol(atColumn: 0, row: 0) === row[0])
-        level.finishArmorTurn()
+        level.finishBoardAction()
         XCTAssertEqual(level.useHammer(atColumn: 0, row: 0)?.clearedSymbols.count, 1)
         XCTAssertNil(level.symbol(atColumn: 0, row: 0))
     }
@@ -305,7 +305,9 @@ final class ProgressionTests: XCTestCase {
     }
 
     func testAllChaptersHaveProgressionSnowAndRetainedGuardianEncounters() throws {
-        for (chapter, count) in [("Rat", 20), ("Ox", 20), ("Tiger", 20), ("Rabbit", 20), ("Dragon", 20), ("Snake", 20), ("Horse", 20)] {
+        for (chapter, count) in [("Rat", 20), ("Ox", 20), ("Tiger", 20), ("Rabbit", 20), ("Dragon", 20),
+                                 ("Snake", 20), ("Horse", 20), ("Goat", 20), ("Monkey", 20), ("Rooster", 20),
+                                 ("Dog", 20), ("Pig", 20)] {
             var previousTier = 0
             var snowLevels = 0
             for number in 1...count {
@@ -329,8 +331,8 @@ final class ProgressionTests: XCTestCase {
 
     func testExpansionContainsCompactChallengesAndDifferentGuardianArenas() throws {
         let playable = Zodiac.all.filter(\.isAvailable)
-        XCTAssertEqual(playable.map(\.numLevels), [20, 20, 20, 20, 20, 20, 20])
-        for chapter in ["Rat", "Ox", "Tiger"] {
+        XCTAssertEqual(playable.map(\.numLevels), Array(repeating: 20, count: 12))
+        for chapter in ["Rat", "Ox", "Tiger", "Monkey", "Rooster", "Dog", "Pig"] {
             let compact = try XCTUnwrap(Level(filename: "\(chapter)_Level_16"))
             XCTAssertEqual(compact.numColumns, 5)
             XCTAssertEqual(compact.numRows, 5)
@@ -398,39 +400,161 @@ final class ProgressionTests: XCTestCase {
         XCTAssertEqual(game.level.levelGoal.levelTarget.stationDelivery, 0)
     }
 
-    func testFinishingSnakeOpensTheNewHorseChapter() throws {
+    func testGoatTeachesMeadowGrowthWithAnOpeningLightning() throws {
+        let level = try XCTUnwrap(Level(filename: "Goat_Level_1"))
+        XCTAssertEqual(level.levelGoal.levelTarget.meadow, 1)
+        XCTAssertEqual(level.meadowLayersAt(column: 2, row: 2), 2)
+        let nextLevel = try XCTUnwrap(Level(filename: "Goat_Level_2"))
+        XCTAssertEqual(nextLevel.levelGoal.levelTarget.meadow, 3)
+
+        _ = level.shuffle()
+        let lightning = try XCTUnwrap(level.symbol(atColumn: 1, row: 3))
+        let middle = try XCTUnwrap(level.symbol(atColumn: 2, row: 3))
+        XCTAssertEqual(lightning.type, .lightning)
+        let swap = Swap(symbolA: lightning, symbolB: middle)
+        XCTAssertTrue(level.isPossibleSwap(swap))
+        level.performSwap(swap)
+        let chains = try XCTUnwrap(level.tryActivateSpecialSwap(swap))
+        XCTAssertTrue(level.updateLevelTarget(by: chains).isEmpty)
+        XCTAssertEqual(level.meadowLayersAt(column: 2, row: 2), 1)
+        XCTAssertEqual(level.levelGoal.levelTarget.meadow, 1)
+        XCTAssertFalse(level.doesReachLevelTarget())
+    }
+
+    func testMonkeyTutorialCatchesPeachAboveTheBottomWithOpeningLightning() async throws {
+        let keys = ["coins", "lifetimeLevelWins", "bestScore.Monkey.1"]
+        let saved = keys.map { ($0, UserDefaults.standard.object(forKey: $0)) }
+        defer {
+            for (key, value) in saved { UserDefaults.standard.set(value, forKey: key) }
+        }
+        let game = GameModel()
+        game.selectZodiac(ZodiacRecord(zodiacType: .monkey, isUnlocked: true))
+        game.selectLevel(1)
+        await game.setupNewGame()
+
+        let level = try XCTUnwrap(game.level)
+        let openingBasket = try XCTUnwrap(level.peachBaskets.first)
+        XCTAssertGreaterThan(openingBasket.row, 0)
+        XCTAssertEqual(level.levelGoal.levelTarget.peachDelivery, 1)
+        let lightning = try XCTUnwrap(level.symbol(atColumn: 1, row: 2))
+        let peachLane = try XCTUnwrap(level.symbol(atColumn: 2, row: 2))
+        XCTAssertEqual(lightning.type, .lightning)
+
+        await game.handleSwipe(Swap(symbolA: lightning, symbolB: peachLane))
+
+        XCTAssertEqual(game.gameState, .win)
+        XCTAssertEqual(level.levelGoal.levelTarget.peachDelivery, 0)
+    }
+
+    func testRoosterTutorialRingsTheBellWithOpeningLightning() async throws {
+        let keys = ["coins", "lifetimeLevelWins", "bestScore.Rooster.1"]
+        let saved = keys.map { ($0, UserDefaults.standard.object(forKey: $0)) }
+        defer {
+            for (key, value) in saved { UserDefaults.standard.set(value, forKey: key) }
+        }
+        let game = GameModel()
+        game.selectZodiac(ZodiacRecord(zodiacType: .rooster, isUnlocked: true))
+        game.selectLevel(1)
+        await game.setupNewGame()
+
+        let level = try XCTUnwrap(game.level)
+        XCTAssertEqual(level.levelGoal.levelTarget.morningBells, 1)
+        let lightning = try XCTUnwrap(level.symbol(atColumn: 0, row: 2))
+        let neighbor = try XCTUnwrap(level.symbol(atColumn: 1, row: 2))
+        XCTAssertEqual(lightning.type, .lightning)
+
+        await game.handleSwipe(Swap(symbolA: lightning, symbolB: neighbor))
+
+        XCTAssertEqual(game.gameState, .win)
+        XCTAssertEqual(level.levelGoal.levelTarget.morningBells, 0)
+    }
+
+    func testDogTutorialConnectsTheFirstPathWithOpeningLightning() async throws {
+        let keys = ["coins", "lifetimeLevelWins", "bestScore.Dog.1"]
+        let saved = keys.map { ($0, UserDefaults.standard.object(forKey: $0)) }
+        defer {
+            for (key, value) in saved { UserDefaults.standard.set(value, forKey: key) }
+        }
+        let game = GameModel()
+        game.selectZodiac(ZodiacRecord(zodiacType: .dog, isUnlocked: true))
+        game.selectLevel(1)
+        await game.setupNewGame()
+
+        let level = try XCTUnwrap(game.level)
+        XCTAssertEqual(level.levelGoal.levelTarget.fortunePaths, 1)
+        let lightning = try XCTUnwrap(level.symbol(atColumn: 0, row: 2))
+        let neighbor = try XCTUnwrap(level.symbol(atColumn: 1, row: 2))
+        XCTAssertEqual(lightning.type, .lightning)
+
+        await game.handleSwipe(Swap(symbolA: lightning, symbolB: neighbor))
+
+        XCTAssertEqual(game.gameState, .win)
+        XCTAssertEqual(level.levelGoal.levelTarget.fortunePaths, 0)
+    }
+
+    func testPigTutorialCollectsAnIngredientWithOpeningLightning() async throws {
+        let keys = ["coins", "lifetimeLevelWins", "bestScore.Pig.1"]
+        let saved = keys.map { ($0, UserDefaults.standard.object(forKey: $0)) }
+        defer {
+            for (key, value) in saved { UserDefaults.standard.set(value, forKey: key) }
+        }
+        let game = GameModel()
+        game.selectZodiac(ZodiacRecord(zodiacType: .pig, isUnlocked: true))
+        game.selectLevel(1)
+        await game.setupNewGame()
+
+        let level = try XCTUnwrap(game.level)
+        XCTAssertEqual(level.levelGoal.levelTarget.fortuneBowls, 1)
+        let initial = try XCTUnwrap(level.currentFortuneBowl?.ingredients.first { $0.type == .firecracker })
+        XCTAssertEqual(initial.remaining, 1)
+        let lightning = try XCTUnwrap(level.symbol(atColumn: 0, row: 2))
+        let neighbor = try XCTUnwrap(level.symbol(atColumn: 1, row: 2))
+        XCTAssertEqual(lightning.type, .lightning)
+
+        await game.handleSwipe(Swap(symbolA: lightning, symbolB: neighbor))
+
+        let remaining = level.currentFortuneBowl?.ingredients.first { $0.type == .firecracker }?.remaining ?? 0
+        XCTAssertEqual(remaining, 0)
+    }
+
+    func testFinishingAChapterOpensTheNextChapter() throws {
         let saved = UserDefaults.standard.object(forKey: "firstLaunch")
         addTeardownBlock {
             if let saved { UserDefaults.standard.set(saved, forKey: "firstLaunch") }
             else { UserDefaults.standard.removeObject(forKey: "firstLaunch") }
         }
-        let container = try ModelContainer(for: ZodiacRecord.self, LevelRecord.self,
-                                           configurations: ModelConfiguration(isStoredInMemoryOnly: true))
-        let context = container.mainContext
-        let snake = ZodiacRecord(zodiacType: .snake, isUnlocked: true)
-        let horse = ZodiacRecord(zodiacType: .horse, isUnlocked: false)
-        context.insert(snake)
-        context.insert(horse)
-        for number in 1...20 {
-            let record = LevelRecord(number: number, isUnlocked: true, zodiacRecord: snake)
-            record.isComplete = number < 20
-            context.insert(record)
-            snake.levelRecords.append(record)
+        let transitions: [(ChineseZodiac, ChineseZodiac)] = [
+            (.snake, .horse), (.horse, .goat), (.goat, .monkey), (.monkey, .rooster), (.rooster, .dog), (.dog, .pig)
+        ]
+        for (previousZodiac, nextZodiac) in transitions {
+            let container = try ModelContainer(for: ZodiacRecord.self, LevelRecord.self,
+                                               configurations: ModelConfiguration(isStoredInMemoryOnly: true))
+            let context = container.mainContext
+            let previous = ZodiacRecord(zodiacType: previousZodiac, isUnlocked: true)
+            let next = ZodiacRecord(zodiacType: nextZodiac, isUnlocked: false)
+            context.insert(previous)
+            context.insert(next)
+            for number in 1...20 {
+                let record = LevelRecord(number: number, isUnlocked: true, zodiacRecord: previous)
+                record.isComplete = number < 20
+                context.insert(record)
+                previous.levelRecords.append(record)
+            }
+            try context.save()
+
+            let game = GameModel()
+            game.firstLaunch = false
+            game.initializeRecords(modelContext: context)
+            XCTAssertEqual(next.levelRecords.count, 20)
+            XCTAssertFalse(game.hasReached(.init(zodiac: nextZodiac, number: 1)))
+
+            game.selectZodiac(previous)
+            game.selectLevel(20)
+            game.updateRecord()
+            XCTAssertTrue(game.hasReached(.init(zodiac: nextZodiac, number: 1)))
+            XCTAssertFalse(game.hasReached(.init(zodiac: nextZodiac, number: 2)))
+            XCTAssertTrue(next.levelRecords.allSatisfy { !$0.isComplete })
         }
-        try context.save()
-
-        let game = GameModel()
-        game.firstLaunch = false
-        game.initializeRecords(modelContext: context)
-        XCTAssertEqual(horse.levelRecords.count, 20)
-        XCTAssertFalse(game.hasReached(.init(zodiac: .horse, number: 1)))
-
-        game.selectZodiac(snake)
-        game.selectLevel(20)
-        game.updateRecord()
-        XCTAssertTrue(game.hasReached(.init(zodiac: .horse, number: 1)))
-        XCTAssertFalse(game.hasReached(.init(zodiac: .horse, number: 2)))
-        XCTAssertTrue(horse.levelRecords.allSatisfy { !$0.isComplete })
     }
 
     func testChocolateGardenUsesExistingBlossomAndCollectionGoals() throws {

@@ -1,0 +1,33 @@
+{
+  "tiles": [
+    [0, 1, 1, 1, 1, 1, 1, 1, 0],
+    [1, 5, 6, 1, 1, 1, 6, 5, 1],
+    [1, 1, 1, 1, 1, 1, 1, 1, 1],
+    [1, 1, 5, 1, 1, 1, 5, 1, 1],
+    [1, 1, 1, 1, 1, 1, 1, 1, 1],
+    [1, 1, 1, 1, 1, 1, 1, 1, 1],
+    [0, 1, 1, 1, 1, 1, 1, 1, 0]
+  ],
+  "moves": 14,
+  "levelGoal": {
+    "firstStarScore": 1400,
+    "secondStarScore": 14500,
+    "thirdStarScore": 17300,
+    "levelTarget": {
+      "lightningCombos": 3,
+      "enhancedCombos": 2
+    }
+  },
+  "difficulty": 5,
+  "possibleSymbols": ["firecracker", "redPocket", "dumpling", "lantern", "zodiac"],
+  "mechanicHint": "Try the two ready-made Lightning and Enhanced pairs on separate moves to tend the deep plots.",
+  "meadow": [
+    [0, 0, 0, 0, 0, 0, 0, 0, 0],
+    [0, 0, 0, 0, 0, 0, 0, 0, 0],
+    [0, 0, 2, 0, 0, 0, 2, 0, 0],
+    [0, 0, 0, 0, 3, 0, 0, 0, 0],
+    [0, 0, 0, 2, 0, 2, 0, 0, 0],
+    [0, 0, 0, 0, 1, 0, 0, 0, 0],
+    [0, 0, 0, 0, 0, 0, 0, 0, 0]
+  ]
+}

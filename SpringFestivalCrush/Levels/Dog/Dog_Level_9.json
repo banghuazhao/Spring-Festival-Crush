@@ -1,0 +1,27 @@
+{
+  "tiles": [
+    [0, 0, 0, 1, 1, 1, 0, 0],
+    [0, 1, 1, 1, 1, 1, 5, 0],
+    [1, 5, 1, 1, 1, 1, 1, 1],
+    [1, 1, 1, 1, 1, 1, 5, 1],
+    [1, 1, 1, 1, 1, 1, 1, 1],
+    [0, 1, 1, 5, 1, 1, 1, 0]
+  ],
+  "moves": 15,
+  "levelGoal": {
+    "firstStarScore": 1200,
+    "secondStarScore": 5900,
+    "thirdStarScore": 6400,
+    "levelTarget": {
+      "lightningCombos": 2
+    }
+  },
+  "difficulty": 3,
+  "possibleSymbols": ["firecracker", "redPocket", "dumpling", "lantern", "zodiac"],
+  "mechanicHint": "Activate Lightning twice while winding through the upper and lower seals.",
+  "fortunePaths": [
+    [{"column": 2, "row": 2}, {"column": 3, "row": 2}, {"column": 4, "row": 2}],
+    [{"column": 5, "row": 1}, {"column": 5, "row": 2}, {"column": 6, "row": 2}],
+    [{"column": 6, "row": 4}, {"column": 5, "row": 4}, {"column": 4, "row": 4}, {"column": 4, "row": 5}]
+  ]
+}

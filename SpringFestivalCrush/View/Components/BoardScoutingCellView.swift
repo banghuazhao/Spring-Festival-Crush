@@ -46,6 +46,18 @@ struct BoardScoutingCellView: View {
                     DeliveryStationBadge(kind: station, size: size * 0.42)
                         .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .bottomTrailing)
                 }
+                if cell.meadowLayers > 0 {
+                    meadowMarker
+                }
+                if cell.hasPeachBasket {
+                    peachBasketMarker
+                }
+                if cell.morningBellClears > 0 {
+                    morningBellMarker
+                }
+                if let seal = cell.fortuneSeal {
+                    fortuneSealMarker(seal)
+                }
             }
         }
         .frame(width: size, height: size)
@@ -55,6 +67,68 @@ struct BoardScoutingCellView: View {
         .accessibilityAddTraits(.isStaticText)
         .accessibilitySortPriority(readingPriority)
         .accessibilityIdentifier("board-scout-row-\(cell.row)-column-\(cell.column)")
+    }
+
+    private var meadowMarker: some View {
+        let mint = Color(AppTheme.meadowMint)
+        return RoundedRectangle(cornerRadius: size * 0.2)
+            .strokeBorder(mint, lineWidth: max(1, size * 0.08))
+            .overlay(alignment: .bottomLeading) {
+                Text(verbatim: "\(cell.meadowLayers)")
+                    .font(.system(size: size * 0.29, weight: .heavy, design: .rounded))
+                    .foregroundStyle(mint)
+                    .frame(width: size * 0.40, height: size * 0.40)
+                    .background(Color(AppTheme.meadowInk), in: Circle())
+            }
+    }
+
+    private var peachBasketMarker: some View {
+        let peach = Color(AppTheme.peachBasket)
+        return RoundedRectangle(cornerRadius: size * 0.2)
+            .strokeBorder(peach, lineWidth: max(1, size * 0.06))
+            .overlay(alignment: .bottomTrailing) {
+                Image(systemName: "basket.fill")
+                    .font(.system(size: size * 0.22, weight: .bold))
+                    .foregroundStyle(peach)
+                    .frame(width: size * 0.43, height: size * 0.43)
+                    .background(Color(AppTheme.peachBasketInk), in: Circle())
+            }
+    }
+
+    private var morningBellMarker: some View {
+        let tint = Color(AppTheme.morningBell)
+        return RoundedRectangle(cornerRadius: size * 0.2)
+            .strokeBorder(tint, lineWidth: max(1, size * 0.06))
+            .overlay(alignment: .bottomLeading) {
+                HStack(spacing: size * 0.035) {
+                    Image(systemName: "bell.fill")
+                    Text(verbatim: "\(cell.morningBellClears)")
+                        .monospacedDigit()
+                }
+                .font(.system(size: size * 0.24, weight: .heavy, design: .rounded))
+                .foregroundStyle(tint)
+                .frame(width: size * 0.57, height: size * 0.35)
+                .background(Color(AppTheme.morningBellInk), in: Capsule())
+            }
+    }
+
+    private func fortuneSealMarker(_ seal: BoardScoutingLayout.FortuneSeal) -> some View {
+        let isFirst = seal.stepNumber == 1
+        let tint = Color(AppTheme.fortunePathGold)
+        let ink = Color(AppTheme.fortunePathInk)
+        return RoundedRectangle(cornerRadius: size * 0.2)
+            .strokeBorder(tint.opacity(isFirst ? 1 : 0.65), lineWidth: max(1, size * (isFirst ? 0.09 : 0.05)))
+            .overlay {
+                HStack(spacing: size * 0.06) {
+                    Text(verbatim: "\(seal.stepNumber)")
+                        .monospacedDigit()
+                    Image(systemName: seal.nextArrow ?? "gift.fill")
+                }
+                .font(.system(size: size * 0.26, weight: .heavy, design: .rounded))
+                .foregroundStyle(isFirst ? ink : tint)
+                .frame(width: size * 0.8, height: size * 0.52)
+                .background(isFirst ? tint : ink, in: Capsule())
+            }
     }
 
     @ViewBuilder
@@ -78,8 +152,11 @@ struct BoardScoutingCellView: View {
             PictoTile(asset: "LightningTile", size: size)
         case .enhanced:
             PictoTile(asset: "firecracker", overlay: .enhanced, size: size)
-        case .chocolate, .ingredient:
-            Text(verbatim: cell.kind == .chocolate ? "🍫" : "🎁")
+        case .chocolate:
+            Text(verbatim: "🍫")
+                .font(.system(size: size * 0.68))
+        case .ingredient:
+            Text(verbatim: cell.hasPeach ? "🍑" : "🎁")
                 .font(.system(size: size * 0.68))
         }
     }

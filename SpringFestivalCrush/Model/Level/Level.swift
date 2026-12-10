@@ -2,6 +2,69 @@ import Foundation
 import SpriteKit
 
 class Level {
+    struct FortunePath {
+        let cells: [BlastPreview.Cell]
+        private(set) var clearedCount = 0
+
+        var isComplete: Bool { clearedCount == cells.count }
+
+        func progress(through clearedCells: Set<BlastPreview.Cell>) -> Int {
+            cells.dropFirst(clearedCount).prefix(while: clearedCells.contains).count
+        }
+
+        mutating func advance(through clearedCells: Set<BlastPreview.Cell>) {
+            clearedCount += progress(through: clearedCells)
+        }
+    }
+
+    struct FortuneBowl {
+        struct Ingredient {
+            let type: SymbolType
+            var remaining: Int
+        }
+
+        private(set) var ingredients: [Ingredient]
+        var isComplete: Bool { ingredients.allSatisfy { $0.remaining == 0 } }
+
+        func ingredients(after clearing: [SymbolType: Int]) -> [Ingredient] {
+            ingredients.map { ingredient in
+                let type = ingredient.type
+                let cleared = clearing[type, default: 0] + clearing[type.enhancedType, default: 0]
+                return Ingredient(type: type, remaining: max(0, ingredient.remaining - cleared))
+            }
+        }
+
+        mutating func advance(with clearing: [SymbolType: Int]) {
+            ingredients = ingredients(after: clearing)
+        }
+    }
+
+    struct MorningBell {
+        private(set) var clearsRemaining: Int
+        private(set) var movesRemaining: Int?
+
+        init(clearsRemaining: Int) {
+            self.clearsRemaining = clearsRemaining
+        }
+
+        mutating func charge() -> Bool {
+            clearsRemaining -= 1
+            if clearsRemaining == 0 { return true }
+            movesRemaining = 3
+            return false
+        }
+
+        mutating func elapseMove() {
+            guard let remaining = movesRemaining else { return }
+            if remaining == 1 {
+                clearsRemaining = 2
+                movesRemaining = nil
+            } else {
+                movesRemaining = remaining - 1
+            }
+        }
+    }
+
     let numColumns: Int
     let numRows: Int
 
@@ -15,6 +78,19 @@ class Level {
     var boss: BossEncounter?
     let deliveryStations: [Int: DeliveryStationKind]
     private let stationGifts: [LevelData.StationGift]
+    let peachBaskets: Set<BlastPreview.Cell>
+    private let initialPeaches: Set<BlastPreview.Cell>
+    private(set) var fortunePaths: [FortunePath]
+    private(set) var fortuneBowls: [FortuneBowl]
+    private var fortuneBowlIndex = 0
+
+    var currentFortuneBowl: FortuneBowl? {
+        fortuneBowls.indices.contains(fortuneBowlIndex) ? fortuneBowls[fortuneBowlIndex] : nil
+    }
+
+    var currentFortuneBowlNumber: Int? {
+        currentFortuneBowl == nil ? nil : fortuneBowlIndex + 1
+    }
 
     var levelGoal: LevelGoal
     var noShuffle: Bool = false
@@ -29,6 +105,9 @@ class Level {
     // Ice layers to apply to freshly-spawned symbols, keyed by board position. Consumed in
     // createInitialSymbols(); only applies once, at level start (ice never re-forms later).
     private var iceGrid: Array2D<Int>
+    private var meadowHitsThisAction = Set<BlastPreview.Cell>()
+    private var morningBells: [BlastPreview.Cell: MorningBell] = [:]
+    private var bellHitsThisAction = Set<BlastPreview.Cell>()
     private var scriptedRefills = [SymbolType]().makeIterator()
 
     convenience init?(filename: String) {
@@ -57,7 +136,20 @@ class Level {
         deliveryStations = stations
         let gifts = levelData.stationGifts ?? []
         stationGifts = gifts
-        boss = levelData.boss.map { BossEncounter(configuration: $0, stationColumns: stations.keys.sorted()) }
+        func gameCells(_ positions: [LevelData.PeachPosition]?) -> Set<BlastPreview.Cell> {
+            Set((positions ?? []).map { .init(column: $0.column, row: tilesArray.count - $0.row - 1) })
+        }
+        peachBaskets = gameCells(levelData.peachBaskets)
+        initialPeaches = gameCells(levelData.peaches)
+        fortunePaths = (levelData.fortunePaths ?? []).map { path in
+            FortunePath(cells: path.map { .init(column: $0.column, row: tilesArray.count - $0.row - 1) })
+        }
+        fortuneBowls = (levelData.fortuneBowls ?? []).map { recipe in
+            FortuneBowl(ingredients: recipe.compactMap { ingredient in
+                guard let type = SymbolType(rawValue: ingredient.symbol), type.isNormalMatchable else { return nil }
+                return .init(type: type, remaining: ingredient.count)
+            })
+        }
         // Older levels name a track here. Playback uses the zodiac theme instead.
         if let bgMusic = levelData.bgMusic {
             self.bgMusic = bgMusic
@@ -67,6 +159,9 @@ class Level {
 
         levelGoal = levelData.levelGoal
         levelGoal.levelTarget.stationDelivery = gifts.isEmpty ? nil : gifts.count
+        levelGoal.levelTarget.peachDelivery = initialPeaches.isEmpty ? nil : initialPeaches.count
+        levelGoal.levelTarget.fortunePaths = fortunePaths.isEmpty ? nil : fortunePaths.count
+        levelGoal.levelTarget.fortuneBowls = fortuneBowls.isEmpty ? nil : fortuneBowls.count
         noShuffle = levelData.noShuffle ?? false
 
         // 3
@@ -96,6 +191,33 @@ class Level {
         }
         levelGoal.levelTarget.jelly = totalJelly > 0 ? totalJelly : nil
 
+        var meadowPlotRows: [Int] = []
+        if let meadow = levelData.meadow {
+            for (row, values) in meadow.reversed().enumerated() {
+                for (column, layers) in values.enumerated() where layers > 0 {
+                    guard let tile = tiles[column, row] else { continue }
+                    tile.meadowLayers = layers
+                    meadowPlotRows.append(row)
+                }
+            }
+        }
+        levelGoal.levelTarget.meadow = meadowPlotRows.isEmpty ? nil : meadowPlotRows.count
+        if let bells = levelData.morningBells {
+            for (row, values) in bells.reversed().enumerated() {
+                for (column, hits) in values.enumerated() where hits > 0 {
+                    morningBells[.init(column: column, row: row)] = MorningBell(clearsRemaining: hits)
+                }
+            }
+        }
+        levelGoal.levelTarget.morningBells = morningBells.isEmpty ? nil : morningBells.count
+        if let configuration = levelData.boss {
+            boss = BossEncounter(configuration: configuration, stationColumns: stations.keys.sorted(),
+                                 meadowPlotRows: meadowPlotRows, peachBaskets: peachBaskets,
+                                 peachCount: initialPeaches.count, fortunePathCount: fortunePaths.count,
+                                 feastRecipes: fortuneBowls.map { $0.ingredients.map(\.type) },
+                                 feastPalette: levelData.normalSymbolPalette)
+        }
+
         // Ice grid uses the same row order as `tiles`; applied to freshly-spawned symbols
         // in createInitialSymbols().
         if let iceArray = levelData.ice {
@@ -118,6 +240,14 @@ class Level {
         precondition(column >= 0 && column < numColumns)
         precondition(row >= 0 && row < numRows)
         return tiles[column, row]
+    }
+
+    func meadowLayersAt(column: Int, row: Int) -> Int {
+        tileAt(column: column, row: row)?.meadowLayers ?? 0
+    }
+
+    func morningBell(atColumn column: Int, row: Int) -> MorningBell? {
+        morningBells[.init(column: column, row: row)]
     }
 
     func shuffle() -> Set<Symbol> {
@@ -291,7 +421,8 @@ class Level {
                 let station = symbolType == .ingredient ? stationGifts.first {
                     $0.column == column && $0.row == numRows - row - 1
                 }?.kind : nil
-                let symbol = Symbol(column: column, row: row, symbolType: symbolType, deliveryStation: station)
+                let isPeach = symbolType == .ingredient && initialPeaches.contains(.init(column: column, row: row))
+                let symbol = Symbol(column: column, row: row, symbolType: symbolType, deliveryStation: station, isPeach: isPeach)
                 // Ice only ever wraps a normal randomly-spawned symbol, never a lock/special.
                 if isPlainRandomTile, let iceLayers = iceGrid[column, row], iceLayers > 0 {
                     symbol.iceLayer = iceLayers
@@ -363,9 +494,9 @@ class Level {
             for column in 0 ..< numColumns {
                 if column < numColumns - 1,
                    let symbol = symbols[column, row],
-                   symbol.isMovable() {
+                   symbol.isSwappable {
                     // Have a symbol in this spot? If there is no tile, there is no symbol.
-                    if let other = symbols[column + 1, row], other.isMovable() {
+                    if let other = symbols[column + 1, row], other.isSwappable {
                         // Swap them
                         symbols[column, row] = other
                         symbols[column + 1, row] = symbol
@@ -383,7 +514,7 @@ class Level {
 
                     if row < numRows - 1,
                        let other = symbols[column, row + 1],
-                       other.isMovable() {
+                       other.isSwappable {
                         symbols[column, row] = other
                         symbols[column, row + 1] = symbol
 
@@ -399,10 +530,10 @@ class Level {
                     }
                 } else if column == numColumns - 1,
                           let symbol = symbols[column, row],
-                          symbol.isMovable() {
+                          symbol.isSwappable {
                     if row < numRows - 1,
                        let other = symbols[column, row + 1],
-                       other.isMovable() {
+                       other.isSwappable {
                         symbols[column, row] = other
                         symbols[column, row + 1] = symbol
 
@@ -442,8 +573,8 @@ class Level {
 
     func isPossibleSwap(_ swap: Swap) -> Bool {
         // Power-up symbols can always be swapped with any movable symbol.
-        if swap.symbolA.isSpecialPowerUp { return swap.symbolB.isMovable() }
-        if swap.symbolB.isSpecialPowerUp { return swap.symbolA.isMovable() }
+        guard swap.symbolA.isSwappable, swap.symbolB.isSwappable else { return false }
+        if swap.symbolA.isSpecialPowerUp || swap.symbolB.isSpecialPowerUp { return true }
         return possibleSwaps.contains(swap)
     }
 
@@ -453,7 +584,7 @@ class Level {
             for position in adjacentPositions(column: piece.column, row: piece.row) {
                 let column = position[0], row = position[1]
                 if isPositionInside(column: column, row: row),
-                   let other = symbols[column, row], other.isMovable() {
+                   let other = symbols[column, row], other.isSwappable {
                     swaps.insert(Swap(symbolA: piece, symbolB: other))
                 }
             }
@@ -464,7 +595,7 @@ class Level {
     // Returns non-nil chains when the swap activates a five or lightning power-up.
     // Symbols are already removed from the board when this returns.
     func tryActivateSpecialSwap(_ swap: Swap) -> Set<Chain>? {
-        guard swap.symbolA.isMovable(), swap.symbolB.isMovable(),
+        guard swap.symbolA.isSwappable, swap.symbolB.isSwappable,
               abs(swap.symbolA.column - swap.symbolB.column) + abs(swap.symbolA.row - swap.symbolB.row) == 1 else { return nil }
         if let combination = PowerUpCombination(swap.symbolA.type, swap.symbolB.type) {
             let chain = makeCombinationChain(combination, for: swap)
@@ -835,7 +966,7 @@ class Level {
     private func removeSymbols(in chains: Set<Chain>) {
         var resisted = Set<ObjectIdentifier>()
         for symbol in Set(chains.flatMap(\.symbols)) {
-            guard symbols[symbol.column, symbol.row] === symbol, symbol.deliveryStation == nil else { continue }
+            guard symbols[symbol.column, symbol.row] === symbol, !symbol.mustReachDestination else { continue }
             if symbol.armorLayers > 0 || symbol.armorHitThisTurn {
                 if !symbol.armorHitThisTurn { symbol.armorLayers = max(0, symbol.armorLayers - 1) }
                 symbol.armorHitThisTurn = true
@@ -849,13 +980,23 @@ class Level {
         }
     }
 
-    func finishArmorTurn() {
+    func finishBoardAction(advancesBellTimer: Bool = false) {
         for symbol in symbols.nonNilElements() { symbol.armorHitThisTurn = false }
+        meadowHitsThisAction.removeAll(keepingCapacity: true)
+        if advancesBellTimer {
+            for cell in morningBells.keys where !bellHitsThisAction.contains(cell) {
+                morningBells[cell]?.elapseMove()
+            }
+        }
+        bellHitsThisAction.removeAll(keepingCapacity: true)
+        if boss?.revealsPeachBaskets == true || boss?.configuration.kind == .dog || boss?.configuration.kind == .pig {
+            boss?.finishBoardAction(advancesPaidTurn: advancesBellTimer)
+        }
     }
 
     /// Boss hazards never replace goals, gifts, specials or existing protected tiles.
     /// Limit protected pieces to keep a usable board, even after a long battle.
-    /// Returns true when the guardian attacked on this turn.
+    /// Returns true when the guardian acted on this turn.
     @discardableResult
     func advanceBossTurn() -> Bool {
         guard var encounter = boss, encounter.health > 0 else { return false }
@@ -867,7 +1008,7 @@ class Level {
         }
         let all = symbols.nonNilElements()
         // Guardian locks pin tiles in place, so they count against the same budget.
-        let usesLocks = [.rabbit, .horse].contains(encounter.configuration.kind)
+        let usesLocks = [.rabbit, .horse, .dog].contains(encounter.configuration.kind)
         let isSnake = encounter.configuration.kind == .snake
         let budget = max(0, 12 - all.filter {
             $0.isFrozen || $0.armorLayers > 0 || (usesLocks && $0.type == .lock) || (isSnake && $0.type == .chocolate)
@@ -889,13 +1030,21 @@ class Level {
         case .rabbit:
             // Top of the column first, so the lock lands where the player is looking.
             targets = candidates.filter { $0.column == encounter.attackLane % numColumns }.reversed()
-        case .dragon:
+        case .dragon, .rooster:
             // Breath falls from the top of the marked column.
             targets = candidates.filter { $0.column == encounter.attackLane % numColumns }.reversed()
         case .snake:
             targets = candidates.filter { $0.column == encounter.attackLane % numColumns }.reversed()
         case .horse:
             targets = candidates.filter { $0.column == encounter.attackLane && $0.row > 0 }.reversed()
+        case .dog:
+            let unfinishedSeals = Set(fortunePaths.flatMap { $0.cells.dropFirst($0.clearedCount) })
+            let lane = encounter.attackLane % numColumns
+            targets = candidates.filter {
+                $0.column == lane && !unfinishedSeals.contains(.init(column: $0.column, row: $0.row))
+            }.reversed()
+        case .goat, .monkey, .pig:
+            return true
         }
         let growth = switch encounter.configuration.kind {
         case .ox: 3
@@ -904,8 +1053,8 @@ class Level {
         }
         for target in targets.prefix(min(budget, growth)) {
             switch encounter.configuration.kind {
-            case .tiger: target.iceLayer = 1
-            case .rabbit, .horse:
+            case .tiger, .rooster: target.iceLayer = 1
+            case .rabbit, .horse, .dog:
                 target.type = .lock
                 tiles[target.column, target.row]?.type = .lock
             case .rat, .ox: target.armorLayers = 1
@@ -914,6 +1063,7 @@ class Level {
             case .snake:
                 target.type = .chocolate
                 tiles[target.column, target.row]?.type = .chocolate
+            case .goat, .monkey, .pig: break // Shields, basket marks and menus don't change symbols.
             }
         }
         return true
@@ -940,7 +1090,7 @@ class Level {
     // Booster: instantly clears a single tile without requiring a match, at no move cost.
     func useHammer(atColumn column: Int, row: Int) -> Chain? {
         guard isPositionInside(column: column, row: row),
-              let symbol = symbols[column, row], symbol.deliveryStation == nil else { return nil }
+              let symbol = symbols[column, row], !symbol.mustReachDestination else { return nil }
         let chain = Chain(chainType: .single)
         chain.add(symbol: symbol)
         removeSymbols(in: [chain])
@@ -1056,13 +1206,28 @@ class Level {
         deliveryStations.contains { column, station in symbols[column, 0]?.deliveryStation == station }
     }
 
+    func collectDeliveries() -> [Symbol] {
+        let gifts = collectIngredientsAtBottom()
+        guard let remaining = levelGoal.levelTarget.peachDelivery, remaining > 0 else { return gifts }
+        let collectedBaskets = peachBaskets.filter { symbols[$0.column, $0.row]?.isPeach == true }
+            .sorted { ($0.column, $0.row) < ($1.column, $1.row) }
+        let fruit = collectedBaskets.compactMap { basket in
+            let peach = symbols[basket.column, basket.row]
+            symbols[basket.column, basket.row] = nil
+            return peach
+        }
+        levelGoal.levelTarget.peachDelivery = max(0, remaining - fruit.count)
+        boss?.receivePeachDeliveries(at: collectedBaskets)
+        return gifts + fruit
+    }
+
     // Ordinary gifts leave from any bottom cell. Marked parcels leave only at their matching station.
     func collectIngredientsAtBottom() -> [Symbol] {
         var collected: [Symbol] = []
         var ordinaryCount = 0
         var stationCount = 0
         for column in 0 ..< numColumns {
-            guard let symbol = symbols[column, 0], symbol.type == .ingredient else { continue }
+            guard let symbol = symbols[column, 0], symbol.type == .ingredient, !symbol.isPeach else { continue }
             if let station = symbol.deliveryStation {
                 guard deliveryStations[column] == station else { continue }
                 stationCount += 1
@@ -1133,13 +1298,17 @@ class Level {
     // were BOTH blocked from above — each stole the same candy back from the other, hanging
     // the game. A strictly-downward move can never revisit a state.)
     func fillHoles() -> [[Symbol]] {
+        func canFall(_ symbol: Symbol) -> Bool {
+            symbol.isMovable() && (!symbol.isPeach || !peachBaskets.contains(.init(column: symbol.column, row: symbol.row)))
+        }
+
         // True only when the first non-empty cell directly above is a genuine obstacle —
         // distinguishes "blocked, allow a diagonal slide" from "just not filled yet,
         // topUpSymbols will backfill it from the top."
         func isBlockedAbove(column: Int, row: Int) -> Bool {
             for lookup in (row + 1) ..< numRows {
                 guard let symbol = symbols[column, lookup] else { continue }
-                return !symbol.isMovable()
+                return !canFall(symbol)
             }
             return false
         }
@@ -1172,8 +1341,18 @@ class Level {
                     guard tiles[column, row] != nil, symbols[column, row] == nil else { continue }
                     for lookup in (row + 1) ..< numRows {
                         guard let candidate = symbols[column, lookup] else { continue }
-                        guard candidate.isMovable() else { break } // obstacle — phase 2 handles this hole
-                        move(candidate, toColumn: column, row: row)
+                        guard canFall(candidate) else { break } // obstacle — phase 2 handles this hole
+                        let destination: Int
+                        if candidate.isPeach {
+                            // Gravity can jump several empty cells in one pass. Catch the
+                            // first basket along the path so the peach never skips it.
+                            destination = (row..<lookup).reversed().first {
+                                peachBaskets.contains(.init(column: column, row: $0))
+                            } ?? row
+                        } else {
+                            destination = row
+                        }
+                        move(candidate, toColumn: column, row: destination)
                         madeProgress = true
                         break
                     }
@@ -1190,10 +1369,10 @@ class Level {
                     guard tiles[column, row] != nil, symbols[column, row] == nil else { continue }
                     guard row + 1 < numRows, isBlockedAbove(column: column, row: row) else { continue }
 
-                    if column > 0, let topLeft = symbols[column - 1, row + 1], topLeft.isMovable() {
+                    if column > 0, let topLeft = symbols[column - 1, row + 1], topLeft.isSwappable {
                         move(topLeft, toColumn: column, row: row)
                         madeProgress = true
-                    } else if column < numColumns - 1, let topRight = symbols[column + 1, row + 1], topRight.isMovable() {
+                    } else if column < numColumns - 1, let topRight = symbols[column + 1, row + 1], topRight.isSwappable {
                         move(topRight, toColumn: column, row: row)
                         madeProgress = true
                     }
@@ -1288,23 +1467,18 @@ class Level {
     }
 
     func doesReachLevelTarget() -> Bool {
-        (boss?.health ?? 0) <= 0
-            && levelGoal.levelTarget.firecracker ?? 0 <= 0
-            && levelGoal.levelTarget.redPocket ?? 0 <= 0
-            && levelGoal.levelTarget.dumpling ?? 0 <= 0
-            && levelGoal.levelTarget.bowl ?? 0 <= 0
-            && levelGoal.levelTarget.lantern ?? 0 <= 0
-            && levelGoal.levelTarget.zodiac ?? 0 <= 0
-            && levelGoal.levelTarget.lock ?? 0 <= 0
-            && levelGoal.levelTarget.jelly ?? 0 <= 0
-            && levelGoal.levelTarget.ingredient ?? 0 <= 0
-            && levelGoal.levelTarget.stationDelivery ?? 0 <= 0
-            && levelGoal.levelTarget.lightningCombos ?? 0 <= 0
-            && levelGoal.levelTarget.fiveCombos ?? 0 <= 0
-            && levelGoal.levelTarget.enhancedCombos ?? 0 <= 0
+        guard (boss?.health ?? 0) <= 0 else { return false }
+        let goal = levelGoal.levelTarget
+        let remaining = [goal.firecracker, goal.redPocket, goal.dumpling, goal.bowl, goal.lantern, goal.zodiac,
+                         goal.lock, goal.jelly, goal.meadow, goal.morningBells, goal.fortunePaths, goal.fortuneBowls,
+                         goal.ingredient, goal.stationDelivery, goal.peachDelivery,
+                         goal.lightningCombos, goal.fiveCombos, goal.enhancedCombos]
+        return remaining.allSatisfy { ($0 ?? 0) <= 0 }
     }
 
-    func updateLevelTarget(by chains: Set<Chain>) {
+    /// Returns the plot coordinates where this batch completed a flower.
+    @discardableResult
+    func updateLevelTarget(by chains: Set<Chain>) -> Set<BlastPreview.Cell> {
         let allSymbols = allSymbolsFor(for: chains)
         for symbol in allSymbols {
             switch symbol.collectionType {
@@ -1361,6 +1535,8 @@ class Level {
             }
         }
 
+        let meadowBlooms = updateMeadow(clearing: allSymbols)
+
         // Credit activations once even when one Lightning is represented by two lanes.
         var creditedDirect = Set<ObjectIdentifier>()
         for chain in chains {
@@ -1408,6 +1584,74 @@ class Level {
                 break
             }
         }
+        return meadowBlooms
+    }
+
+    private func updateMeadow(clearing symbols: Set<Symbol>) -> Set<BlastPreview.Cell> {
+        guard let remaining = levelGoal.levelTarget.meadow, remaining > 0 else { return [] }
+        var bloomed = Set<BlastPreview.Cell>()
+        for symbol in symbols {
+            let cell = BlastPreview.Cell(column: symbol.column, row: symbol.row)
+            guard let tile = tiles[cell.column, cell.row], tile.meadowLayers > 0,
+                  meadowHitsThisAction.insert(cell).inserted else { continue }
+            tile.meadowLayers -= 1
+            if tile.meadowLayers == 0 { bloomed.insert(cell) }
+        }
+        levelGoal.levelTarget.meadow = remaining - bloomed.count
+        return bloomed
+    }
+
+    /// One neighboring tile clear is enough to charge a bell for the entire action.
+    @discardableResult
+    func updateMorningBells(by chains: Set<Chain>) -> Set<BlastPreview.Cell> {
+        guard !morningBells.isEmpty else { return [] }
+        var rung = Set<BlastPreview.Cell>()
+        for symbol in allSymbolsFor(for: chains) {
+            for offset in adjacentPositions(column: symbol.column, row: symbol.row) {
+                let cell = BlastPreview.Cell(column: offset[0], row: offset[1])
+                guard var bell = morningBells[cell], bellHitsThisAction.insert(cell).inserted else { continue }
+                if bell.charge() {
+                    rung.insert(cell)
+                    morningBells[cell] = nil
+                } else {
+                    morningBells[cell] = bell
+                }
+            }
+        }
+        levelGoal.levelTarget.morningBells = morningBells.count
+        return rung
+    }
+
+    /// A simultaneous blast can connect several seals as long as it clears the intervening tiles.
+    @discardableResult
+    func updateFortunePaths(by chains: Set<Chain>) -> Set<BlastPreview.Cell> {
+        guard let remaining = levelGoal.levelTarget.fortunePaths, remaining > 0 else { return [] }
+        let clears = Set(allSymbolsFor(for: chains).map { BlastPreview.Cell(column: $0.column, row: $0.row) })
+        guard !clears.isEmpty else { return [] }
+        var endpoints = Set<BlastPreview.Cell>()
+        for index in fortunePaths.indices where !fortunePaths[index].isComplete {
+            fortunePaths[index].advance(through: clears)
+            if fortunePaths[index].isComplete, let endpoint = fortunePaths[index].cells.last {
+                endpoints.insert(endpoint)
+            }
+        }
+        levelGoal.levelTarget.fortunePaths = remaining - endpoints.count
+        return endpoints
+    }
+
+    /// Each clearing batch contributes only to the bowl that was active at its start.
+    @discardableResult
+    func updateFortuneBowls(by chains: Set<Chain>) -> Int {
+        guard fortuneBowls.indices.contains(fortuneBowlIndex) else { return 0 }
+        var cleared: [SymbolType: Int] = [:]
+        for symbol in allSymbolsFor(for: chains) {
+            cleared[symbol.collectionType, default: 0] += 1
+        }
+        fortuneBowls[fortuneBowlIndex].advance(with: cleared)
+        guard fortuneBowls[fortuneBowlIndex].isComplete else { return 0 }
+        fortuneBowlIndex += 1
+        levelGoal.levelTarget.fortuneBowls = fortuneBowls.count - fortuneBowlIndex
+        return 1
     }
 
     func enhanceSymbols(num: Int) -> [Symbol] {

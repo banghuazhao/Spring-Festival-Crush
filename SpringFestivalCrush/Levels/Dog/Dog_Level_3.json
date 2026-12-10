@@ -1,0 +1,24 @@
+{
+  "tiles": [
+    [0, 0, 1, 1, 0, 0],
+    [0, 1, 1, 1, 1, 0],
+    [1, 1, 1, 1, 1, 1],
+    [5, 1, 1, 1, 5, 1],
+    [0, 1, 1, 1, 1, 1],
+    [0, 1, 1, 1, 1, 0]
+  ],
+  "moves": 12,
+  "levelGoal": {
+    "firstStarScore": 850,
+    "secondStarScore": 3800,
+    "thirdStarScore": 5050,
+    "levelTarget": {}
+  },
+  "difficulty": 1,
+  "possibleSymbols": ["firecracker", "redPocket", "lantern", "zodiac"],
+  "mechanicHint": "Start at either highlighted seal. Each of the two routes progresses independently.",
+  "fortunePaths": [
+    [{"column": 1, "row": 2}, {"column": 2, "row": 2}, {"column": 2, "row": 3}],
+    [{"column": 4, "row": 4}, {"column": 3, "row": 4}, {"column": 3, "row": 5}]
+  ]
+}

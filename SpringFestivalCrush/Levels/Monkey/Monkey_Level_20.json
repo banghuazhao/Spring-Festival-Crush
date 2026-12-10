@@ -1,0 +1,59 @@
+{
+  "tiles": [
+    [0, 1, 4, 1, 9, 1, 1, 6, 0],
+    [1, 1, 9, 6, 1, 6, 9, 1, 1],
+    [1, 9, 1, 1, 1, 1, 1, 9, 1],
+    [1, 1, 1, 5, 1, 1, 1, 1, 1],
+    [1, 1, 1, 1, 1, 5, 1, 1, 1],
+    [1, 1, 1, 1, 1, 1, 1, 1, 1],
+    [1, 1, 5, 1, 6, 1, 1, 1, 1],
+    [1, 1, 1, 1, 1, 1, 5, 1, 1],
+    [1, 1, 1, 1, 1, 1, 1, 1, 1]
+  ],
+  "moves": 17,
+  "levelGoal": {
+    "firstStarScore": 1500,
+    "secondStarScore": 19900,
+    "thirdStarScore": 20700,
+    "levelTarget": {
+      "ingredient": 2,
+      "lightningCombos": 4,
+      "enhancedCombos": 4
+    }
+  },
+  "difficulty": 5,
+  "possibleSymbols": ["firecracker", "redPocket", "dumpling", "lantern", "zodiac"],
+  "mechanicHint": "Fill all three baskets, send the festival gifts to the bottom exits, and finish the orchard with power-up activations.",
+  "peachBaskets": [
+    {"column": 2, "row": 5},
+    {"column": 4, "row": 8},
+    {"column": 6, "row": 6}
+  ],
+  "peaches": [
+    {"column": 2, "row": 1},
+    {"column": 4, "row": 0},
+    {"column": 6, "row": 1}
+  ],
+  "armor": [
+    [0, 0, 0, 0, 0, 0, 0, 0, 0],
+    [0, 0, 0, 0, 0, 0, 0, 0, 0],
+    [0, 0, 0, 0, 0, 0, 0, 0, 0],
+    [0, 0, 0, 0, 0, 0, 0, 0, 0],
+    [0, 0, 1, 0, 0, 0, 0, 0, 0],
+    [0, 0, 0, 0, 0, 0, 0, 0, 0],
+    [0, 0, 0, 0, 0, 0, 0, 0, 0],
+    [0, 0, 0, 0, 0, 0, 0, 0, 0],
+    [0, 0, 0, 0, 1, 0, 0, 0, 0]
+  ],
+  "ice": [
+    [0, 0, 0, 0, 0, 0, 0, 0, 0],
+    [0, 0, 0, 0, 0, 0, 0, 0, 0],
+    [0, 0, 0, 0, 0, 0, 0, 0, 0],
+    [0, 0, 0, 0, 0, 0, 0, 0, 0],
+    [0, 0, 0, 0, 0, 0, 0, 0, 0],
+    [0, 0, 0, 1, 0, 1, 0, 0, 0],
+    [0, 0, 0, 0, 0, 0, 0, 0, 0],
+    [0, 0, 0, 0, 0, 0, 0, 0, 0],
+    [0, 0, 0, 0, 0, 0, 0, 0, 0]
+  ]
+}

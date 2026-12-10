@@ -1,0 +1,28 @@
+{
+  "tiles": [
+    [0, 1, 1, 1, 1, 1, 1, 0],
+    [0, 1, 1, 1, 1, 1, 5, 1],
+    [1, 1, 5, 1, 1, 1, 1, 0],
+    [1, 1, 0, 3, 1, 0, 1, 1],
+    [1, 1, 1, 1, 1, 1, 1, 1],
+    [5, 1, 1, 1, 1, 1, 3, 1],
+    [0, 1, 1, 1, 1, 1, 1, 0]
+  ],
+  "moves": 17,
+  "levelGoal": {
+    "firstStarScore": 1200,
+    "secondStarScore": 8200,
+    "thirdStarScore": 8800,
+    "levelTarget": {
+      "lock": 2
+    }
+  },
+  "difficulty": 3,
+  "possibleSymbols": ["firecracker", "redPocket", "dumpling", "lantern", "zodiac"],
+  "mechanicHint": "Connect the three entryways, clearing double locks by the side openings.",
+  "fortunePaths": [
+    [{"column": 2, "row": 1}, {"column": 3, "row": 1}, {"column": 3, "row": 2}, {"column": 4, "row": 2}],
+    [{"column": 6, "row": 2}, {"column": 6, "row": 3}, {"column": 6, "row": 4}],
+    [{"column": 1, "row": 4}, {"column": 1, "row": 5}, {"column": 2, "row": 5}]
+  ]
+}

@@ -18,7 +18,11 @@ struct BossEncounterView: View {
     @State private var ghostFraction: CGFloat = 1
 
     private var kind: BossConfiguration.Kind { encounter.configuration.kind }
+    private var guardianName: String {
+        kind.title.replacing(kind.avatar, with: "").trimmingCharacters(in: .whitespaces)
+    }
     private var isDefeated: Bool { encounter.health <= 0 }
+    private var usesPersistentCue: Bool { [.horse, .goat, .monkey, .rooster, .dog, .pig].contains(kind) }
     private var fraction: CGFloat {
         CGFloat(encounter.health) / CGFloat(max(1, encounter.configuration.health))
     }
@@ -32,7 +36,7 @@ struct BossEncounterView: View {
                     ? AnyLayout(VStackLayout(alignment: .leading, spacing: 4))
                     : AnyLayout(HStackLayout())
                 layout {
-                    Text(kind.title)
+                    Text(guardianName)
                         .font(.subheadline.bold())
                     if dynamicTypeSize < .xxLarge { Spacer(minLength: 4) }
                     Text("\(encounter.health) / \(encounter.configuration.health)")
@@ -40,8 +44,10 @@ struct BossEncounterView: View {
                         .contentTransition(.numericText())
                 }
                 healthBar
-                if kind == .horse {
-                    horseCue
+                if kind == .pig, !isDefeated {
+                    pigMenu
+                } else if usesPersistentCue {
+                    checkpointCue
                 } else if let taunt {
                     Text(taunt)
                         .font(.caption.weight(.heavy))
@@ -67,7 +73,7 @@ struct BossEncounterView: View {
             RoundedRectangle(cornerRadius: 12)
                 .stroke(windUp ? Color.orange : .clear, lineWidth: 2)
         )
-        .accessibilityElement(children: .combine)
+        .accessibilityElement(children: kind == .pig ? .contain : .combine)
         .onAppear {
             ghostFraction = fraction
             guard !reduceMotion else { return }
@@ -84,9 +90,79 @@ struct BossEncounterView: View {
         }
     }
 
-    private var horseCue: some View {
+    private var pigMenu: some View {
+        let open = encounter.isFeastShieldOpen
+        let moves = encounter.movesUntilAttack
+        return VStack(alignment: .leading, spacing: 4) {
+            HStack(spacing: 5) {
+                ViewThatFits(in: .horizontal) {
+                    HStack(spacing: 5) {
+                        Text("Current menu")
+                        menuTiles
+                    }
+                    .fixedSize(horizontal: true, vertical: false)
+                    VStack(alignment: .leading, spacing: 4) {
+                        Text("Current menu")
+                        menuTiles
+                    }
+                }
+                .accessibilityElement(children: .ignore)
+                .accessibilityLabel("Current menu")
+                .accessibilityValue(Text(encounter.feastMenuDescription))
+                .accessibilityIdentifier("fortune-pig-menu")
+                Spacer(minLength: 0)
+                HelpTipButton(size: 15, tint: .black.opacity(0.45)) {
+                    HelpTipRow(Text(kind.instructions))
+                }
+            }
+            ViewThatFits(in: .horizontal) {
+                HStack(spacing: AppTheme.Space.sm) {
+                    menuShield(open: open)
+                    Text("Next menu in \(moves) moves")
+                }
+                .fixedSize(horizontal: true, vertical: false)
+                VStack(alignment: .leading, spacing: 4) {
+                    menuShield(open: open)
+                    Text("Next menu in \(moves) moves")
+                }
+            }
+        }
+        .font(.caption.weight(.heavy))
+    }
+
+    private var menuTiles: some View {
+        HStack(spacing: 4) {
+            ForEach(encounter.activeFeastMenu, id: \.self) { type in
+                if type != encounter.activeFeastMenu.first { Image(systemName: "plus").font(.caption2.bold()) }
+                let asset = type == .zodiac ? kind.zodiac.tileAssetName ?? type.spriteName : type.spriteName
+                PictoTile(asset: asset, size: 24)
+                    .overlay(alignment: .bottomTrailing) {
+                        if encounter.creditedFeastIngredients.contains(type) {
+                            Image(systemName: "checkmark.circle.fill")
+                                .foregroundStyle(AppTheme.ink, AppTheme.creamHighlight)
+                        }
+                    }
+            }
+        }
+    }
+
+    private func menuShield(open: Bool) -> some View {
+        Label {
+            if open {
+                Text("Menu shield open")
+            } else {
+                Text("Menu shield closed")
+            }
+        } icon: {
+            Image(systemName: open ? "lock.open.fill" : "lock.fill")
+                .foregroundStyle(open ? AppTheme.creamHighlight : .white)
+                .accessibilityHidden(true)
+        }
+    }
+
+    private var checkpointCue: some View {
         HStack(alignment: .top, spacing: 5) {
-            Image(systemName: encounter.chargeInterrupted ? "checkmark.circle.fill" : "flag.checkered")
+            Image(systemName: checkpointIcon)
                 .font(.caption.bold())
                 .accessibilityHidden(true)
             Text(encounter.cue)
@@ -99,6 +175,23 @@ struct BossEncounterView: View {
                 }
             }
         }
+    }
+
+    private var checkpointIcon: String {
+        if kind == .goat {
+            return encounter.shieldedMeadowRow == nil ? "camera.macro" : "cloud.fill"
+        }
+        if kind == .monkey {
+            return encounter.markedPeachBasket == nil || encounter.revealsPeachBaskets ? "sparkles" : "basket.fill"
+        }
+        if kind == .rooster {
+            return encounter.crowInterrupted ? "bell.slash.fill" : "snowflake"
+        }
+        if kind == .dog {
+            return encounter.isGateOpen ? "lock.open.fill" : "lock.fill"
+        }
+        if kind == .pig { return "checkmark.seal.fill" }
+        return encounter.chargeInterrupted ? "checkmark.circle.fill" : "flag.checkered"
     }
 
     /// What hurts the guardian now, and how many moves until it strikes, in one short row.
@@ -126,7 +219,7 @@ struct BossEncounterView: View {
                 case .snake:
                     PictoTile(asset: "SnakeTile", size: 18)
                     Text(verbatim: "🍫").font(.system(size: 16))
-                case .horse:
+                case .horse, .goat, .monkey, .rooster, .dog, .pig:
                     EmptyView()
                 }
                 Spacer(minLength: 4)
@@ -145,7 +238,7 @@ struct BossEncounterView: View {
                 }
                 HelpTipButton(size: 15, tint: .black.opacity(0.45)) {
                     HelpTipRow(Text(encounter.cue)) {
-                        Text(verbatim: kind.avatar).font(.system(size: 20))
+                        kind.portrait(size: 26)
                     }
                     HelpTipRow(Text(kind.instructions))
                 }
@@ -158,9 +251,13 @@ struct BossEncounterView: View {
     private var raidGlyph: String {
         switch kind {
         case .tiger: "❄"
-        case .rabbit: "🔒"
+        case .rabbit, .dog: "🔒"
         case .dragon: encounter.nextBreathIsFrost ? "❄" : "🟨"
         case .snake: "🌿"
+        case .goat: "☁️"
+        case .monkey: "🍑"
+        case .rooster: "❄"
+        case .pig: ""
         case .rat, .ox, .horse: "💢"
         }
     }
@@ -180,8 +277,7 @@ struct BossEncounterView: View {
                                      startPoint: .top, endPoint: .bottom))
                 .overlay(Circle().stroke(hurt ? Color.red : AppTheme.festivalGoldDark, lineWidth: 2.5))
                 .shadow(color: windUp ? .orange.opacity(0.9) : .black.opacity(0.3), radius: windUp ? 8 : 3)
-            Text(kind.avatar)
-                .font(.system(size: 30))
+            kind.portrait(size: 40)
                 .grayscale(isDefeated ? 1 : 0)
                 .rotationEffect(.degrees(isDefeated ? -90 : 0))
             if hurt {
@@ -275,11 +371,28 @@ struct BossEncounterView: View {
     }
 
     private func say(_ line: String, duration: TimeInterval = 1.6) {
-        guard kind != .horse else { return }
+        guard !usesPersistentCue else { return }
         withAnimation(reduceMotion ? nil : .spring(response: 0.3, dampingFraction: 0.7)) { taunt = line }
         DispatchQueue.main.asyncAfter(deadline: .now() + duration) {
             guard taunt == line else { return }
             withAnimation(.easeOut(duration: 0.2)) { taunt = nil }
         }
+    }
+}
+
+extension BossConfiguration.Kind {
+    func portrait(size: CGFloat) -> some View {
+        Group {
+            if let assetName = zodiac.tileAssetName, let artwork = UIImage(named: assetName) {
+                Image(uiImage: artwork)
+                    .resizable()
+                    .scaledToFit()
+            } else {
+                Text(verbatim: avatar)
+                    .font(.system(size: size * 0.75))
+            }
+        }
+        .frame(width: size, height: size)
+        .accessibilityHidden(true)
     }
 }

@@ -1,0 +1,25 @@
+{
+  "tiles": [
+    [1, 1, 9, 1, 1],
+    [1, 1, 1, 1, 1],
+    [1, 5, 1, 1, 1],
+    [1, 1, 1, 1, 1],
+    [1, 1, 1, 1, 1]
+  ],
+  "moves": 9,
+  "levelGoal": {
+    "firstStarScore": 900,
+    "secondStarScore": 2500,
+    "thirdStarScore": 2800,
+    "levelTarget": {}
+  },
+  "difficulty": 1,
+  "possibleSymbols": ["firecracker", "redPocket", "lantern", "zodiac"],
+  "mechanicHint": "Slide the opening Lightning one space right to send the peach into the basket above the bottom row.",
+  "peachBaskets": [
+    {"column": 2, "row": 3}
+  ],
+  "peaches": [
+    {"column": 2, "row": 0}
+  ]
+}

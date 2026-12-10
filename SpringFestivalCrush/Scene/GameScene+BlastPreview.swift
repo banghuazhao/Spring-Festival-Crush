@@ -69,7 +69,7 @@ extension GameScene {
             return false
         }
 
-        guard let symbol = level.symbol(atColumn: column, row: row), symbol.isMovable() else { return false }
+        guard let symbol = level.symbol(atColumn: column, row: row), symbol.isSwappable else { return false }
         swipeFromColumn = column
         swipeFromRow = row
         swipeFromSymbol = symbol
@@ -99,7 +99,7 @@ extension GameScene {
         let toColumn = fromColumn + horizontalDelta
         let toRow = fromRow + verticalDelta
         guard isBoardCell(column: toColumn, row: toRow, in: level),
-              let toSymbol = level.symbol(atColumn: toColumn, row: toRow), toSymbol.isMovable() else {
+              let toSymbol = level.symbol(atColumn: toColumn, row: toRow), toSymbol.isSwappable else {
             clearBlastPreviewCandidate()
             return nil
         }
@@ -206,7 +206,7 @@ extension GameScene {
         guard canHandleBoardTouch, gameModel.level === level,
               let column = swipeFromColumn, let row = swipeFromRow, let symbol = swipeFromSymbol,
               isBoardCell(column: column, row: row, in: level) else { return false }
-        return level.symbol(atColumn: column, row: row) === symbol && symbol.isMovable()
+        return level.symbol(atColumn: column, row: row) === symbol && symbol.isSwappable
     }
 
     func isLiveSwap(_ swap: Swap, in level: Level,
@@ -216,7 +216,7 @@ extension GameScene {
               abs(fromColumn - toColumn) + abs(fromRow - toRow) == 1 else { return false }
         return level.symbol(atColumn: fromColumn, row: fromRow) === swap.symbolA
             && level.symbol(atColumn: toColumn, row: toRow) === swap.symbolB
-            && swap.symbolA.isMovable() && swap.symbolB.isMovable()
+            && swap.symbolA.isSwappable && swap.symbolB.isSwappable
             && swap.symbolA.sprite?.parent === symbolsLayer && swap.symbolB.sprite?.parent === symbolsLayer
     }
 

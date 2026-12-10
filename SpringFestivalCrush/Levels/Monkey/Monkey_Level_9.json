@@ -1,0 +1,31 @@
+{
+  "tiles": [
+    [0, 9, 1, 1, 1, 1, 1, 0],
+    [1, 1, 1, 1, 1, 1, 9, 1],
+    [1, 1, 1, 1, 1, 1, 1, 1],
+    [1, 1, 5, 1, 1, 1, 1, 1],
+    [1, 1, 1, 1, 1, 5, 1, 1],
+    [1, 1, 1, 5, 1, 1, 1, 1],
+    [0, 1, 1, 1, 1, 1, 1, 0]
+  ],
+  "moves": 12,
+  "levelGoal": {
+    "firstStarScore": 1200,
+    "secondStarScore": 5900,
+    "thirdStarScore": 6500,
+    "levelTarget": {
+      "lightningCombos": 2
+    }
+  },
+  "difficulty": 3,
+  "possibleSymbols": ["firecracker", "redPocket", "dumpling", "lantern", "zodiac"],
+  "mechanicHint": "Activate a pair of Lightnings to clear two long orchard lanes.",
+  "peachBaskets": [
+    {"column": 1, "row": 6},
+    {"column": 6, "row": 5}
+  ],
+  "peaches": [
+    {"column": 1, "row": 0},
+    {"column": 6, "row": 1}
+  ]
+}

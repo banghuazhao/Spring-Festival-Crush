@@ -343,3 +343,127 @@
 "Ride onward, courier!" = "Ride onward, courier!";
 "You stopped the charge!" = "You stopped the charge!";
 "The Sunrise Horse carried the festival gifts across the meadows. Its golden trail now guides every traveler to the next station." = "The Sunrise Horse carried the festival gifts across the meadows. Its golden trail now guides every traveler to the next station.";
+
+/* Peach Blossom Hills */
+"Meadow Flowers" = "Meadow Flowers";
+"meadow flowers" = "meadow flowers";
+"Clear the tile on a marked meadow plot to lower its counter. A plot advances once per move, even during a cascade. When its counter reaches zero, a flower blooms." = "Clear the tile on a marked meadow plot to lower its counter. A plot advances once per move, even during a cascade. When its counter reaches zero, a flower blooms.";
+"🐑 Cloud Goat" = "🐑 Cloud Goat";
+"Each meadow flower deals 6 damage. Bloom a flower in the marked row to break the cloud shield. Clear Goat tiles for 1 damage each while the shield is down. Every 3 moves the shield moves to an unfinished row." = "Each meadow flower deals 6 damage. Bloom a flower in the marked row to break the cloud shield. Clear Goat tiles for 1 damage each while the shield is down. Every 3 moves the shield moves to an unfinished row.";
+"Bloom a flower in the marked row · shield shifts in %lld moves" = "Bloom a flower in the marked row · shield shifts in %lld moves";
+"Clear Goat tiles · shield returns in %lld moves" = "Clear Goat tiles · shield returns in %lld moves";
+"Shield down · clear Goat tiles" = "Shield down · clear Goat tiles";
+"Meadow clears remaining: %lld" = "Meadow clears remaining: %lld";
+"Meadow plots: %lld." = "Meadow plots: %lld.";
+"Cloud shield plot" = "Cloud shield plot";
+"Cloud shield row %lld." = "Cloud shield row %lld.";
+"Bloom a flower in the highlighted row to open the cloud shield, then clear Goat tiles." = "Bloom a flower in the highlighted row to open the cloud shield, then clear Goat tiles.";
+"Clear Goat tiles to damage the Cloud Goat." = "Clear Goat tiles to damage the Cloud Goat.";
+"Clear tiles on marked meadow plots on separate moves to make them bloom." = "Clear tiles on marked meadow plots on separate moves to make them bloom.";
+"The clouds are drifting…" = "The clouds are drifting…";
+"Cloud shield rising!" = "Cloud shield rising!";
+"A flower through the clouds!" = "A flower through the clouds!";
+"The hills are yours to explore." = "The hills are yours to explore.";
+"You opened the cloud shield!" = "You opened the cloud shield!";
+"The Cloud Goat tucked the meadow under a blanket of mist. When the first flowers opened, it lifted the clouds so the whole hillside could bloom." = "The Cloud Goat tucked the meadow under a blanket of mist. When the first flowers opened, it lifted the clouds so the whole hillside could bloom.";
+
+/* Peachwood Village */
+"Peach Baskets" = "Peach Baskets";
+"Peaches fall straight down when you clear the tiles below them. Baskets can sit above the bottom row. Power-ups clear the route and leave the peach on the board." = "Peaches fall straight down when you clear the tiles below them. Baskets can sit above the bottom row. Power-ups clear the route and leave the peach on the board.";
+"🐵 Peachwood Monkey" = "🐵 Peachwood Monkey";
+"The Peachwood Monkey hid its best peaches among the village baskets. When you saw through its trick, it shared the harvest with the whole festival." = "The Peachwood Monkey hid its best peaches among the village baskets. When you saw through its trick, it shared the harvest with the whole festival.";
+"Peach" = "Peach";
+"Peach basket" = "Peach basket";
+"Marked peach basket" = "Marked peach basket";
+"Revealed peach basket" = "Revealed peach basket";
+"Peaches: %lld. Peach baskets: %lld." = "Peaches: %lld. Peach baskets: %lld.";
+"peaches to deliver" = "peaches to deliver";
+"Marked basket: row %lld, column %lld." = "Marked basket: row %lld, column %lld.";
+"All peach baskets are revealed." = "All peach baskets are revealed.";
+"Clear beneath peaches to drop them into baskets." = "Clear beneath peaches to drop them into baskets.";
+"Catch peaches in the marked basket or trigger a chain reaction to reveal every basket." = "Catch peaches in the marked basket or trigger a chain reaction to reveal every basket.";
+"Match Monkey tiles to damage the Peachwood Monkey." = "Match Monkey tiles to damage the Peachwood Monkey.";
+"The baskets are about to switch!" = "The baskets are about to switch!";
+"Try another basket!" = "Try another basket!";
+"The peach tree is shaking!" = "The peach tree is shaking!";
+"Well played, peach picker!" = "Well played, peach picker!";
+
+/* Peachwood Monkey encounter */
+"Drop peaches into the marked basket for 12 damage each. The Monkey moves the mark every 3 moves. From the second cascade of a move onward, every basket deals damage. Clear Monkey tiles for 1 damage each." = "Drop peaches into the marked basket for 12 damage each. The Monkey moves the mark every 3 moves. From the second cascade of a move onward, every basket deals damage. Clear Monkey tiles for 1 damage each.";
+"Clear Monkey tiles" = "Clear Monkey tiles";
+"All baskets deal damage this move" = "All baskets deal damage this move";
+"Marked basket changes in %lld moves" = "Marked basket changes in %lld moves";
+"Peaches can only fall into a basket." = "Peaches can only fall into a basket.";
+
+/* Dawn Pavilion */
+"Morning Bells" = "Morning Bells";
+"morning bells" = "morning bells";
+"Clear a tile directly beside a bell to charge it. After the first charge on a two-hit bell, clear beside it again within your next 3 moves to ring it." = "Clear a tile directly beside a bell to charge it. After the first charge on a two-hit bell, clear beside it again within your next 3 moves to ring it.";
+"🐔 Golden Rooster" = "🐔 Golden Rooster";
+"Clear Rooster tiles for 1 damage and ring bells for 8 each. Swap two power-ups together for 6 damage and stop the next crow. Every 3 moves, a crow freezes up to two tiles in the marked column." = "Clear Rooster tiles for 1 damage and ring bells for 8 each. Swap two power-ups together for 6 damage and stop the next crow. Every 3 moves, a crow freezes up to two tiles in the marked column.";
+"Marked column freezes in %lld moves" = "Marked column freezes in %lld moves";
+"Crow stopped · next call in %lld moves" = "Crow stopped · next call in %lld moves";
+"The Golden Rooster once woke the village before the sun. Now it waits for the bells to ring, and the whole pavilion greets the dawn together." = "The Golden Rooster once woke the village before the sun. Now it waits for the bells to ring, and the whole pavilion greets the dawn together.";
+"Morning bells: %lld." = "Morning bells: %lld.";
+"Morning bell, adjacent clears remaining: %lld" = "Morning bell, adjacent clears remaining: %lld";
+"Ring within %lld moves" = "Ring within %lld moves";
+"Crow target column" = "Crow target column";
+"Crow target column: %lld." = "Crow target column: %lld.";
+"Clear beside a morning bell on separate moves. Once charged, ring it before its timer expires." = "Clear beside a morning bell on separate moves. Once charged, ring it before its timer expires.";
+"Swap two power-ups to stop the Golden Rooster’s next crow." = "Swap two power-ups to stop the Golden Rooster’s next crow.";
+"Dawn is breaking!" = "Dawn is breaking!";
+"Hear the morning crow!" = "Hear the morning crow!";
+"That shook the pavilion!" = "That shook the pavilion!";
+"The morning is yours!" = "The morning is yours!";
+"You stopped the crow!" = "You stopped the crow!";
+
+/* Fortune Courtyard */
+"Fortune Paths" = "Fortune Paths";
+"fortune paths" = "fortune paths";
+"Clear the tile on the glowing seal, then follow the path in order. A blast can connect several consecutive seals at once. Finish the path to collect its fortune pouch." = "Clear the tile on the glowing seal, then follow the path in order. A blast can connect several consecutive seals at once. Finish the path to collect its fortune pouch.";
+"🐶 Gatekeeper Dog" = "🐶 Gatekeeper Dog";
+"Complete a fortune path for 12 damage and open the gate for two more moves. The gate stays open once every path is complete. Clear Dog tiles for 1 damage while the gate is closed and 3 while it is open. The closed gate locks up to two tiles in the marked column every 3 moves." = "Complete a fortune path for 12 damage and open the gate for two more moves. The gate stays open once every path is complete. Clear Dog tiles for 1 damage while the gate is closed and 3 while it is open. The closed gate locks up to two tiles in the marked column every 3 moves.";
+"Gate open for %lld more moves" = "Gate open for %lld more moves";
+"Gate stays open · clear Dog tiles" = "Gate stays open · clear Dog tiles";
+"Marked column locks in %lld moves" = "Marked column locks in %lld moves";
+"The Gatekeeper Dog watched over the courtyard when the fortune paths fell into disrepair. With the paths restored, it opens the gate to every traveler." = "The Gatekeeper Dog watched over the courtyard when the fortune paths fell into disrepair. With the paths restored, it opens the gate to every traveler.";
+"Fortune paths: %lld." = "Fortune paths: %lld.";
+"Fortune path %lld, seal %lld of %lld" = "Fortune path %lld, seal %lld of %lld";
+"Next seal" = "Next seal";
+"Seal repaired" = "Seal repaired";
+"Finish the earlier seals first" = "Finish the earlier seals first";
+"Gate lock target column" = "Gate lock target column";
+"Gate lock target column: %lld." = "Gate lock target column: %lld.";
+"Clear the highlighted seal on each fortune path, then follow the arrows." = "Clear the highlighted seal on each fortune path, then follow the arrows.";
+"Clear Dog tiles while the gate is open." = "Clear Dog tiles while the gate is open.";
+"I guard this gate!" = "I guard this gate!";
+"The gate is locked!" = "The gate is locked!";
+"Steady paws!" = "Steady paws!";
+"The courtyard is yours!" = "The courtyard is yours!";
+"You opened the gate!" = "You opened the gate!";
+
+/* Prosperity Springs */
+"Fortune Bowls" = "Fortune Bowls";
+"fortune bowls" = "fortune bowls";
+"Clear the ingredients shown in the active bowl in any order. Fill every ingredient slot to serve that bowl and bring out the next recipe." = "Clear the ingredients shown in the active bowl in any order. Fill every ingredient slot to serve that bowl and bring out the next recipe.";
+"🐷 Fortune Pig" = "🐷 Fortune Pig";
+"Complete a Fortune Bowl for 12 damage. Clear both menu tiles in one move for 10 damage and open the shield. Pig tiles deal 1 damage each while the shield is closed and 3 while it is open. The menu changes every 3 moves." = "Complete a Fortune Bowl for 12 damage. Clear both menu tiles in one move for 10 damage and open the shield. Pig tiles deal 1 damage each while the shield is closed and 3 while it is open. The menu changes every 3 moves.";
+"Clear both menu tiles · next menu in %lld moves" = "Clear both menu tiles · next menu in %lld moves";
+"Shield open · clear Pig tiles" = "Shield open · clear Pig tiles";
+"The Fortune Pig saved a place for each traveler at the spring banquet. With the last bowl served, all twelve guardians gathered to welcome the new year." = "The Fortune Pig saved a place for each traveler at the spring banquet. With the last bowl served, all twelve guardians gathered to welcome the new year.";
+"Bowl %lld of %lld" = "Bowl %lld of %lld";
+"%@, %lld remaining" = "%@, %lld remaining";
+"Current menu" = "Current menu";
+"Current menu: %@." = "Current menu: %@.";
+"Menu shield closed" = "Menu shield closed";
+"Menu shield open" = "Menu shield open";
+"Next menu in %lld moves" = "Next menu in %lld moves";
+"Bowl ingredient" = "Bowl ingredient";
+"Menu ingredient" = "Menu ingredient";
+"Fill the current Fortune Bowl using the tiles shown before starting the next recipe." = "Fill the current Fortune Bowl using the tiles shown before starting the next recipe.";
+"Clear both shown menu tiles in one move to open the Fortune Pig’s shield." = "Clear both shown menu tiles in one move to open the Fortune Pig’s shield.";
+"The menu is about to change!" = "The menu is about to change!";
+"A fresh menu!" = "A fresh menu!";
+"That was a feast!" = "That was a feast!";
+"The banquet is yours!" = "The banquet is yours!";
+"You opened the menu shield!" = "You opened the menu shield!";

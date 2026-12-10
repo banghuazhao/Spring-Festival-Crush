@@ -104,8 +104,7 @@ class GameModel: ObservableObject {
         case setUserInteraction(Bool)
         case showTutorialHint(Swap)
         case hideTutorialHint
-        // Board-wide jelly/ice visual refresh — fired after any batch of clears since either
-        // (or both) may have changed anywhere on the board.
+        // Apply board overlays after a batch of clears or a guardian turn.
         case refreshOverlays
         case onChocolateSpread(Symbol)
         case onGoalProgress([GoalProgress])
@@ -430,11 +429,11 @@ class GameModel: ObservableObject {
         let newSymbols = workshopPractice.map { level.dealWorkshopOpening($0) } ?? level.shuffle()
         await invokeCommandAsync?(.setupSymbols(newSymbols))
         guard isCurrentAttempt(attempt) else { return }
+        invokeCommand?(.refreshOverlays)
         await invokeCommandAsync?(.onGameBegin)
         guard isCurrentAttempt(attempt) else { return }
         gameState = .inProgress
         maybeShowTutorial()
-        invokeCommand?(.refreshOverlays)
         invokeCommand?(.setUserInteraction(true))
     }
 
@@ -461,8 +460,12 @@ class GameModel: ObservableObject {
               hammerModeActive, canUseHammer else { return }
         guard let chain = level.useHammer(atColumn: column, row: row) else {
             if (0..<level.numColumns).contains(column), (0..<level.numRows).contains(row),
-               level.symbol(atColumn: column, row: row)?.deliveryStation != nil {
-                toolNotice = String(localized: "Guide marked gifts to their matching station.")
+               let piece = level.symbol(atColumn: column, row: row) {
+                if piece.isPeach {
+                    toolNotice = String(localized: "Peaches can only fall into a basket.")
+                } else if piece.deliveryStation != nil {
+                    toolNotice = String(localized: "Guide marked gifts to their matching station.")
+                }
             }
             return
         }
@@ -492,7 +495,7 @@ class GameModel: ObservableObject {
     func useRuyiSwap(_ swap: Swap) async {
         guard gameState == .inProgress, !isResolvingBoard,
               swapModeActive, canUseSwap,
-              swap.symbolA.isMovable(), swap.symbolB.isMovable(),
+              swap.symbolA.isSwappable, swap.symbolB.isSwappable,
               abs(swap.symbolA.column - swap.symbolB.column) + abs(swap.symbolA.row - swap.symbolB.row) == 1
         else { return }
         let attempt = attemptID
@@ -867,20 +870,36 @@ class GameModel: ObservableObject {
         await invokeCommandAsync?(.onCreatingSpecialSymbols(specialSymbols))
         guard isCurrentAttempt(attempt) else { return }
 
+        let bowlIngredients = level.currentFortuneBowl?.ingredients.filter { $0.remaining > 0 }.map(\.type) ?? []
+        let completedBowls = level.updateFortuneBowls(by: allChains)
         updateScores(from: allChains)
-        level.updateLevelTarget(by: allChains)
-        if gameState == .inProgress, let healthBefore = level.boss?.health {
-            level.boss?.receive(chains: allChains, cascadeDepth: cascadeDepth)
+        let meadowBlooms = level.updateLevelTarget(by: allChains)
+        let rungBells = level.updateMorningBells(by: allChains)
+        let completedPaths = level.updateFortunePaths(by: allChains)
+        if gameState == .inProgress, let bossBefore = level.boss {
+            level.boss?.receive(chains: allChains, cascadeDepth: cascadeDepth,
+                                meadowBlooms: meadowBlooms, rungBells: rungBells.count,
+                                completedPaths: completedPaths.count, completedBowls: completedBowls)
             bossStatus = level.boss
-            let damage = healthBefore - (level.boss?.health ?? healthBefore)
-            if damage > 0 {
-                let defeated = (level.boss?.health ?? 0) <= 0
-                bossEvent = BossEvent(kind: defeated ? .defeated : .hit(damage))
+            if let boss = level.boss, boss.health < bossBefore.health {
+                let damage = bossBefore.health - boss.health
+                if boss.health == 0 {
+                    bossEvent = BossEvent(kind: .defeated)
+                } else if (bossBefore.shieldedMeadowRow != nil && boss.shieldedMeadowRow == nil)
+                            || (!bossBefore.crowInterrupted && boss.crowInterrupted)
+                            || (!bossBefore.isGateOpen && boss.isGateOpen)
+                            || (!bossBefore.isFeastShieldOpen && boss.isFeastShieldOpen) {
+                    bossEvent = BossEvent(kind: .intercepted)
+                } else {
+                    bossEvent = BossEvent(kind: .hit(damage))
+                }
                 invokeCommand?(.onBossHit(damage))
             }
         }
         invokeCommand?(.onGoalProgress(GoalProgress.changes(
-            before: goalsBefore, after: createLevelTargetDatas(), symbols: allChains.flatMap(\.clearedSymbols)
+            before: goalsBefore, after: createLevelTargetDatas(), symbols: allChains.flatMap(\.clearedSymbols),
+            meadowBlooms: meadowBlooms, rungBells: rungBells, completedPaths: completedPaths,
+            bowlIngredients: bowlIngredients
         )))
         invokeCommand?(.refreshOverlays)
 
@@ -898,10 +917,15 @@ class GameModel: ObservableObject {
         while true {
             let goalsBeforeIngredients = createLevelTargetDatas()
             let beforeDelivery = level.boss
-            let collectedIngredients = level.collectIngredientsAtBottom()
+            let collectedIngredients = level.collectDeliveries()
             guard !collectedIngredients.isEmpty else { break }
-            if let beforeDelivery, let afterDelivery = level.boss, afterDelivery.health < beforeDelivery.health {
-                publishStationDeliveryHit(before: beforeDelivery, after: afterDelivery)
+            let collectedPeach = collectedIngredients.contains(where: \.isPeach)
+            if let beforeDelivery, let afterDelivery = level.boss {
+                if afterDelivery.health < beforeDelivery.health {
+                    publishDeliveryHit(before: beforeDelivery, after: afterDelivery)
+                } else if collectedPeach {
+                    bossStatus = afterDelivery
+                }
             }
             score += Self.ingredientCollectedScore * collectedIngredients.count
             invokeCommand?(.onGoalProgress(GoalProgress.changes(
@@ -909,6 +933,7 @@ class GameModel: ObservableObject {
             )))
             await invokeCommandAsync?(.onIngredientsCollected(collectedIngredients))
             guard isCurrentAttempt(attempt) else { return }
+            if collectedPeach { invokeCommand?(.refreshOverlays) }
 
             let deliveryColumns = level.fillHoles()
             await invokeCommandAsync?(.onFallingSymbols(deliveryColumns))
@@ -922,7 +947,7 @@ class GameModel: ObservableObject {
 
     private static let ingredientCollectedScore = 50
 
-    private func publishStationDeliveryHit(before: BossEncounter, after: BossEncounter) {
+    private func publishDeliveryHit(before: BossEncounter, after: BossEncounter) {
         bossStatus = after
         if after.health == 0 {
             bossEvent = BossEvent(kind: .defeated)
@@ -944,7 +969,10 @@ class GameModel: ObservableObject {
     func beginNextTurn() async {
         guard gameState == .inProgress else { return }
         let attempt = attemptID
-        level.finishArmorTurn()
+        level.finishBoardAction(advancesBellTimer: bossTurnPending)
+        if bossStatus?.revealsPeachBaskets == true || bossStatus?.creditedFeastIngredients.isEmpty == false {
+            bossStatus = level.boss
+        }
         invokeCommand?(.refreshOverlays)
         let advancesBoss = bossTurnPending
         bossTurnPending = false
@@ -971,7 +999,10 @@ class GameModel: ObservableObject {
             if attacked, let kind = level.boss?.configuration.kind {
                 bossEvent = BossEvent(kind: .attack)
                 invokeCommand?(.onBossAttack(kind))
-            } else if let boss = level.boss, boss.movesUntilAttack == 1, !boss.chargeInterrupted {
+            } else if let boss = level.boss, boss.health > 0, boss.movesUntilAttack == 1,
+                      !boss.chargeInterrupted, !boss.isGateOpen,
+                      boss.configuration.kind != .goat || boss.canRaiseMeadowShield,
+                      boss.configuration.kind != .monkey || boss.markedPeachBasket != nil {
                 bossEvent = BossEvent(kind: .windUp)
             }
         }

@@ -1,0 +1,31 @@
+{
+  "tiles": [
+    [0, 1, 1, 1, 1, 1, 0],
+    [1, 9, 1, 1, 1, 1, 1],
+    [1, 1, 1, 1, 1, 9, 1],
+    [1, 1, 1, 1, 5, 1, 1],
+    [1, 1, 5, 1, 6, 1, 1],
+    [1, 1, 1, 1, 1, 1, 1],
+    [0, 1, 1, 1, 1, 1, 0]
+  ],
+  "moves": 16,
+  "levelGoal": {
+    "firstStarScore": 1200,
+    "secondStarScore": 12500,
+    "thirdStarScore": 13000,
+    "levelTarget": {
+      "zodiac": 14
+    }
+  },
+  "difficulty": 2,
+  "possibleSymbols": ["firecracker", "redPocket", "dumpling", "lantern", "zodiac"],
+  "mechanicHint": "Collect Monkey tiles along the two long orchard lanes.",
+  "peachBaskets": [
+    {"column": 1, "row": 5},
+    {"column": 5, "row": 6}
+  ],
+  "peaches": [
+    {"column": 1, "row": 1},
+    {"column": 5, "row": 2}
+  ]
+}

@@ -3,7 +3,7 @@ import XCTest
 
 @MainActor
 final class CapstoneContentTests: XCTestCase {
-    private let chapters = ["Rat", "Ox", "Tiger", "Rabbit", "Dragon", "Snake"]
+    private let chapters = ["Rat", "Ox", "Tiger", "Rabbit", "Dragon", "Snake", "Goat", "Monkey", "Rooster", "Dog", "Pig"]
 
     func testCapstonesMixTwoGiftsWithAvailablePowerActivationGoals() throws {
         for chapter in chapters {
@@ -11,7 +11,8 @@ final class CapstoneContentTests: XCTestCase {
             let data = try XCTUnwrap(LevelData.loadFrom(file: name))
             let target = data.levelGoal.levelTarget
             XCTAssertEqual(target.ingredient, 2)
-            XCTAssertEqual(data.tiles.joined().filter { $0 == Tile.TileType.ingredient.rawValue }.count, 2)
+            let deliveryTiles = data.tiles.joined().filter { $0 == Tile.TileType.ingredient.rawValue }.count
+            XCTAssertEqual(deliveryTiles - (data.peaches?.count ?? 0), 2)
             let powers: [(Int?, Tile.TileType)] = [
                 (target.lightningCombos, .lightning),
                 (target.fiveCombos, .five),
@@ -44,7 +45,8 @@ final class CapstoneContentTests: XCTestCase {
                         XCTAssertEqual(tile, Tile.TileType.normal.rawValue)
                         XCTAssertFalse(ice > 0 && armor > 0)
                     }
-                    if tile == Tile.TileType.ingredient.rawValue {
+                    let isPeach = data.peaches?.contains { $0.column == column && $0.row == row } == true
+                    if tile == Tile.TileType.ingredient.rawValue, !isPeach {
                         XCTAssertLessThan(row, data.tiles.count - 1)
                         for pathRow in (row + 1)..<data.tiles.count {
                             XCTAssertEqual(data.tiles[pathRow][column], Tile.TileType.normal.rawValue,
@@ -78,5 +80,60 @@ final class CapstoneContentTests: XCTestCase {
             level.levelGoal.levelTarget.ingredient = 0
             XCTAssertTrue(level.doesReachLevelTarget())
         }
+    }
+
+    func testGoatCapstoneAlsoRequiresBloomingItsMeadow() throws {
+        let level = try XCTUnwrap(Level(filename: "Goat_Level_20"))
+        XCTAssertGreaterThan(level.levelGoal.levelTarget.meadow ?? 0, 0)
+        level.levelGoal.levelTarget.ingredient = 0
+        level.levelGoal.levelTarget.lightningCombos = 0
+        level.levelGoal.levelTarget.enhancedCombos = 0
+        XCTAssertFalse(level.doesReachLevelTarget())
+        level.levelGoal.levelTarget.meadow = 0
+        XCTAssertTrue(level.doesReachLevelTarget())
+    }
+
+    func testMonkeyCapstoneAlsoRequiresFillingPeachBaskets() throws {
+        let level = try XCTUnwrap(Level(filename: "Monkey_Level_20"))
+        XCTAssertEqual(level.levelGoal.levelTarget.peachDelivery, 3)
+        level.levelGoal.levelTarget.ingredient = 0
+        level.levelGoal.levelTarget.lightningCombos = 0
+        level.levelGoal.levelTarget.enhancedCombos = 0
+        XCTAssertFalse(level.doesReachLevelTarget())
+        level.levelGoal.levelTarget.peachDelivery = 0
+        XCTAssertTrue(level.doesReachLevelTarget())
+    }
+
+    func testRoosterCapstoneAlsoRequiresRingingMorningBells() throws {
+        let level = try XCTUnwrap(Level(filename: "Rooster_Level_20"))
+        XCTAssertEqual(level.levelGoal.levelTarget.morningBells, 5)
+        level.levelGoal.levelTarget.ingredient = 0
+        level.levelGoal.levelTarget.lightningCombos = 0
+        level.levelGoal.levelTarget.enhancedCombos = 0
+        XCTAssertFalse(level.doesReachLevelTarget())
+        level.levelGoal.levelTarget.morningBells = 0
+        XCTAssertTrue(level.doesReachLevelTarget())
+    }
+
+    func testDogCapstoneAlsoRequiresCompletingFortunePaths() throws {
+        let level = try XCTUnwrap(Level(filename: "Dog_Level_20"))
+        XCTAssertEqual(level.levelGoal.levelTarget.fortunePaths, 5)
+        level.levelGoal.levelTarget.ingredient = 0
+        level.levelGoal.levelTarget.lightningCombos = 0
+        level.levelGoal.levelTarget.enhancedCombos = 0
+        XCTAssertFalse(level.doesReachLevelTarget())
+        level.levelGoal.levelTarget.fortunePaths = 0
+        XCTAssertTrue(level.doesReachLevelTarget())
+    }
+
+    func testPigCapstoneAlsoRequiresServingFortuneBowls() throws {
+        let level = try XCTUnwrap(Level(filename: "Pig_Level_20"))
+        XCTAssertEqual(level.levelGoal.levelTarget.fortuneBowls, 5)
+        level.levelGoal.levelTarget.ingredient = 0
+        level.levelGoal.levelTarget.lightningCombos = 0
+        level.levelGoal.levelTarget.enhancedCombos = 0
+        XCTAssertFalse(level.doesReachLevelTarget())
+        level.levelGoal.levelTarget.fortuneBowls = 0
+        XCTAssertTrue(level.doesReachLevelTarget())
     }
 }

@@ -16,10 +16,20 @@ struct LevelTarget: Codable {
     // Positional overlay objective: total jelly layers to clear. Auto-computed from the
     // level's "jelly" grid at load time — level authors don't set this directly.
     var jelly: Int?
+    // Positional objective: total unfinished meadow plots, derived from the level grid.
+    var meadow: Int?
+    // Positional objective: number of bells left to ring.
+    var morningBells: Int?
+    // Positional objective: number of fortune paths left to complete.
+    var fortunePaths: Int?
+    // Recipe objective: number of fortune bowls still to fill.
+    var fortuneBowls: Int?
     // Escort objective: ingredient symbols that must reach the bottom row.
     var ingredient: Int?
     // Marked parcels must reach the bottom station with the matching symbol.
     var stationDelivery: Int?
+    // Peaches fall into baskets on the board. Auto-computed from the initial positions.
+    var peachDelivery: Int?
     // Combo objectives: number of times each special effect must be triggered.
     var lightningCombos: Int?
     var fiveCombos: Int?
@@ -99,6 +109,42 @@ struct LevelTarget: Codable {
                 )
             )
         }
+        if let meadow {
+            levelTargetDatas.append(
+                LevelTargetData(
+                    image: Image(systemName: "camera.macro"),
+                    imageName: "meadow",
+                    targetNum: meadow
+                )
+            )
+        }
+        if let morningBells {
+            levelTargetDatas.append(
+                LevelTargetData(
+                    image: Image(systemName: "bell.fill"),
+                    imageName: "morningBells",
+                    targetNum: morningBells
+                )
+            )
+        }
+        if let fortunePaths {
+            levelTargetDatas.append(
+                LevelTargetData(
+                    image: Image(systemName: "seal.fill"),
+                    imageName: "fortunePaths",
+                    targetNum: fortunePaths
+                )
+            )
+        }
+        if let fortuneBowls {
+            levelTargetDatas.append(
+                LevelTargetData(
+                    image: Image("bowl"),
+                    imageName: "fortuneBowls",
+                    targetNum: fortuneBowls
+                )
+            )
+        }
         if let ingredient {
             levelTargetDatas.append(
                 LevelTargetData(
@@ -114,6 +160,15 @@ struct LevelTarget: Codable {
                     image: Image(systemName: "shippingbox.fill"),
                     imageName: "stationDelivery",
                     targetNum: stationDelivery
+                )
+            )
+        }
+        if let peachDelivery {
+            levelTargetDatas.append(
+                LevelTargetData(
+                    image: Image.image(from: "🍑", fontSize: 40),
+                    imageName: "peachDelivery",
+                    targetNum: peachDelivery
                 )
             )
         }

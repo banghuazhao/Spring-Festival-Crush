@@ -20,15 +20,28 @@ struct BoardAccessibilityCell: Hashable {
         }
 
         if let symbol = level.symbol(atColumn: column, row: row) {
-            parts.append(symbol.deliveryStation.map { String(localized: "Gift for the \($0.displayName) station") }
-                         ?? name(for: symbol.type, zodiac: zodiac))
+            if symbol.isPeach {
+                parts.append(String(localized: "Peach"))
+            } else {
+                parts.append(symbol.deliveryStation.map { String(localized: "Gift for the \($0.displayName) station") }
+                             ?? Self.tileName(for: symbol.type, zodiac: zodiac.zodiacType))
+            }
+            if level.currentFortuneBowl?.ingredients.contains(where: {
+                $0.remaining > 0 && symbol.collectionType.isMatchableTo($0.type)
+            }) == true {
+                parts.append(String(localized: "Bowl ingredient"))
+            }
+            if let boss = level.boss, boss.health > 0,
+               boss.activeFeastMenu.contains(where: { symbol.collectionType.isMatchableTo($0) }) {
+                parts.append(String(localized: "Menu ingredient"))
+            }
             if symbol.iceLayer > 0 {
                 parts.append(String(localized: "Ice layers: \(symbol.iceLayer)"))
             }
             if symbol.armorLayers > 0 {
                 parts.append(String(localized: "Gold frame layers: \(symbol.armorLayers)"))
             }
-            if !symbol.isMovable() {
+            if !symbol.isSwappable {
                 parts.append(String(localized: "Cannot be swapped"))
             }
         } else {
@@ -36,6 +49,49 @@ struct BoardAccessibilityCell: Hashable {
         }
         if tile.jellyCount > 0 {
             parts.append(String(localized: "Moon blossom layers: \(tile.jellyCount)"))
+        }
+        let meadowClears = level.meadowLayersAt(column: column, row: row)
+        if meadowClears > 0 {
+            parts.append(String(localized: "Meadow clears remaining: \(meadowClears)"))
+            if level.boss?.shieldedMeadowRow == row {
+                parts.append(String(localized: "Cloud shield plot"))
+            }
+        }
+        if let bell = level.morningBell(atColumn: column, row: row) {
+            parts.append(String(localized: "Morning bell, adjacent clears remaining: \(bell.clearsRemaining)"))
+            if let moves = bell.movesRemaining {
+                parts.append(String(localized: "Ring within \(moves) moves"))
+            }
+        }
+        if let boss = level.boss, boss.configuration.kind == .rooster, boss.health > 0,
+           !boss.crowInterrupted, boss.nextAttackLane % level.numColumns == column {
+            parts.append(String(localized: "Crow target column"))
+        }
+        if let boss = level.boss, boss.configuration.kind == .dog, boss.health > 0,
+           !boss.isGateOpen, boss.nextAttackLane % level.numColumns == column {
+            parts.append(String(localized: "Gate lock target column"))
+        }
+        let position = BlastPreview.Cell(column: column, row: row)
+        for (pathIndex, path) in level.fortunePaths.enumerated() {
+            guard let stepIndex = path.cells.firstIndex(of: position) else { continue }
+            parts.append(String(localized: "Fortune path \(pathIndex + 1), seal \(stepIndex + 1) of \(path.cells.count)"))
+            if stepIndex < path.clearedCount {
+                parts.append(String(localized: "Seal repaired"))
+            } else if stepIndex == path.clearedCount {
+                parts.append(String(localized: "Next seal"))
+            } else {
+                parts.append(String(localized: "Finish the earlier seals first"))
+            }
+            break
+        }
+        if (level.levelGoal.levelTarget.peachDelivery ?? 0) > 0, level.peachBaskets.contains(position) {
+            if level.boss?.revealsPeachBaskets == true {
+                parts.append(String(localized: "Revealed peach basket"))
+            } else if level.boss?.markedPeachBasket == position {
+                parts.append(String(localized: "Marked peach basket"))
+            } else {
+                parts.append(String(localized: "Peach basket"))
+            }
         }
         if row == 0 {
             if let station = level.deliveryStations[column] {
@@ -51,7 +107,7 @@ struct BoardAccessibilityCell: Hashable {
         return parts.joined(separator: ", ")
     }
 
-    private func name(for type: SymbolType, zodiac: Zodiac) -> String {
+    static func tileName(for type: SymbolType, zodiac: ChineseZodiac) -> String {
         switch type {
         case .unknown:
             String(localized: "Unknown tile")
@@ -66,7 +122,7 @@ struct BoardAccessibilityCell: Hashable {
         case .lantern:
             String(localized: "Lantern")
         case .zodiac:
-            String(localized: "\(zodiac.zodiacType.localizedName) zodiac tile")
+            String(localized: "\(zodiac.localizedName) zodiac tile")
         case .lock:
             String(localized: "Lock, hits remaining: \(1)")
         case .heavyLock:
@@ -82,17 +138,17 @@ struct BoardAccessibilityCell: Hashable {
         case .lightning:
             String(localized: "Lightning")
         case .firecrackerEnhanced:
-            String(localized: "\(name(for: .firecracker, zodiac: zodiac)), Blast Tile")
+            String(localized: "\(tileName(for: .firecracker, zodiac: zodiac)), Blast Tile")
         case .redPocketEnhanced:
-            String(localized: "\(name(for: .redPocket, zodiac: zodiac)), Blast Tile")
+            String(localized: "\(tileName(for: .redPocket, zodiac: zodiac)), Blast Tile")
         case .dumplingEnhanced:
-            String(localized: "\(name(for: .dumpling, zodiac: zodiac)), Blast Tile")
+            String(localized: "\(tileName(for: .dumpling, zodiac: zodiac)), Blast Tile")
         case .bowlEnhanced:
-            String(localized: "\(name(for: .bowl, zodiac: zodiac)), Blast Tile")
+            String(localized: "\(tileName(for: .bowl, zodiac: zodiac)), Blast Tile")
         case .lanternEnhanced:
-            String(localized: "\(name(for: .lantern, zodiac: zodiac)), Blast Tile")
+            String(localized: "\(tileName(for: .lantern, zodiac: zodiac)), Blast Tile")
         case .zodiacEnhanced:
-            String(localized: "\(name(for: .zodiac, zodiac: zodiac)), Blast Tile")
+            String(localized: "\(tileName(for: .zodiac, zodiac: zodiac)), Blast Tile")
         }
     }
 }

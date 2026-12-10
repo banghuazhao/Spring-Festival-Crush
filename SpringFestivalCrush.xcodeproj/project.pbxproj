@@ -7,6 +7,111 @@
 	objects = {
 
 /* Begin PBXBuildFile section */
+		A70C00000000000000010001 /* Pig_Level_1.json in Resources */ = {isa = PBXBuildFile; fileRef = A70C00000000000000000001 /* Pig_Level_1.json */; };
+		A70C00000000000000010002 /* Pig_Level_2.json in Resources */ = {isa = PBXBuildFile; fileRef = A70C00000000000000000002 /* Pig_Level_2.json */; };
+		A70C00000000000000010003 /* Pig_Level_3.json in Resources */ = {isa = PBXBuildFile; fileRef = A70C00000000000000000003 /* Pig_Level_3.json */; };
+		A70C00000000000000010004 /* Pig_Level_4.json in Resources */ = {isa = PBXBuildFile; fileRef = A70C00000000000000000004 /* Pig_Level_4.json */; };
+		A70C00000000000000010005 /* Pig_Level_5.json in Resources */ = {isa = PBXBuildFile; fileRef = A70C00000000000000000005 /* Pig_Level_5.json */; };
+		A70C00000000000000010006 /* Pig_Level_6.json in Resources */ = {isa = PBXBuildFile; fileRef = A70C00000000000000000006 /* Pig_Level_6.json */; };
+		A70C00000000000000010007 /* Pig_Level_7.json in Resources */ = {isa = PBXBuildFile; fileRef = A70C00000000000000000007 /* Pig_Level_7.json */; };
+		A70C00000000000000010008 /* Pig_Level_8.json in Resources */ = {isa = PBXBuildFile; fileRef = A70C00000000000000000008 /* Pig_Level_8.json */; };
+		A70C00000000000000010009 /* Pig_Level_9.json in Resources */ = {isa = PBXBuildFile; fileRef = A70C00000000000000000009 /* Pig_Level_9.json */; };
+		A70C0000000000000001000A /* Pig_Level_10.json in Resources */ = {isa = PBXBuildFile; fileRef = A70C0000000000000000000A /* Pig_Level_10.json */; };
+		A70C0000000000000001000B /* Pig_Level_11.json in Resources */ = {isa = PBXBuildFile; fileRef = A70C0000000000000000000B /* Pig_Level_11.json */; };
+		A70C0000000000000001000C /* Pig_Level_12.json in Resources */ = {isa = PBXBuildFile; fileRef = A70C0000000000000000000C /* Pig_Level_12.json */; };
+		A70C0000000000000001000D /* Pig_Level_13.json in Resources */ = {isa = PBXBuildFile; fileRef = A70C0000000000000000000D /* Pig_Level_13.json */; };
+		A70C0000000000000001000E /* Pig_Level_14.json in Resources */ = {isa = PBXBuildFile; fileRef = A70C0000000000000000000E /* Pig_Level_14.json */; };
+		A70C0000000000000001000F /* Pig_Level_15.json in Resources */ = {isa = PBXBuildFile; fileRef = A70C0000000000000000000F /* Pig_Level_15.json */; };
+		A70C00000000000000010010 /* Pig_Level_16.json in Resources */ = {isa = PBXBuildFile; fileRef = A70C00000000000000000010 /* Pig_Level_16.json */; };
+		A70C00000000000000010011 /* Pig_Level_17.json in Resources */ = {isa = PBXBuildFile; fileRef = A70C00000000000000000011 /* Pig_Level_17.json */; };
+		A70C00000000000000010012 /* Pig_Level_18.json in Resources */ = {isa = PBXBuildFile; fileRef = A70C00000000000000000012 /* Pig_Level_18.json */; };
+		A70C00000000000000010013 /* Pig_Level_19.json in Resources */ = {isa = PBXBuildFile; fileRef = A70C00000000000000000013 /* Pig_Level_19.json */; };
+		A70C00000000000000010014 /* Pig_Level_20.json in Resources */ = {isa = PBXBuildFile; fileRef = A70C00000000000000000014 /* Pig_Level_20.json */; };
+		D51231000000000000010001 /* PigMechanicsTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = D51231000000000000000001 /* PigMechanicsTests.swift */; };
+		A70B00000000000000010001 /* Dog_Level_1.json in Resources */ = {isa = PBXBuildFile; fileRef = A70B00000000000000000001 /* Dog_Level_1.json */; };
+		A70B00000000000000010002 /* Dog_Level_2.json in Resources */ = {isa = PBXBuildFile; fileRef = A70B00000000000000000002 /* Dog_Level_2.json */; };
+		A70B00000000000000010003 /* Dog_Level_3.json in Resources */ = {isa = PBXBuildFile; fileRef = A70B00000000000000000003 /* Dog_Level_3.json */; };
+		A70B00000000000000010004 /* Dog_Level_4.json in Resources */ = {isa = PBXBuildFile; fileRef = A70B00000000000000000004 /* Dog_Level_4.json */; };
+		A70B00000000000000010005 /* Dog_Level_5.json in Resources */ = {isa = PBXBuildFile; fileRef = A70B00000000000000000005 /* Dog_Level_5.json */; };
+		A70B00000000000000010006 /* Dog_Level_6.json in Resources */ = {isa = PBXBuildFile; fileRef = A70B00000000000000000006 /* Dog_Level_6.json */; };
+		A70B00000000000000010007 /* Dog_Level_7.json in Resources */ = {isa = PBXBuildFile; fileRef = A70B00000000000000000007 /* Dog_Level_7.json */; };
+		A70B00000000000000010008 /* Dog_Level_8.json in Resources */ = {isa = PBXBuildFile; fileRef = A70B00000000000000000008 /* Dog_Level_8.json */; };
+		A70B00000000000000010009 /* Dog_Level_9.json in Resources */ = {isa = PBXBuildFile; fileRef = A70B00000000000000000009 /* Dog_Level_9.json */; };
+		A70B0000000000000001000A /* Dog_Level_10.json in Resources */ = {isa = PBXBuildFile; fileRef = A70B0000000000000000000A /* Dog_Level_10.json */; };
+		A70B0000000000000001000B /* Dog_Level_11.json in Resources */ = {isa = PBXBuildFile; fileRef = A70B0000000000000000000B /* Dog_Level_11.json */; };
+		A70B0000000000000001000C /* Dog_Level_12.json in Resources */ = {isa = PBXBuildFile; fileRef = A70B0000000000000000000C /* Dog_Level_12.json */; };
+		A70B0000000000000001000D /* Dog_Level_13.json in Resources */ = {isa = PBXBuildFile; fileRef = A70B0000000000000000000D /* Dog_Level_13.json */; };
+		A70B0000000000000001000E /* Dog_Level_14.json in Resources */ = {isa = PBXBuildFile; fileRef = A70B0000000000000000000E /* Dog_Level_14.json */; };
+		A70B0000000000000001000F /* Dog_Level_15.json in Resources */ = {isa = PBXBuildFile; fileRef = A70B0000000000000000000F /* Dog_Level_15.json */; };
+		A70B00000000000000010010 /* Dog_Level_16.json in Resources */ = {isa = PBXBuildFile; fileRef = A70B00000000000000000010 /* Dog_Level_16.json */; };
+		A70B00000000000000010011 /* Dog_Level_17.json in Resources */ = {isa = PBXBuildFile; fileRef = A70B00000000000000000011 /* Dog_Level_17.json */; };
+		A70B00000000000000010012 /* Dog_Level_18.json in Resources */ = {isa = PBXBuildFile; fileRef = A70B00000000000000000012 /* Dog_Level_18.json */; };
+		A70B00000000000000010013 /* Dog_Level_19.json in Resources */ = {isa = PBXBuildFile; fileRef = A70B00000000000000000013 /* Dog_Level_19.json */; };
+		A70B00000000000000010014 /* Dog_Level_20.json in Resources */ = {isa = PBXBuildFile; fileRef = A70B00000000000000000014 /* Dog_Level_20.json */; };
+		D51230000000000000010001 /* DogMechanicsTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = D51230000000000000000001 /* DogMechanicsTests.swift */; };
+		A70A00000000000000010001 /* Rooster_Level_1.json in Resources */ = {isa = PBXBuildFile; fileRef = A70A00000000000000000001 /* Rooster_Level_1.json */; };
+		A70A00000000000000010002 /* Rooster_Level_2.json in Resources */ = {isa = PBXBuildFile; fileRef = A70A00000000000000000002 /* Rooster_Level_2.json */; };
+		A70A00000000000000010003 /* Rooster_Level_3.json in Resources */ = {isa = PBXBuildFile; fileRef = A70A00000000000000000003 /* Rooster_Level_3.json */; };
+		A70A00000000000000010004 /* Rooster_Level_4.json in Resources */ = {isa = PBXBuildFile; fileRef = A70A00000000000000000004 /* Rooster_Level_4.json */; };
+		A70A00000000000000010005 /* Rooster_Level_5.json in Resources */ = {isa = PBXBuildFile; fileRef = A70A00000000000000000005 /* Rooster_Level_5.json */; };
+		A70A00000000000000010006 /* Rooster_Level_6.json in Resources */ = {isa = PBXBuildFile; fileRef = A70A00000000000000000006 /* Rooster_Level_6.json */; };
+		A70A00000000000000010007 /* Rooster_Level_7.json in Resources */ = {isa = PBXBuildFile; fileRef = A70A00000000000000000007 /* Rooster_Level_7.json */; };
+		A70A00000000000000010008 /* Rooster_Level_8.json in Resources */ = {isa = PBXBuildFile; fileRef = A70A00000000000000000008 /* Rooster_Level_8.json */; };
+		A70A00000000000000010009 /* Rooster_Level_9.json in Resources */ = {isa = PBXBuildFile; fileRef = A70A00000000000000000009 /* Rooster_Level_9.json */; };
+		A70A0000000000000001000A /* Rooster_Level_10.json in Resources */ = {isa = PBXBuildFile; fileRef = A70A0000000000000000000A /* Rooster_Level_10.json */; };
+		A70A0000000000000001000B /* Rooster_Level_11.json in Resources */ = {isa = PBXBuildFile; fileRef = A70A0000000000000000000B /* Rooster_Level_11.json */; };
+		A70A0000000000000001000C /* Rooster_Level_12.json in Resources */ = {isa = PBXBuildFile; fileRef = A70A0000000000000000000C /* Rooster_Level_12.json */; };
+		A70A0000000000000001000D /* Rooster_Level_13.json in Resources */ = {isa = PBXBuildFile; fileRef = A70A0000000000000000000D /* Rooster_Level_13.json */; };
+		A70A0000000000000001000E /* Rooster_Level_14.json in Resources */ = {isa = PBXBuildFile; fileRef = A70A0000000000000000000E /* Rooster_Level_14.json */; };
+		A70A0000000000000001000F /* Rooster_Level_15.json in Resources */ = {isa = PBXBuildFile; fileRef = A70A0000000000000000000F /* Rooster_Level_15.json */; };
+		A70A00000000000000010010 /* Rooster_Level_16.json in Resources */ = {isa = PBXBuildFile; fileRef = A70A00000000000000000010 /* Rooster_Level_16.json */; };
+		A70A00000000000000010011 /* Rooster_Level_17.json in Resources */ = {isa = PBXBuildFile; fileRef = A70A00000000000000000011 /* Rooster_Level_17.json */; };
+		A70A00000000000000010012 /* Rooster_Level_18.json in Resources */ = {isa = PBXBuildFile; fileRef = A70A00000000000000000012 /* Rooster_Level_18.json */; };
+		A70A00000000000000010013 /* Rooster_Level_19.json in Resources */ = {isa = PBXBuildFile; fileRef = A70A00000000000000000013 /* Rooster_Level_19.json */; };
+		A70A00000000000000010014 /* Rooster_Level_20.json in Resources */ = {isa = PBXBuildFile; fileRef = A70A00000000000000000014 /* Rooster_Level_20.json */; };
+		D51229000000000000010001 /* RoosterMechanicsTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = D51229000000000000000001 /* RoosterMechanicsTests.swift */; };
+		D51228000000000000010001 /* MonkeyMechanicsTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = D51228000000000000000001 /* MonkeyMechanicsTests.swift */; };
+		A70900000000000000010001 /* Monkey_Level_1.json in Resources */ = {isa = PBXBuildFile; fileRef = A70900000000000000000001 /* Monkey_Level_1.json */; };
+		A70900000000000000010002 /* Monkey_Level_2.json in Resources */ = {isa = PBXBuildFile; fileRef = A70900000000000000000002 /* Monkey_Level_2.json */; };
+		A70900000000000000010003 /* Monkey_Level_3.json in Resources */ = {isa = PBXBuildFile; fileRef = A70900000000000000000003 /* Monkey_Level_3.json */; };
+		A70900000000000000010004 /* Monkey_Level_4.json in Resources */ = {isa = PBXBuildFile; fileRef = A70900000000000000000004 /* Monkey_Level_4.json */; };
+		A70900000000000000010005 /* Monkey_Level_5.json in Resources */ = {isa = PBXBuildFile; fileRef = A70900000000000000000005 /* Monkey_Level_5.json */; };
+		A70900000000000000010006 /* Monkey_Level_6.json in Resources */ = {isa = PBXBuildFile; fileRef = A70900000000000000000006 /* Monkey_Level_6.json */; };
+		A70900000000000000010007 /* Monkey_Level_7.json in Resources */ = {isa = PBXBuildFile; fileRef = A70900000000000000000007 /* Monkey_Level_7.json */; };
+		A70900000000000000010008 /* Monkey_Level_8.json in Resources */ = {isa = PBXBuildFile; fileRef = A70900000000000000000008 /* Monkey_Level_8.json */; };
+		A70900000000000000010009 /* Monkey_Level_9.json in Resources */ = {isa = PBXBuildFile; fileRef = A70900000000000000000009 /* Monkey_Level_9.json */; };
+		A7090000000000000001000A /* Monkey_Level_10.json in Resources */ = {isa = PBXBuildFile; fileRef = A7090000000000000000000A /* Monkey_Level_10.json */; };
+		A7090000000000000001000B /* Monkey_Level_11.json in Resources */ = {isa = PBXBuildFile; fileRef = A7090000000000000000000B /* Monkey_Level_11.json */; };
+		A7090000000000000001000C /* Monkey_Level_12.json in Resources */ = {isa = PBXBuildFile; fileRef = A7090000000000000000000C /* Monkey_Level_12.json */; };
+		A7090000000000000001000D /* Monkey_Level_13.json in Resources */ = {isa = PBXBuildFile; fileRef = A7090000000000000000000D /* Monkey_Level_13.json */; };
+		A7090000000000000001000E /* Monkey_Level_14.json in Resources */ = {isa = PBXBuildFile; fileRef = A7090000000000000000000E /* Monkey_Level_14.json */; };
+		A7090000000000000001000F /* Monkey_Level_15.json in Resources */ = {isa = PBXBuildFile; fileRef = A7090000000000000000000F /* Monkey_Level_15.json */; };
+		A70900000000000000010010 /* Monkey_Level_16.json in Resources */ = {isa = PBXBuildFile; fileRef = A70900000000000000000010 /* Monkey_Level_16.json */; };
+		A70900000000000000010011 /* Monkey_Level_17.json in Resources */ = {isa = PBXBuildFile; fileRef = A70900000000000000000011 /* Monkey_Level_17.json */; };
+		A70900000000000000010012 /* Monkey_Level_18.json in Resources */ = {isa = PBXBuildFile; fileRef = A70900000000000000000012 /* Monkey_Level_18.json */; };
+		A70900000000000000010013 /* Monkey_Level_19.json in Resources */ = {isa = PBXBuildFile; fileRef = A70900000000000000000013 /* Monkey_Level_19.json */; };
+		A70900000000000000010014 /* Monkey_Level_20.json in Resources */ = {isa = PBXBuildFile; fileRef = A70900000000000000000014 /* Monkey_Level_20.json */; };
+		D51227000000000000010001 /* GoatMechanicsTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = D51227000000000000000001 /* GoatMechanicsTests.swift */; };
+		A70800000000000000010001 /* Goat_Level_1.json in Resources */ = {isa = PBXBuildFile; fileRef = A70800000000000000000001 /* Goat_Level_1.json */; };
+		A70800000000000000010002 /* Goat_Level_2.json in Resources */ = {isa = PBXBuildFile; fileRef = A70800000000000000000002 /* Goat_Level_2.json */; };
+		A70800000000000000010003 /* Goat_Level_3.json in Resources */ = {isa = PBXBuildFile; fileRef = A70800000000000000000003 /* Goat_Level_3.json */; };
+		A70800000000000000010004 /* Goat_Level_4.json in Resources */ = {isa = PBXBuildFile; fileRef = A70800000000000000000004 /* Goat_Level_4.json */; };
+		A70800000000000000010005 /* Goat_Level_5.json in Resources */ = {isa = PBXBuildFile; fileRef = A70800000000000000000005 /* Goat_Level_5.json */; };
+		A70800000000000000010006 /* Goat_Level_6.json in Resources */ = {isa = PBXBuildFile; fileRef = A70800000000000000000006 /* Goat_Level_6.json */; };
+		A70800000000000000010007 /* Goat_Level_7.json in Resources */ = {isa = PBXBuildFile; fileRef = A70800000000000000000007 /* Goat_Level_7.json */; };
+		A70800000000000000010008 /* Goat_Level_8.json in Resources */ = {isa = PBXBuildFile; fileRef = A70800000000000000000008 /* Goat_Level_8.json */; };
+		A70800000000000000010009 /* Goat_Level_9.json in Resources */ = {isa = PBXBuildFile; fileRef = A70800000000000000000009 /* Goat_Level_9.json */; };
+		A7080000000000000001000A /* Goat_Level_10.json in Resources */ = {isa = PBXBuildFile; fileRef = A7080000000000000000000A /* Goat_Level_10.json */; };
+		A7080000000000000001000B /* Goat_Level_11.json in Resources */ = {isa = PBXBuildFile; fileRef = A7080000000000000000000B /* Goat_Level_11.json */; };
+		A7080000000000000001000C /* Goat_Level_12.json in Resources */ = {isa = PBXBuildFile; fileRef = A7080000000000000000000C /* Goat_Level_12.json */; };
+		A7080000000000000001000D /* Goat_Level_13.json in Resources */ = {isa = PBXBuildFile; fileRef = A7080000000000000000000D /* Goat_Level_13.json */; };
+		A7080000000000000001000E /* Goat_Level_14.json in Resources */ = {isa = PBXBuildFile; fileRef = A7080000000000000000000E /* Goat_Level_14.json */; };
+		A7080000000000000001000F /* Goat_Level_15.json in Resources */ = {isa = PBXBuildFile; fileRef = A7080000000000000000000F /* Goat_Level_15.json */; };
+		A70800000000000000010010 /* Goat_Level_16.json in Resources */ = {isa = PBXBuildFile; fileRef = A70800000000000000000010 /* Goat_Level_16.json */; };
+		A70800000000000000010011 /* Goat_Level_17.json in Resources */ = {isa = PBXBuildFile; fileRef = A70800000000000000000011 /* Goat_Level_17.json */; };
+		A70800000000000000010012 /* Goat_Level_18.json in Resources */ = {isa = PBXBuildFile; fileRef = A70800000000000000000012 /* Goat_Level_18.json */; };
+		A70800000000000000010013 /* Goat_Level_19.json in Resources */ = {isa = PBXBuildFile; fileRef = A70800000000000000000013 /* Goat_Level_19.json */; };
+		A70800000000000000010014 /* Goat_Level_20.json in Resources */ = {isa = PBXBuildFile; fileRef = A70800000000000000000014 /* Goat_Level_20.json */; };
 		A70F00000000000000010001 /* Horse_Level_1.json in Resources */ = {isa = PBXBuildFile; fileRef = A70F00000000000000000001 /* Horse_Level_1.json */; };
 		A70F00000000000000010002 /* Horse_Level_2.json in Resources */ = {isa = PBXBuildFile; fileRef = A70F00000000000000000002 /* Horse_Level_2.json */; };
 		A70F00000000000000010003 /* Horse_Level_3.json in Resources */ = {isa = PBXBuildFile; fileRef = A70F00000000000000000003 /* Horse_Level_3.json */; };
@@ -363,6 +468,111 @@
 /* End PBXBuildFile section */
 
 /* Begin PBXFileReference section */
+		A70C00000000000000000001 /* Pig_Level_1.json */ = {isa = PBXFileReference; lastKnownFileType = text.json; path = Pig_Level_1.json; sourceTree = "<group>"; };
+		A70C00000000000000000002 /* Pig_Level_2.json */ = {isa = PBXFileReference; lastKnownFileType = text.json; path = Pig_Level_2.json; sourceTree = "<group>"; };
+		A70C00000000000000000003 /* Pig_Level_3.json */ = {isa = PBXFileReference; lastKnownFileType = text.json; path = Pig_Level_3.json; sourceTree = "<group>"; };
+		A70C00000000000000000004 /* Pig_Level_4.json */ = {isa = PBXFileReference; lastKnownFileType = text.json; path = Pig_Level_4.json; sourceTree = "<group>"; };
+		A70C00000000000000000005 /* Pig_Level_5.json */ = {isa = PBXFileReference; lastKnownFileType = text.json; path = Pig_Level_5.json; sourceTree = "<group>"; };
+		A70C00000000000000000006 /* Pig_Level_6.json */ = {isa = PBXFileReference; lastKnownFileType = text.json; path = Pig_Level_6.json; sourceTree = "<group>"; };
+		A70C00000000000000000007 /* Pig_Level_7.json */ = {isa = PBXFileReference; lastKnownFileType = text.json; path = Pig_Level_7.json; sourceTree = "<group>"; };
+		A70C00000000000000000008 /* Pig_Level_8.json */ = {isa = PBXFileReference; lastKnownFileType = text.json; path = Pig_Level_8.json; sourceTree = "<group>"; };
+		A70C00000000000000000009 /* Pig_Level_9.json */ = {isa = PBXFileReference; lastKnownFileType = text.json; path = Pig_Level_9.json; sourceTree = "<group>"; };
+		A70C0000000000000000000A /* Pig_Level_10.json */ = {isa = PBXFileReference; lastKnownFileType = text.json; path = Pig_Level_10.json; sourceTree = "<group>"; };
+		A70C0000000000000000000B /* Pig_Level_11.json */ = {isa = PBXFileReference; lastKnownFileType = text.json; path = Pig_Level_11.json; sourceTree = "<group>"; };
+		A70C0000000000000000000C /* Pig_Level_12.json */ = {isa = PBXFileReference; lastKnownFileType = text.json; path = Pig_Level_12.json; sourceTree = "<group>"; };
+		A70C0000000000000000000D /* Pig_Level_13.json */ = {isa = PBXFileReference; lastKnownFileType = text.json; path = Pig_Level_13.json; sourceTree = "<group>"; };
+		A70C0000000000000000000E /* Pig_Level_14.json */ = {isa = PBXFileReference; lastKnownFileType = text.json; path = Pig_Level_14.json; sourceTree = "<group>"; };
+		A70C0000000000000000000F /* Pig_Level_15.json */ = {isa = PBXFileReference; lastKnownFileType = text.json; path = Pig_Level_15.json; sourceTree = "<group>"; };
+		A70C00000000000000000010 /* Pig_Level_16.json */ = {isa = PBXFileReference; lastKnownFileType = text.json; path = Pig_Level_16.json; sourceTree = "<group>"; };
+		A70C00000000000000000011 /* Pig_Level_17.json */ = {isa = PBXFileReference; lastKnownFileType = text.json; path = Pig_Level_17.json; sourceTree = "<group>"; };
+		A70C00000000000000000012 /* Pig_Level_18.json */ = {isa = PBXFileReference; lastKnownFileType = text.json; path = Pig_Level_18.json; sourceTree = "<group>"; };
+		A70C00000000000000000013 /* Pig_Level_19.json */ = {isa = PBXFileReference; lastKnownFileType = text.json; path = Pig_Level_19.json; sourceTree = "<group>"; };
+		A70C00000000000000000014 /* Pig_Level_20.json */ = {isa = PBXFileReference; lastKnownFileType = text.json; path = Pig_Level_20.json; sourceTree = "<group>"; };
+		D51231000000000000000001 /* PigMechanicsTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SpringFestivalCrushTests/PigMechanicsTests.swift; sourceTree = SOURCE_ROOT; };
+		A70B00000000000000000001 /* Dog_Level_1.json */ = {isa = PBXFileReference; lastKnownFileType = text.json; path = Dog_Level_1.json; sourceTree = "<group>"; };
+		A70B00000000000000000002 /* Dog_Level_2.json */ = {isa = PBXFileReference; lastKnownFileType = text.json; path = Dog_Level_2.json; sourceTree = "<group>"; };
+		A70B00000000000000000003 /* Dog_Level_3.json */ = {isa = PBXFileReference; lastKnownFileType = text.json; path = Dog_Level_3.json; sourceTree = "<group>"; };
+		A70B00000000000000000004 /* Dog_Level_4.json */ = {isa = PBXFileReference; lastKnownFileType = text.json; path = Dog_Level_4.json; sourceTree = "<group>"; };
+		A70B00000000000000000005 /* Dog_Level_5.json */ = {isa = PBXFileReference; lastKnownFileType = text.json; path = Dog_Level_5.json; sourceTree = "<group>"; };
+		A70B00000000000000000006 /* Dog_Level_6.json */ = {isa = PBXFileReference; lastKnownFileType = text.json; path = Dog_Level_6.json; sourceTree = "<group>"; };
+		A70B00000000000000000007 /* Dog_Level_7.json */ = {isa = PBXFileReference; lastKnownFileType = text.json; path = Dog_Level_7.json; sourceTree = "<group>"; };
+		A70B00000000000000000008 /* Dog_Level_8.json */ = {isa = PBXFileReference; lastKnownFileType = text.json; path = Dog_Level_8.json; sourceTree = "<group>"; };
+		A70B00000000000000000009 /* Dog_Level_9.json */ = {isa = PBXFileReference; lastKnownFileType = text.json; path = Dog_Level_9.json; sourceTree = "<group>"; };
+		A70B0000000000000000000A /* Dog_Level_10.json */ = {isa = PBXFileReference; lastKnownFileType = text.json; path = Dog_Level_10.json; sourceTree = "<group>"; };
+		A70B0000000000000000000B /* Dog_Level_11.json */ = {isa = PBXFileReference; lastKnownFileType = text.json; path = Dog_Level_11.json; sourceTree = "<group>"; };
+		A70B0000000000000000000C /* Dog_Level_12.json */ = {isa = PBXFileReference; lastKnownFileType = text.json; path = Dog_Level_12.json; sourceTree = "<group>"; };
+		A70B0000000000000000000D /* Dog_Level_13.json */ = {isa = PBXFileReference; lastKnownFileType = text.json; path = Dog_Level_13.json; sourceTree = "<group>"; };
+		A70B0000000000000000000E /* Dog_Level_14.json */ = {isa = PBXFileReference; lastKnownFileType = text.json; path = Dog_Level_14.json; sourceTree = "<group>"; };
+		A70B0000000000000000000F /* Dog_Level_15.json */ = {isa = PBXFileReference; lastKnownFileType = text.json; path = Dog_Level_15.json; sourceTree = "<group>"; };
+		A70B00000000000000000010 /* Dog_Level_16.json */ = {isa = PBXFileReference; lastKnownFileType = text.json; path = Dog_Level_16.json; sourceTree = "<group>"; };
+		A70B00000000000000000011 /* Dog_Level_17.json */ = {isa = PBXFileReference; lastKnownFileType = text.json; path = Dog_Level_17.json; sourceTree = "<group>"; };
+		A70B00000000000000000012 /* Dog_Level_18.json */ = {isa = PBXFileReference; lastKnownFileType = text.json; path = Dog_Level_18.json; sourceTree = "<group>"; };
+		A70B00000000000000000013 /* Dog_Level_19.json */ = {isa = PBXFileReference; lastKnownFileType = text.json; path = Dog_Level_19.json; sourceTree = "<group>"; };
+		A70B00000000000000000014 /* Dog_Level_20.json */ = {isa = PBXFileReference; lastKnownFileType = text.json; path = Dog_Level_20.json; sourceTree = "<group>"; };
+		D51230000000000000000001 /* DogMechanicsTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SpringFestivalCrushTests/DogMechanicsTests.swift; sourceTree = SOURCE_ROOT; };
+		A70A00000000000000000001 /* Rooster_Level_1.json */ = {isa = PBXFileReference; lastKnownFileType = text.json; path = Rooster_Level_1.json; sourceTree = "<group>"; };
+		A70A00000000000000000002 /* Rooster_Level_2.json */ = {isa = PBXFileReference; lastKnownFileType = text.json; path = Rooster_Level_2.json; sourceTree = "<group>"; };
+		A70A00000000000000000003 /* Rooster_Level_3.json */ = {isa = PBXFileReference; lastKnownFileType = text.json; path = Rooster_Level_3.json; sourceTree = "<group>"; };
+		A70A00000000000000000004 /* Rooster_Level_4.json */ = {isa = PBXFileReference; lastKnownFileType = text.json; path = Rooster_Level_4.json; sourceTree = "<group>"; };
+		A70A00000000000000000005 /* Rooster_Level_5.json */ = {isa = PBXFileReference; lastKnownFileType = text.json; path = Rooster_Level_5.json; sourceTree = "<group>"; };
+		A70A00000000000000000006 /* Rooster_Level_6.json */ = {isa = PBXFileReference; lastKnownFileType = text.json; path = Rooster_Level_6.json; sourceTree = "<group>"; };
+		A70A00000000000000000007 /* Rooster_Level_7.json */ = {isa = PBXFileReference; lastKnownFileType = text.json; path = Rooster_Level_7.json; sourceTree = "<group>"; };
+		A70A00000000000000000008 /* Rooster_Level_8.json */ = {isa = PBXFileReference; lastKnownFileType = text.json; path = Rooster_Level_8.json; sourceTree = "<group>"; };
+		A70A00000000000000000009 /* Rooster_Level_9.json */ = {isa = PBXFileReference; lastKnownFileType = text.json; path = Rooster_Level_9.json; sourceTree = "<group>"; };
+		A70A0000000000000000000A /* Rooster_Level_10.json */ = {isa = PBXFileReference; lastKnownFileType = text.json; path = Rooster_Level_10.json; sourceTree = "<group>"; };
+		A70A0000000000000000000B /* Rooster_Level_11.json */ = {isa = PBXFileReference; lastKnownFileType = text.json; path = Rooster_Level_11.json; sourceTree = "<group>"; };
+		A70A0000000000000000000C /* Rooster_Level_12.json */ = {isa = PBXFileReference; lastKnownFileType = text.json; path = Rooster_Level_12.json; sourceTree = "<group>"; };
+		A70A0000000000000000000D /* Rooster_Level_13.json */ = {isa = PBXFileReference; lastKnownFileType = text.json; path = Rooster_Level_13.json; sourceTree = "<group>"; };
+		A70A0000000000000000000E /* Rooster_Level_14.json */ = {isa = PBXFileReference; lastKnownFileType = text.json; path = Rooster_Level_14.json; sourceTree = "<group>"; };
+		A70A0000000000000000000F /* Rooster_Level_15.json */ = {isa = PBXFileReference; lastKnownFileType = text.json; path = Rooster_Level_15.json; sourceTree = "<group>"; };
+		A70A00000000000000000010 /* Rooster_Level_16.json */ = {isa = PBXFileReference; lastKnownFileType = text.json; path = Rooster_Level_16.json; sourceTree = "<group>"; };
+		A70A00000000000000000011 /* Rooster_Level_17.json */ = {isa = PBXFileReference; lastKnownFileType = text.json; path = Rooster_Level_17.json; sourceTree = "<group>"; };
+		A70A00000000000000000012 /* Rooster_Level_18.json */ = {isa = PBXFileReference; lastKnownFileType = text.json; path = Rooster_Level_18.json; sourceTree = "<group>"; };
+		A70A00000000000000000013 /* Rooster_Level_19.json */ = {isa = PBXFileReference; lastKnownFileType = text.json; path = Rooster_Level_19.json; sourceTree = "<group>"; };
+		A70A00000000000000000014 /* Rooster_Level_20.json */ = {isa = PBXFileReference; lastKnownFileType = text.json; path = Rooster_Level_20.json; sourceTree = "<group>"; };
+		D51229000000000000000001 /* RoosterMechanicsTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SpringFestivalCrushTests/RoosterMechanicsTests.swift; sourceTree = SOURCE_ROOT; };
+		D51228000000000000000001 /* MonkeyMechanicsTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SpringFestivalCrushTests/MonkeyMechanicsTests.swift; sourceTree = SOURCE_ROOT; };
+		A70900000000000000000001 /* Monkey_Level_1.json */ = {isa = PBXFileReference; lastKnownFileType = text.json; path = Monkey_Level_1.json; sourceTree = "<group>"; };
+		A70900000000000000000002 /* Monkey_Level_2.json */ = {isa = PBXFileReference; lastKnownFileType = text.json; path = Monkey_Level_2.json; sourceTree = "<group>"; };
+		A70900000000000000000003 /* Monkey_Level_3.json */ = {isa = PBXFileReference; lastKnownFileType = text.json; path = Monkey_Level_3.json; sourceTree = "<group>"; };
+		A70900000000000000000004 /* Monkey_Level_4.json */ = {isa = PBXFileReference; lastKnownFileType = text.json; path = Monkey_Level_4.json; sourceTree = "<group>"; };
+		A70900000000000000000005 /* Monkey_Level_5.json */ = {isa = PBXFileReference; lastKnownFileType = text.json; path = Monkey_Level_5.json; sourceTree = "<group>"; };
+		A70900000000000000000006 /* Monkey_Level_6.json */ = {isa = PBXFileReference; lastKnownFileType = text.json; path = Monkey_Level_6.json; sourceTree = "<group>"; };
+		A70900000000000000000007 /* Monkey_Level_7.json */ = {isa = PBXFileReference; lastKnownFileType = text.json; path = Monkey_Level_7.json; sourceTree = "<group>"; };
+		A70900000000000000000008 /* Monkey_Level_8.json */ = {isa = PBXFileReference; lastKnownFileType = text.json; path = Monkey_Level_8.json; sourceTree = "<group>"; };
+		A70900000000000000000009 /* Monkey_Level_9.json */ = {isa = PBXFileReference; lastKnownFileType = text.json; path = Monkey_Level_9.json; sourceTree = "<group>"; };
+		A7090000000000000000000A /* Monkey_Level_10.json */ = {isa = PBXFileReference; lastKnownFileType = text.json; path = Monkey_Level_10.json; sourceTree = "<group>"; };
+		A7090000000000000000000B /* Monkey_Level_11.json */ = {isa = PBXFileReference; lastKnownFileType = text.json; path = Monkey_Level_11.json; sourceTree = "<group>"; };
+		A7090000000000000000000C /* Monkey_Level_12.json */ = {isa = PBXFileReference; lastKnownFileType = text.json; path = Monkey_Level_12.json; sourceTree = "<group>"; };
+		A7090000000000000000000D /* Monkey_Level_13.json */ = {isa = PBXFileReference; lastKnownFileType = text.json; path = Monkey_Level_13.json; sourceTree = "<group>"; };
+		A7090000000000000000000E /* Monkey_Level_14.json */ = {isa = PBXFileReference; lastKnownFileType = text.json; path = Monkey_Level_14.json; sourceTree = "<group>"; };
+		A7090000000000000000000F /* Monkey_Level_15.json */ = {isa = PBXFileReference; lastKnownFileType = text.json; path = Monkey_Level_15.json; sourceTree = "<group>"; };
+		A70900000000000000000010 /* Monkey_Level_16.json */ = {isa = PBXFileReference; lastKnownFileType = text.json; path = Monkey_Level_16.json; sourceTree = "<group>"; };
+		A70900000000000000000011 /* Monkey_Level_17.json */ = {isa = PBXFileReference; lastKnownFileType = text.json; path = Monkey_Level_17.json; sourceTree = "<group>"; };
+		A70900000000000000000012 /* Monkey_Level_18.json */ = {isa = PBXFileReference; lastKnownFileType = text.json; path = Monkey_Level_18.json; sourceTree = "<group>"; };
+		A70900000000000000000013 /* Monkey_Level_19.json */ = {isa = PBXFileReference; lastKnownFileType = text.json; path = Monkey_Level_19.json; sourceTree = "<group>"; };
+		A70900000000000000000014 /* Monkey_Level_20.json */ = {isa = PBXFileReference; lastKnownFileType = text.json; path = Monkey_Level_20.json; sourceTree = "<group>"; };
+		D51227000000000000000001 /* GoatMechanicsTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SpringFestivalCrushTests/GoatMechanicsTests.swift; sourceTree = SOURCE_ROOT; };
+		A70800000000000000000001 /* Goat_Level_1.json */ = {isa = PBXFileReference; lastKnownFileType = text.json; path = Goat_Level_1.json; sourceTree = "<group>"; };
+		A70800000000000000000002 /* Goat_Level_2.json */ = {isa = PBXFileReference; lastKnownFileType = text.json; path = Goat_Level_2.json; sourceTree = "<group>"; };
+		A70800000000000000000003 /* Goat_Level_3.json */ = {isa = PBXFileReference; lastKnownFileType = text.json; path = Goat_Level_3.json; sourceTree = "<group>"; };
+		A70800000000000000000004 /* Goat_Level_4.json */ = {isa = PBXFileReference; lastKnownFileType = text.json; path = Goat_Level_4.json; sourceTree = "<group>"; };
+		A70800000000000000000005 /* Goat_Level_5.json */ = {isa = PBXFileReference; lastKnownFileType = text.json; path = Goat_Level_5.json; sourceTree = "<group>"; };
+		A70800000000000000000006 /* Goat_Level_6.json */ = {isa = PBXFileReference; lastKnownFileType = text.json; path = Goat_Level_6.json; sourceTree = "<group>"; };
+		A70800000000000000000007 /* Goat_Level_7.json */ = {isa = PBXFileReference; lastKnownFileType = text.json; path = Goat_Level_7.json; sourceTree = "<group>"; };
+		A70800000000000000000008 /* Goat_Level_8.json */ = {isa = PBXFileReference; lastKnownFileType = text.json; path = Goat_Level_8.json; sourceTree = "<group>"; };
+		A70800000000000000000009 /* Goat_Level_9.json */ = {isa = PBXFileReference; lastKnownFileType = text.json; path = Goat_Level_9.json; sourceTree = "<group>"; };
+		A7080000000000000000000A /* Goat_Level_10.json */ = {isa = PBXFileReference; lastKnownFileType = text.json; path = Goat_Level_10.json; sourceTree = "<group>"; };
+		A7080000000000000000000B /* Goat_Level_11.json */ = {isa = PBXFileReference; lastKnownFileType = text.json; path = Goat_Level_11.json; sourceTree = "<group>"; };
+		A7080000000000000000000C /* Goat_Level_12.json */ = {isa = PBXFileReference; lastKnownFileType = text.json; path = Goat_Level_12.json; sourceTree = "<group>"; };
+		A7080000000000000000000D /* Goat_Level_13.json */ = {isa = PBXFileReference; lastKnownFileType = text.json; path = Goat_Level_13.json; sourceTree = "<group>"; };
+		A7080000000000000000000E /* Goat_Level_14.json */ = {isa = PBXFileReference; lastKnownFileType = text.json; path = Goat_Level_14.json; sourceTree = "<group>"; };
+		A7080000000000000000000F /* Goat_Level_15.json */ = {isa = PBXFileReference; lastKnownFileType = text.json; path = Goat_Level_15.json; sourceTree = "<group>"; };
+		A70800000000000000000010 /* Goat_Level_16.json */ = {isa = PBXFileReference; lastKnownFileType = text.json; path = Goat_Level_16.json; sourceTree = "<group>"; };
+		A70800000000000000000011 /* Goat_Level_17.json */ = {isa = PBXFileReference; lastKnownFileType = text.json; path = Goat_Level_17.json; sourceTree = "<group>"; };
+		A70800000000000000000012 /* Goat_Level_18.json */ = {isa = PBXFileReference; lastKnownFileType = text.json; path = Goat_Level_18.json; sourceTree = "<group>"; };
+		A70800000000000000000013 /* Goat_Level_19.json */ = {isa = PBXFileReference; lastKnownFileType = text.json; path = Goat_Level_19.json; sourceTree = "<group>"; };
+		A70800000000000000000014 /* Goat_Level_20.json */ = {isa = PBXFileReference; lastKnownFileType = text.json; path = Goat_Level_20.json; sourceTree = "<group>"; };
 		A70F00000000000000000001 /* Horse_Level_1.json */ = {isa = PBXFileReference; lastKnownFileType = text.json; path = Horse_Level_1.json; sourceTree = "<group>"; };
 		A70F00000000000000000002 /* Horse_Level_2.json */ = {isa = PBXFileReference; lastKnownFileType = text.json; path = Horse_Level_2.json; sourceTree = "<group>"; };
 		A70F00000000000000000003 /* Horse_Level_3.json */ = {isa = PBXFileReference; lastKnownFileType = text.json; path = Horse_Level_3.json; sourceTree = "<group>"; };
@@ -740,6 +950,141 @@
 /* End PBXFrameworksBuildPhase section */
 
 /* Begin PBXGroup section */
+		A70C00000000000000000000 /* Pig */ = {
+			isa = PBXGroup;
+			children = (
+				A70C00000000000000000001 /* Pig_Level_1.json */,
+				A70C00000000000000000002 /* Pig_Level_2.json */,
+				A70C00000000000000000003 /* Pig_Level_3.json */,
+				A70C00000000000000000004 /* Pig_Level_4.json */,
+				A70C00000000000000000005 /* Pig_Level_5.json */,
+				A70C00000000000000000006 /* Pig_Level_6.json */,
+				A70C00000000000000000007 /* Pig_Level_7.json */,
+				A70C00000000000000000008 /* Pig_Level_8.json */,
+				A70C00000000000000000009 /* Pig_Level_9.json */,
+				A70C0000000000000000000A /* Pig_Level_10.json */,
+				A70C0000000000000000000B /* Pig_Level_11.json */,
+				A70C0000000000000000000C /* Pig_Level_12.json */,
+				A70C0000000000000000000D /* Pig_Level_13.json */,
+				A70C0000000000000000000E /* Pig_Level_14.json */,
+				A70C0000000000000000000F /* Pig_Level_15.json */,
+				A70C00000000000000000010 /* Pig_Level_16.json */,
+				A70C00000000000000000011 /* Pig_Level_17.json */,
+				A70C00000000000000000012 /* Pig_Level_18.json */,
+				A70C00000000000000000013 /* Pig_Level_19.json */,
+				A70C00000000000000000014 /* Pig_Level_20.json */,
+			);
+			path = Pig;
+			sourceTree = "<group>";
+		};
+		A70B00000000000000000000 /* Dog */ = {
+			isa = PBXGroup;
+			children = (
+				A70B00000000000000000001 /* Dog_Level_1.json */,
+				A70B00000000000000000002 /* Dog_Level_2.json */,
+				A70B00000000000000000003 /* Dog_Level_3.json */,
+				A70B00000000000000000004 /* Dog_Level_4.json */,
+				A70B00000000000000000005 /* Dog_Level_5.json */,
+				A70B00000000000000000006 /* Dog_Level_6.json */,
+				A70B00000000000000000007 /* Dog_Level_7.json */,
+				A70B00000000000000000008 /* Dog_Level_8.json */,
+				A70B00000000000000000009 /* Dog_Level_9.json */,
+				A70B0000000000000000000A /* Dog_Level_10.json */,
+				A70B0000000000000000000B /* Dog_Level_11.json */,
+				A70B0000000000000000000C /* Dog_Level_12.json */,
+				A70B0000000000000000000D /* Dog_Level_13.json */,
+				A70B0000000000000000000E /* Dog_Level_14.json */,
+				A70B0000000000000000000F /* Dog_Level_15.json */,
+				A70B00000000000000000010 /* Dog_Level_16.json */,
+				A70B00000000000000000011 /* Dog_Level_17.json */,
+				A70B00000000000000000012 /* Dog_Level_18.json */,
+				A70B00000000000000000013 /* Dog_Level_19.json */,
+				A70B00000000000000000014 /* Dog_Level_20.json */,
+			);
+			path = Dog;
+			sourceTree = "<group>";
+		};
+		A70A00000000000000000000 /* Rooster */ = {
+			isa = PBXGroup;
+			children = (
+				A70A00000000000000000001 /* Rooster_Level_1.json */,
+				A70A00000000000000000002 /* Rooster_Level_2.json */,
+				A70A00000000000000000003 /* Rooster_Level_3.json */,
+				A70A00000000000000000004 /* Rooster_Level_4.json */,
+				A70A00000000000000000005 /* Rooster_Level_5.json */,
+				A70A00000000000000000006 /* Rooster_Level_6.json */,
+				A70A00000000000000000007 /* Rooster_Level_7.json */,
+				A70A00000000000000000008 /* Rooster_Level_8.json */,
+				A70A00000000000000000009 /* Rooster_Level_9.json */,
+				A70A0000000000000000000A /* Rooster_Level_10.json */,
+				A70A0000000000000000000B /* Rooster_Level_11.json */,
+				A70A0000000000000000000C /* Rooster_Level_12.json */,
+				A70A0000000000000000000D /* Rooster_Level_13.json */,
+				A70A0000000000000000000E /* Rooster_Level_14.json */,
+				A70A0000000000000000000F /* Rooster_Level_15.json */,
+				A70A00000000000000000010 /* Rooster_Level_16.json */,
+				A70A00000000000000000011 /* Rooster_Level_17.json */,
+				A70A00000000000000000012 /* Rooster_Level_18.json */,
+				A70A00000000000000000013 /* Rooster_Level_19.json */,
+				A70A00000000000000000014 /* Rooster_Level_20.json */,
+			);
+			path = Rooster;
+			sourceTree = "<group>";
+		};
+		A70900000000000000000000 /* Monkey */ = {
+			isa = PBXGroup;
+			children = (
+				A70900000000000000000001 /* Monkey_Level_1.json */,
+				A70900000000000000000002 /* Monkey_Level_2.json */,
+				A70900000000000000000003 /* Monkey_Level_3.json */,
+				A70900000000000000000004 /* Monkey_Level_4.json */,
+				A70900000000000000000005 /* Monkey_Level_5.json */,
+				A70900000000000000000006 /* Monkey_Level_6.json */,
+				A70900000000000000000007 /* Monkey_Level_7.json */,
+				A70900000000000000000008 /* Monkey_Level_8.json */,
+				A70900000000000000000009 /* Monkey_Level_9.json */,
+				A7090000000000000000000A /* Monkey_Level_10.json */,
+				A7090000000000000000000B /* Monkey_Level_11.json */,
+				A7090000000000000000000C /* Monkey_Level_12.json */,
+				A7090000000000000000000D /* Monkey_Level_13.json */,
+				A7090000000000000000000E /* Monkey_Level_14.json */,
+				A7090000000000000000000F /* Monkey_Level_15.json */,
+				A70900000000000000000010 /* Monkey_Level_16.json */,
+				A70900000000000000000011 /* Monkey_Level_17.json */,
+				A70900000000000000000012 /* Monkey_Level_18.json */,
+				A70900000000000000000013 /* Monkey_Level_19.json */,
+				A70900000000000000000014 /* Monkey_Level_20.json */,
+			);
+			path = Monkey;
+			sourceTree = "<group>";
+		};
+		A70800000000000000000000 /* Goat */ = {
+			isa = PBXGroup;
+			children = (
+				A70800000000000000000001 /* Goat_Level_1.json */,
+				A70800000000000000000002 /* Goat_Level_2.json */,
+				A70800000000000000000003 /* Goat_Level_3.json */,
+				A70800000000000000000004 /* Goat_Level_4.json */,
+				A70800000000000000000005 /* Goat_Level_5.json */,
+				A70800000000000000000006 /* Goat_Level_6.json */,
+				A70800000000000000000007 /* Goat_Level_7.json */,
+				A70800000000000000000008 /* Goat_Level_8.json */,
+				A70800000000000000000009 /* Goat_Level_9.json */,
+				A7080000000000000000000A /* Goat_Level_10.json */,
+				A7080000000000000000000B /* Goat_Level_11.json */,
+				A7080000000000000000000C /* Goat_Level_12.json */,
+				A7080000000000000000000D /* Goat_Level_13.json */,
+				A7080000000000000000000E /* Goat_Level_14.json */,
+				A7080000000000000000000F /* Goat_Level_15.json */,
+				A70800000000000000000010 /* Goat_Level_16.json */,
+				A70800000000000000000011 /* Goat_Level_17.json */,
+				A70800000000000000000012 /* Goat_Level_18.json */,
+				A70800000000000000000013 /* Goat_Level_19.json */,
+				A70800000000000000000014 /* Goat_Level_20.json */,
+			);
+			path = Goat;
+			sourceTree = "<group>";
+		};
 		A70F00000000000000000000 /* Horse */ = {
 			isa = PBXGroup;
 			children = (
@@ -903,6 +1248,11 @@
 				9955DB8923D7E420007786D5 /* SpringFestivalCrush */,
 				C20260914000000000000002 /* ReleaseRegressionTests.swift */,
 				D51226000000000000000003 /* PowerUpWorkshopTests.swift */,
+				D51227000000000000000001 /* GoatMechanicsTests.swift */,
+				D51228000000000000000001 /* MonkeyMechanicsTests.swift */,
+				D51229000000000000000001 /* RoosterMechanicsTests.swift */,
+				D51230000000000000000001 /* DogMechanicsTests.swift */,
+				D51231000000000000000001 /* PigMechanicsTests.swift */,
 				C260913C0000000000000001,
 				C2609250A3A3000000000000 /* FestivalFeaturesTests.swift */,
 				9955DB8823D7E420007786D5 /* Products */,
@@ -1167,6 +1517,11 @@
 				8CB9827601C54448B24277A5 /* Tiger */,
 				705571FD2D9CFB6814BB29F6 /* Rabbit */,
 				A70F00000000000000000000 /* Horse */,
+				A70800000000000000000000 /* Goat */,
+				A70900000000000000000000 /* Monkey */,
+				A70A00000000000000000000 /* Rooster */,
+				A70B00000000000000000000 /* Dog */,
+				A70C00000000000000000000 /* Pig */,
 			);
 			path = Levels;
 			sourceTree = "<group>";
@@ -1438,6 +1793,106 @@
 				A70F00000000000000010012 /* Horse_Level_18.json in Resources */,
 				A70F00000000000000010013 /* Horse_Level_19.json in Resources */,
 				A70F00000000000000010014 /* Horse_Level_20.json in Resources */,
+				A70800000000000000010001 /* Goat_Level_1.json in Resources */,
+				A70800000000000000010002 /* Goat_Level_2.json in Resources */,
+				A70800000000000000010003 /* Goat_Level_3.json in Resources */,
+				A70800000000000000010004 /* Goat_Level_4.json in Resources */,
+				A70800000000000000010005 /* Goat_Level_5.json in Resources */,
+				A70800000000000000010006 /* Goat_Level_6.json in Resources */,
+				A70800000000000000010007 /* Goat_Level_7.json in Resources */,
+				A70800000000000000010008 /* Goat_Level_8.json in Resources */,
+				A70800000000000000010009 /* Goat_Level_9.json in Resources */,
+				A7080000000000000001000A /* Goat_Level_10.json in Resources */,
+				A7080000000000000001000B /* Goat_Level_11.json in Resources */,
+				A7080000000000000001000C /* Goat_Level_12.json in Resources */,
+				A7080000000000000001000D /* Goat_Level_13.json in Resources */,
+				A7080000000000000001000E /* Goat_Level_14.json in Resources */,
+				A7080000000000000001000F /* Goat_Level_15.json in Resources */,
+				A70800000000000000010010 /* Goat_Level_16.json in Resources */,
+				A70800000000000000010011 /* Goat_Level_17.json in Resources */,
+				A70800000000000000010012 /* Goat_Level_18.json in Resources */,
+				A70800000000000000010013 /* Goat_Level_19.json in Resources */,
+				A70800000000000000010014 /* Goat_Level_20.json in Resources */,
+				A70900000000000000010001 /* Monkey_Level_1.json in Resources */,
+				A70900000000000000010002 /* Monkey_Level_2.json in Resources */,
+				A70900000000000000010003 /* Monkey_Level_3.json in Resources */,
+				A70900000000000000010004 /* Monkey_Level_4.json in Resources */,
+				A70900000000000000010005 /* Monkey_Level_5.json in Resources */,
+				A70900000000000000010006 /* Monkey_Level_6.json in Resources */,
+				A70900000000000000010007 /* Monkey_Level_7.json in Resources */,
+				A70900000000000000010008 /* Monkey_Level_8.json in Resources */,
+				A70900000000000000010009 /* Monkey_Level_9.json in Resources */,
+				A7090000000000000001000A /* Monkey_Level_10.json in Resources */,
+				A7090000000000000001000B /* Monkey_Level_11.json in Resources */,
+				A7090000000000000001000C /* Monkey_Level_12.json in Resources */,
+				A7090000000000000001000D /* Monkey_Level_13.json in Resources */,
+				A7090000000000000001000E /* Monkey_Level_14.json in Resources */,
+				A7090000000000000001000F /* Monkey_Level_15.json in Resources */,
+				A70900000000000000010010 /* Monkey_Level_16.json in Resources */,
+				A70900000000000000010011 /* Monkey_Level_17.json in Resources */,
+				A70900000000000000010012 /* Monkey_Level_18.json in Resources */,
+				A70900000000000000010013 /* Monkey_Level_19.json in Resources */,
+				A70900000000000000010014 /* Monkey_Level_20.json in Resources */,
+				A70A00000000000000010001 /* Rooster_Level_1.json in Resources */,
+				A70A00000000000000010002 /* Rooster_Level_2.json in Resources */,
+				A70A00000000000000010003 /* Rooster_Level_3.json in Resources */,
+				A70A00000000000000010004 /* Rooster_Level_4.json in Resources */,
+				A70A00000000000000010005 /* Rooster_Level_5.json in Resources */,
+				A70A00000000000000010006 /* Rooster_Level_6.json in Resources */,
+				A70A00000000000000010007 /* Rooster_Level_7.json in Resources */,
+				A70A00000000000000010008 /* Rooster_Level_8.json in Resources */,
+				A70A00000000000000010009 /* Rooster_Level_9.json in Resources */,
+				A70A0000000000000001000A /* Rooster_Level_10.json in Resources */,
+				A70A0000000000000001000B /* Rooster_Level_11.json in Resources */,
+				A70A0000000000000001000C /* Rooster_Level_12.json in Resources */,
+				A70A0000000000000001000D /* Rooster_Level_13.json in Resources */,
+				A70A0000000000000001000E /* Rooster_Level_14.json in Resources */,
+				A70A0000000000000001000F /* Rooster_Level_15.json in Resources */,
+				A70A00000000000000010010 /* Rooster_Level_16.json in Resources */,
+				A70A00000000000000010011 /* Rooster_Level_17.json in Resources */,
+				A70A00000000000000010012 /* Rooster_Level_18.json in Resources */,
+				A70A00000000000000010013 /* Rooster_Level_19.json in Resources */,
+				A70A00000000000000010014 /* Rooster_Level_20.json in Resources */,
+				A70B00000000000000010001 /* Dog_Level_1.json in Resources */,
+				A70B00000000000000010002 /* Dog_Level_2.json in Resources */,
+				A70B00000000000000010003 /* Dog_Level_3.json in Resources */,
+				A70B00000000000000010004 /* Dog_Level_4.json in Resources */,
+				A70B00000000000000010005 /* Dog_Level_5.json in Resources */,
+				A70B00000000000000010006 /* Dog_Level_6.json in Resources */,
+				A70B00000000000000010007 /* Dog_Level_7.json in Resources */,
+				A70B00000000000000010008 /* Dog_Level_8.json in Resources */,
+				A70B00000000000000010009 /* Dog_Level_9.json in Resources */,
+				A70B0000000000000001000A /* Dog_Level_10.json in Resources */,
+				A70B0000000000000001000B /* Dog_Level_11.json in Resources */,
+				A70B0000000000000001000C /* Dog_Level_12.json in Resources */,
+				A70B0000000000000001000D /* Dog_Level_13.json in Resources */,
+				A70B0000000000000001000E /* Dog_Level_14.json in Resources */,
+				A70B0000000000000001000F /* Dog_Level_15.json in Resources */,
+				A70B00000000000000010010 /* Dog_Level_16.json in Resources */,
+				A70B00000000000000010011 /* Dog_Level_17.json in Resources */,
+				A70B00000000000000010012 /* Dog_Level_18.json in Resources */,
+				A70B00000000000000010013 /* Dog_Level_19.json in Resources */,
+				A70B00000000000000010014 /* Dog_Level_20.json in Resources */,
+				A70C00000000000000010001 /* Pig_Level_1.json in Resources */,
+				A70C00000000000000010002 /* Pig_Level_2.json in Resources */,
+				A70C00000000000000010003 /* Pig_Level_3.json in Resources */,
+				A70C00000000000000010004 /* Pig_Level_4.json in Resources */,
+				A70C00000000000000010005 /* Pig_Level_5.json in Resources */,
+				A70C00000000000000010006 /* Pig_Level_6.json in Resources */,
+				A70C00000000000000010007 /* Pig_Level_7.json in Resources */,
+				A70C00000000000000010008 /* Pig_Level_8.json in Resources */,
+				A70C00000000000000010009 /* Pig_Level_9.json in Resources */,
+				A70C0000000000000001000A /* Pig_Level_10.json in Resources */,
+				A70C0000000000000001000B /* Pig_Level_11.json in Resources */,
+				A70C0000000000000001000C /* Pig_Level_12.json in Resources */,
+				A70C0000000000000001000D /* Pig_Level_13.json in Resources */,
+				A70C0000000000000001000E /* Pig_Level_14.json in Resources */,
+				A70C0000000000000001000F /* Pig_Level_15.json in Resources */,
+				A70C00000000000000010010 /* Pig_Level_16.json in Resources */,
+				A70C00000000000000010011 /* Pig_Level_17.json in Resources */,
+				A70C00000000000000010012 /* Pig_Level_18.json in Resources */,
+				A70C00000000000000010013 /* Pig_Level_19.json in Resources */,
+				A70C00000000000000010014 /* Pig_Level_20.json in Resources */,
 				D51022000000000000010004 /* Rat_Level_18.json in Resources */,
 				D51022000000000000010005 /* Rat_Level_19.json in Resources */,
 				D51022000000000000010006 /* Ox_Level_18.json in Resources */,
@@ -1561,7 +2016,7 @@
 
 /* Begin PBXSourcesBuildPhase section */
 		C20260914000000000000005 = {isa = PBXSourcesBuildPhase; buildActionMask = 2147483647; files = (
-				D51300000000000000010006 /* PremiumAndCollectionTests.swift in Sources */,D51105000000000000010012 /* SpeechAccessibilityPreferenceTests.swift in Sources */, D5110500000000000001000F /* BoardScoutingAccessibilityTests.swift in Sources */, D5110500000000000001000E /* BoardAccessibilityBlastSummaryTests.swift in Sources */, D5110500000000000001000D /* BoardAccessibilityGoalSummaryTests.swift in Sources */, D51105000000000000010009 /* TimedLevelAccessibilityTests.swift in Sources */, D51105000000000000010006 /* BoardAccessibilityTests.swift in Sources */, D5102300000000000001000A /* RetryAdviceTests.swift in Sources */, D5102300000000000001000B /* BoardScoutingLayoutTests.swift in Sources */, D5102300000000000001000C /* CapstoneContentTests.swift in Sources */, D5102200000000000001000C /* GoalAwareHintTests.swift in Sources */, D5102200000000000001000D /* DeliveryTeachingTests.swift in Sources */, D5102200000000000001000E /* MasteryDeliveryContentTests.swift in Sources */, D5102200000000000001000F /* MasteryDeliveryRulesTests.swift in Sources */, D5102100000000000001000E /* ChocolateTurnCadenceTests.swift in Sources */, D5102100000000000001000C /* ExpansionContentTests.swift in Sources */, D5102100000000000001000D /* BlastPreviewInteractionTests.swift in Sources */, D51226000000000000010003 /* PowerUpWorkshopTests.swift in Sources */, C20260914000000000000001, C260913D0000000000000001, C2609250B3B3000000000000, 7E127E7FCDD0CC4F55870073 /* LevelSimulator.swift */, 1F282741F9922248CEC7C1AE /* LevelBalanceTests.swift */); runOnlyForDeploymentPostprocessing = 0; };
+				D51300000000000000010006 /* PremiumAndCollectionTests.swift in Sources */,D51105000000000000010012 /* SpeechAccessibilityPreferenceTests.swift in Sources */, D5110500000000000001000F /* BoardScoutingAccessibilityTests.swift in Sources */, D5110500000000000001000E /* BoardAccessibilityBlastSummaryTests.swift in Sources */, D5110500000000000001000D /* BoardAccessibilityGoalSummaryTests.swift in Sources */, D51105000000000000010009 /* TimedLevelAccessibilityTests.swift in Sources */, D51105000000000000010006 /* BoardAccessibilityTests.swift in Sources */, D5102300000000000001000A /* RetryAdviceTests.swift in Sources */, D5102300000000000001000B /* BoardScoutingLayoutTests.swift in Sources */, D5102300000000000001000C /* CapstoneContentTests.swift in Sources */, D5102200000000000001000C /* GoalAwareHintTests.swift in Sources */, D5102200000000000001000D /* DeliveryTeachingTests.swift in Sources */, D5102200000000000001000E /* MasteryDeliveryContentTests.swift in Sources */, D5102200000000000001000F /* MasteryDeliveryRulesTests.swift in Sources */, D5102100000000000001000E /* ChocolateTurnCadenceTests.swift in Sources */, D5102100000000000001000C /* ExpansionContentTests.swift in Sources */, D5102100000000000001000D /* BlastPreviewInteractionTests.swift in Sources */, D51226000000000000010003 /* PowerUpWorkshopTests.swift in Sources */, D51227000000000000010001 /* GoatMechanicsTests.swift in Sources */, D51228000000000000010001 /* MonkeyMechanicsTests.swift in Sources */, D51229000000000000010001 /* RoosterMechanicsTests.swift in Sources */, D51230000000000000010001 /* DogMechanicsTests.swift in Sources */, D51231000000000000010001 /* PigMechanicsTests.swift in Sources */, C20260914000000000000001, C260913D0000000000000001, C2609250B3B3000000000000, 7E127E7FCDD0CC4F55870073 /* LevelSimulator.swift */, 1F282741F9922248CEC7C1AE /* LevelBalanceTests.swift */); runOnlyForDeploymentPostprocessing = 0; };
 		9955DB8323D7E420007786D5 /* Sources */ = {
 			isa = PBXSourcesBuildPhase;
 			buildActionMask = 2147483647;

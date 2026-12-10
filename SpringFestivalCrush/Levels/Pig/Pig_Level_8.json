@@ -1,0 +1,37 @@
+{
+  "tiles": [
+    [0, 0, 1, 1, 1, 0, 0],
+    [0, 1, 1, 1, 1, 1, 0],
+    [1, 5, 1, 1, 1, 1, 1],
+    [1, 1, 6, 1, 1, 6, 1],
+    [1, 1, 1, 1, 5, 1, 1],
+    [1, 5, 1, 0, 1, 1, 1],
+    [1, 1, 1, 0, 1, 1, 1]
+  ],
+  "moves": 15,
+  "levelGoal": {
+    "firstStarScore": 850,
+    "secondStarScore": 5200,
+    "thirdStarScore": 7200,
+    "levelTarget": {
+      "jelly": 4
+    }
+  },
+  "difficulty": 3,
+  "possibleSymbols": ["firecracker", "redPocket", "dumpling", "lantern", "zodiac"],
+  "mechanicHint": "Clear around the double notch to reach the blossoms and fill the bowls.",
+  "fortuneBowls": [
+    [{"symbol": "dumpling", "count": 5}, {"symbol": "redPocket", "count": 4}],
+    [{"symbol": "lantern", "count": 5}, {"symbol": "firecracker", "count": 4}],
+    [{"symbol": "zodiac", "count": 4}, {"symbol": "dumpling", "count": 3}, {"symbol": "redPocket", "count": 3}]
+  ],
+  "jelly": [
+    [0, 0, 0, 0, 0, 0, 0],
+    [0, 0, 0, 0, 0, 0, 0],
+    [0, 0, 0, 0, 0, 0, 0],
+    [0, 1, 0, 0, 1, 0, 0],
+    [0, 0, 0, 0, 0, 1, 0],
+    [0, 0, 1, 0, 0, 0, 0],
+    [0, 0, 0, 0, 0, 0, 0]
+  ]
+}

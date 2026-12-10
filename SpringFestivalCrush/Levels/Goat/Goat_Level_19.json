@@ -1,0 +1,32 @@
+{
+  "tiles": [
+    [0, 1, 1, 1, 1, 1, 0],
+    [1, 9, 1, 1, 1, 9, 1],
+    [1, 1, 1, 1, 1, 1, 1],
+    [5, 1, 1, 1, 1, 1, 5],
+    [1, 1, 1, 1, 1, 1, 1],
+    [1, 1, 1, 1, 1, 1, 1],
+    [1, 1, 1, 1, 1, 1, 1]
+  ],
+  "moves": 15,
+  "levelGoal": {
+    "firstStarScore": 1400,
+    "secondStarScore": 7400,
+    "thirdStarScore": 12400,
+    "levelTarget": {
+      "ingredient": 2
+    }
+  },
+  "difficulty": 5,
+  "possibleSymbols": ["firecracker", "redPocket", "lantern", "zodiac"],
+  "mechanicHint": "Make repeated clears through the two lower beds as you bring both gifts to the bottom.",
+  "meadow": [
+    [0, 0, 0, 0, 0, 0, 0],
+    [0, 0, 0, 0, 0, 0, 0],
+    [0, 0, 0, 0, 0, 0, 0],
+    [0, 0, 2, 0, 2, 0, 0],
+    [0, 2, 0, 0, 0, 2, 0],
+    [0, 0, 2, 0, 2, 0, 0],
+    [0, 0, 0, 0, 0, 0, 0]
+  ]
+}

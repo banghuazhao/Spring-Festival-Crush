@@ -1,0 +1,30 @@
+{
+  "tiles": [
+    [1, 1, 1, 1, 1, 1, 1, 1],
+    [1, 1, 1, 1, 1, 1, 1, 1],
+    [1, 5, 1, 1, 1, 1, 4, 1],
+    [0, 1, 1, 0, 0, 1, 1, 0],
+    [1, 6, 1, 1, 1, 1, 5, 1],
+    [1, 1, 1, 1, 1, 6, 1, 1],
+    [1, 1, 5, 1, 1, 4, 1, 1],
+    [0, 1, 1, 1, 1, 1, 1, 0]
+  ],
+  "moves": 16,
+  "levelGoal": {
+    "firstStarScore": 1200,
+    "secondStarScore": 15700,
+    "thirdStarScore": 17400,
+    "levelTarget": {
+      "fiveCombos": 1
+    }
+  },
+  "difficulty": 3,
+  "possibleSymbols": ["firecracker", "redPocket", "dumpling", "lantern", "zodiac"],
+  "mechanicHint": "Trigger a Lucky Five on a color that is still needed.",
+  "fortuneBowls": [
+    [{"symbol": "firecracker", "count": 5}, {"symbol": "redPocket", "count": 4}],
+    [{"symbol": "zodiac", "count": 5}, {"symbol": "lantern", "count": 4}],
+    [{"symbol": "dumpling", "count": 4}, {"symbol": "firecracker", "count": 4}, {"symbol": "redPocket", "count": 3}],
+    [{"symbol": "lantern", "count": 4}, {"symbol": "zodiac", "count": 4}]
+  ]
+}

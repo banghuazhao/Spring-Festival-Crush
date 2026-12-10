@@ -18,7 +18,7 @@
 ## ✨ Features
 
 * 🎉 **Festive Theme**: Dive into the spirit of the Spring Festival with themed levels and elements that bring the celebration to life.
-* 🧩 **Challenging Gameplay**: Explore 140 levels across seven zodiac chapters, from Rat to Horse, including compact tactical boards, alternate guardian arenas, power-up mastery missions, gift deliveries and mixed-goal capstones.
+* 🧩 **Challenging Gameplay**: Explore 240 levels across all twelve zodiac chapters, from Rat to Pig, including compact tactical boards, alternate guardian arenas, power-up mastery missions, gift deliveries and mixed-goal capstones.
 * ⚡ **Smooth Experience**: Enjoy fluid animations and intuitive controls for a seamless gaming experience.
 * 🎵 **Immersive Audio**: Experience traditional Chinese music and sound effects that enhance the festive atmosphere.
 * 🌟 **Multiple Zodiac Themes**: Play through different Chinese zodiac animal themes with unique challenges.
@@ -37,6 +37,11 @@
 * ⚡ **Power-Up Mastery**: Complete activation missions with direct powers, pairings and chain reactions.
 * 🎁 **Gift Delivery**: Open paths to the bottom exits or collect a gift directly with a special blast or Hammer.
 * 🐴 **Sunrise Meadows**: Route marked gifts to matching Sun, Moon, and Cloud stations. Deliver to the Sunrise Horse’s highlighted checkpoint to stop its next charge.
+* 🐑 **Peach Blossom Hills**: Clear tiles on marked meadow plots across moves to grow flowers. Bloom a flower in the highlighted row to open the Cloud Goat’s shield.
+* 🐵 **Peachwood Village**: Clear tiles below peaches so they fall into baskets anywhere on the board. Aim for the marked basket or set off a cascade to reveal the Peachwood Monkey’s decoys.
+* 🐔 **Dawn Pavilion**: Clear beside morning bells to ring them before their charge expires. Swap two power-ups to interrupt the Golden Rooster’s next crow.
+* 🐶 **Fortune Courtyard**: Clear glowing seals in order to restore Fortune Paths and collect their pouches. Complete a path to open the Gatekeeper Dog’s gate and strengthen Dog matches.
+* 🐷 **Prosperity Springs**: Serve Fortune Bowls by matching the ingredients in each recipe. Clear both tiles on the Fortune Pig’s rotating menu in one move to open its shield.
 * 💡 **Goal-Aware Hints**: Quiet move outlines consider the goals still unfinished on the board.
 * 🏮 **Chapter Capstones**: Put gift delivery and power-up mastery together in each chapter's level 20.
 * 🗺️ **Board Scouting**: Inspect fixed obstacles, overlays, gifts and starting powers before playing; random tile spaces stay neutral.
@@ -90,7 +95,7 @@ The game is available for download on the App Store. Click the link below to dow
 
 ### VoiceOver
 
-The puzzle board exposes tiles in reading order, with rows numbered from the top and columns from the left. Each tile announces its type, protection layers, moon blossoms, and gift exits. Double-tap a tile to select it, then double-tap a neighbor to swap; double-tap the selected tile again to cancel. The Actions rotor also offers **Swap up/down/left/right**, **Suggest a move**, and **Read board status**. With Festival Hammer selected, double-tap a tile to use it. Ruyi Swap uses the same selection and directional actions as a normal move.
+The puzzle board exposes tiles in reading order, with rows numbered from the top and columns from the left. Each tile announces its type and local objectives, including protection layers, morning bell timers, fortune seal order, and gift exits. Double-tap a tile to select it, then double-tap a neighbor to swap; double-tap the selected tile again to cancel. The Actions rotor also offers **Swap up/down/left/right**, **Suggest a move**, and **Read board status**. With Festival Hammer selected, double-tap a tile to use it. Ruyi Swap uses the same selection and directional actions as a normal move.
 
 Use **Preview up/down/left/right** on a power-up or its neighbor to hear the direct blast area before deciding to swap. **Read preview details** lists the affected rows and column ranges, preserving holes in shaped boards. Previews do not select tiles, spend moves, or use tools. Protection can absorb hits, and reactions or falling tiles can extend the result. A preview expires when gameplay changes its board, tool mode, or level, or when gameplay pauses.
 

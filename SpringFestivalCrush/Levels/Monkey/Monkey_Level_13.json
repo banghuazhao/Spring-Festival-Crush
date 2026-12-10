@@ -1,0 +1,42 @@
+{
+  "tiles": [
+    [0, 0, 1, 1, 1, 1, 1, 0, 0],
+    [0, 1, 9, 1, 9, 1, 1, 1, 0],
+    [1, 1, 1, 1, 1, 1, 9, 1, 1],
+    [1, 1, 1, 5, 1, 1, 1, 1, 1],
+    [1, 1, 1, 1, 1, 5, 1, 1, 1],
+    [1, 1, 1, 1, 1, 1, 1, 1, 1],
+    [1, 1, 1, 1, 4, 1, 1, 1, 1],
+    [0, 1, 1, 1, 1, 1, 1, 1, 0]
+  ],
+  "moves": 16,
+  "levelGoal": {
+    "firstStarScore": 1500,
+    "secondStarScore": 10600,
+    "thirdStarScore": 12100,
+    "levelTarget": {}
+  },
+  "difficulty": 5,
+  "possibleSymbols": ["firecracker", "redPocket", "dumpling", "lantern", "zodiac"],
+  "mechanicHint": "Clear the Moon Blossoms between the orchard chutes while lowering the three peaches.",
+  "peachBaskets": [
+    {"column": 2, "row": 6},
+    {"column": 4, "row": 5},
+    {"column": 6, "row": 7}
+  ],
+  "peaches": [
+    {"column": 2, "row": 1},
+    {"column": 4, "row": 1},
+    {"column": 6, "row": 2}
+  ],
+  "jelly": [
+    [0, 0, 0, 0, 0, 0, 0, 0, 0],
+    [0, 0, 0, 0, 0, 0, 0, 0, 0],
+    [0, 0, 0, 0, 0, 0, 0, 0, 0],
+    [0, 0, 0, 0, 0, 0, 0, 0, 0],
+    [0, 1, 0, 0, 0, 0, 0, 1, 0],
+    [0, 0, 0, 2, 0, 1, 0, 0, 0],
+    [0, 0, 0, 0, 0, 0, 0, 0, 0],
+    [0, 0, 0, 0, 0, 0, 0, 0, 0]
+  ]
+}

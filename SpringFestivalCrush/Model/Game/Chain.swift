@@ -14,7 +14,7 @@ class Chain: Hashable, CustomStringConvertible {
     // Keep the original match geometry for special creation; only cleared pieces score goals.
     var resistedSymbols = Set<ObjectIdentifier>()
     var clearedSymbols: [Symbol] {
-        symbols.filter { $0.deliveryStation == nil && !resistedSymbols.contains(ObjectIdentifier($0)) }
+        symbols.filter { !$0.mustReachDestination && !resistedSymbols.contains(ObjectIdentifier($0)) }
     }
 
     enum ChainType: CustomStringConvertible {

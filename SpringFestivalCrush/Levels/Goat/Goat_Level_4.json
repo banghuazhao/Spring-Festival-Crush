@@ -1,0 +1,32 @@
+{
+  "tiles": [
+    [1, 1, 1, 1, 1, 1, 1],
+    [1, 1, 1, 1, 1, 5, 1],
+    [1, 1, 1, 1, 1, 1, 1],
+    [1, 1, 1, 2, 1, 1, 1],
+    [1, 1, 1, 1, 1, 1, 1],
+    [1, 5, 1, 1, 1, 1, 1],
+    [1, 1, 1, 1, 1, 1, 1]
+  ],
+  "moves": 13,
+  "levelGoal": {
+    "firstStarScore": 1100,
+    "secondStarScore": 5800,
+    "thirdStarScore": 6600,
+    "levelTarget": {
+      "lock": 1
+    }
+  },
+  "difficulty": 2,
+  "possibleSymbols": ["firecracker", "redPocket", "dumpling", "lantern", "zodiac"],
+  "mechanicHint": "Open the center lock and bloom the four plots around it.",
+  "meadow": [
+    [0, 0, 0, 0, 0, 0, 0],
+    [0, 0, 0, 0, 0, 0, 0],
+    [0, 0, 0, 1, 0, 0, 0],
+    [0, 0, 2, 0, 2, 0, 0],
+    [0, 0, 0, 1, 0, 0, 0],
+    [0, 0, 0, 0, 0, 0, 0],
+    [0, 0, 0, 0, 0, 0, 0]
+  ]
+}

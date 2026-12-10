@@ -118,7 +118,7 @@ final class ExpansionContentTests: XCTestCase {
         XCTAssertEqual(curriculum.introductions[.chocolate], introduction)
         XCTAssertTrue(curriculum.introduces(.chocolate, at: introduction))
         XCTAssertEqual(curriculum.order.filter { curriculum.lessons(for: $0).contains(.chocolate) },
-                       [introduction])
+                       [introduction, LevelRef(zodiac: .goat, number: 11)])
         XCTAssertFalse(curriculum.isUnlocked(.chocolate) { ref in
             ref.zodiac == .rabbit && ref.number <= 15
         })
@@ -126,7 +126,7 @@ final class ExpansionContentTests: XCTestCase {
     }
 
     func testPreplacedEnhancedTilesMatchTheNewBoardsColorPalettes() throws {
-        for chapter in ["Rat", "Ox", "Tiger", "Rabbit", "Dragon", "Snake"] {
+        for chapter in ["Rat", "Ox", "Tiger", "Rabbit", "Dragon", "Snake", "Goat", "Monkey", "Rooster", "Dog", "Pig"] {
             for number in 16...17 {
                 let name = "\(chapter)_Level_\(number)"
                 let data = try XCTUnwrap(LevelData.loadFrom(file: name))
@@ -134,6 +134,109 @@ final class ExpansionContentTests: XCTestCase {
                     XCTAssertTrue(data.possibleSymbols?.contains("firecracker") == true,
                                   "\(name) preplaces a firecracker Enhanced tile, so it needs a matching color")
                 }
+            }
+        }
+    }
+
+    func testGoatCurriculumIntroducesFlowersBeforeTheGuardian() throws {
+        let introduction = LevelRef(zodiac: .goat, number: 1)
+        let secondLesson = LevelRef(zodiac: .goat, number: 2)
+        let guardian = LevelRef(zodiac: .goat, number: 15)
+        let curriculum = RuleCurriculum.shared
+        XCTAssertEqual(curriculum.introductions[.meadow], introduction)
+        XCTAssertEqual(curriculum.order.filter { curriculum.lessons(for: $0).contains(.meadow) },
+                       [introduction, secondLesson])
+        XCTAssertEqual(curriculum.introductions[.goatGuardian], guardian)
+        XCTAssertEqual(curriculum.order.filter { curriculum.lessons(for: $0).contains(.goatGuardian) },
+                       [guardian])
+
+        for number in 1...20 {
+            let filename = "Goat_Level_\(number)"
+            let data = try XCTUnwrap(LevelData.loadFrom(file: filename), filename)
+            let meadow = try XCTUnwrap(data.meadow, filename)
+            let plots = meadow.joined().filter { $0 > 0 }.count
+            XCTAssertGreaterThan(plots, 0, filename)
+            let level = try XCTUnwrap(Level(filename: filename), filename)
+            XCTAssertEqual(level.levelGoal.levelTarget.meadow, plots, filename)
+        }
+    }
+
+    func testMonkeyBoardsKeepEachPeachAboveABasket() throws {
+        for number in 1...20 {
+            let filename = "Monkey_Level_\(number)"
+            let data = try XCTUnwrap(LevelData.loadFrom(file: filename), filename)
+            let peaches = try XCTUnwrap(data.peaches, filename)
+            let baskets = try XCTUnwrap(data.peachBaskets, filename)
+            XCTAssertFalse(peaches.isEmpty, filename)
+            for peach in peaches {
+                XCTAssertTrue(baskets.contains { $0.column == peach.column && $0.row > peach.row }, filename)
+            }
+            let level = try XCTUnwrap(Level(filename: filename), filename)
+            XCTAssertEqual(level.levelGoal.levelTarget.peachDelivery, peaches.count, filename)
+        }
+    }
+
+    func testRoosterBoardsDeriveBellGoalsFromTheTerrain() throws {
+        for number in 1...20 {
+            let filename = "Rooster_Level_\(number)"
+            let data = try XCTUnwrap(LevelData.loadFrom(file: filename), filename)
+            let bells = try XCTUnwrap(data.morningBells, filename)
+            let authored = bells.joined().filter { $0 > 0 }
+            XCTAssertFalse(authored.isEmpty, filename)
+            if number == 1 {
+                XCTAssertEqual(authored, [1], filename)
+            } else {
+                XCTAssertTrue(authored.contains(2), filename)
+            }
+            for (row, values) in bells.enumerated() {
+                for (column, charge) in values.enumerated() where charge > 0 {
+                    XCTAssertEqual(data.tiles[row][column], Tile.TileType.normal.rawValue, filename)
+                }
+            }
+            let level = try XCTUnwrap(Level(filename: filename), filename)
+            XCTAssertEqual(level.levelGoal.levelTarget.morningBells, authored.count, filename)
+        }
+    }
+
+    func testDogBoardsKeepFortuneSealsInAuthoredOrder() throws {
+        for number in 1...20 {
+            let filename = "Dog_Level_\(number)"
+            let data = try XCTUnwrap(LevelData.loadFrom(file: filename), filename)
+            let authored = try XCTUnwrap(data.fortunePaths, filename)
+            let level = try XCTUnwrap(Level(filename: filename), filename)
+            XCTAssertFalse(authored.isEmpty, filename)
+            XCTAssertEqual(level.levelGoal.levelTarget.fortunePaths, authored.count, filename)
+            XCTAssertEqual(level.fortunePaths.count, authored.count, filename)
+            for (path, initial) in zip(authored, level.fortunePaths) {
+                XCTAssertEqual(initial.clearedCount, 0, filename)
+                XCTAssertEqual(initial.cells, path.map {
+                    BlastPreview.Cell(column: $0.column, row: level.numRows - 1 - $0.row)
+                }, filename)
+            }
+        }
+    }
+
+    func testPigBoardsDeriveBowlGoalsFromAuthoredRecipes() throws {
+        for number in 1...20 {
+            let filename = "Pig_Level_\(number)"
+            let data = try XCTUnwrap(LevelData.loadFrom(file: filename), filename)
+            let recipes = try XCTUnwrap(data.fortuneBowls, filename)
+            let palette = try XCTUnwrap(data.possibleSymbols, filename)
+            let level = try XCTUnwrap(Level(filename: filename), filename)
+            XCTAssertFalse(recipes.isEmpty, filename)
+            XCTAssertEqual(level.levelGoal.levelTarget.fortuneBowls, recipes.count, filename)
+            XCTAssertEqual(level.fortuneBowls.count, recipes.count, filename)
+            for (recipe, initial) in zip(recipes, level.fortuneBowls) {
+                XCTAssertTrue((2...4).contains(recipe.count), filename)
+                XCTAssertEqual(Set(recipe.map(\.symbol)).count, recipe.count, filename)
+                XCTAssertTrue(recipe.allSatisfy { palette.contains($0.symbol) && $0.count > 0 }, filename)
+                XCTAssertEqual(initial.ingredients.map { $0.type.rawValue }, recipe.map(\.symbol), filename)
+                XCTAssertEqual(initial.ingredients.map(\.remaining), recipe.map(\.count), filename)
+            }
+            if number <= 2 {
+                XCTAssertEqual(recipes.count, number, filename)
+                XCTAssertTrue(recipes.allSatisfy { $0.count == 2 }, filename)
+                XCTAssertNil(data.boss, filename)
             }
         }
     }

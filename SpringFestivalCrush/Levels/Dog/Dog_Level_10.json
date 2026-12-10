@@ -1,0 +1,29 @@
+{
+  "tiles": [
+    [0, 1, 1, 1, 1, 1, 1, 0],
+    [1, 1, 1, 1, 1, 1, 1, 1],
+    [1, 1, 1, 5, 1, 1, 1, 1],
+    [1, 1, 1, 0, 0, 1, 1, 1],
+    [1, 1, 1, 1, 1, 1, 1, 0],
+    [1, 1, 1, 6, 5, 1, 1, 1],
+    [5, 1, 1, 1, 1, 1, 1, 1],
+    [0, 1, 1, 1, 1, 1, 1, 0]
+  ],
+  "moves": 18,
+  "levelGoal": {
+    "firstStarScore": 1500,
+    "secondStarScore": 15200,
+    "thirdStarScore": 16650,
+    "levelTarget": {
+      "lantern": 17
+    }
+  },
+  "difficulty": 4,
+  "possibleSymbols": ["firecracker", "redPocket", "dumpling", "lantern", "zodiac"],
+  "mechanicHint": "Collect lanterns in both halls and trace the lower path around the gateway.",
+  "fortunePaths": [
+    [{"column": 1, "row": 1}, {"column": 1, "row": 2}, {"column": 2, "row": 2}, {"column": 2, "row": 3}],
+    [{"column": 6, "row": 1}, {"column": 6, "row": 2}, {"column": 5, "row": 2}],
+    [{"column": 2, "row": 6}, {"column": 3, "row": 6}, {"column": 4, "row": 6}, {"column": 4, "row": 7}]
+  ]
+}

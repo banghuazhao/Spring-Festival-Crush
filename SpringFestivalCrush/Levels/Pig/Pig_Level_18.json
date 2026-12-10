@@ -1,0 +1,32 @@
+{
+  "tiles": [
+    [0, 1, 1, 1, 1, 1, 1, 1, 0],
+    [1, 1, 5, 1, 1, 1, 1, 1, 1],
+    [1, 1, 6, 1, 1, 1, 1, 5, 1],
+    [1, 4, 1, 1, 0, 1, 1, 6, 1],
+    [1, 6, 1, 1, 5, 1, 1, 1, 1],
+    [1, 1, 1, 1, 1, 1, 6, 1, 1],
+    [1, 1, 1, 1, 0, 1, 5, 1, 1],
+    [1, 6, 5, 1, 1, 1, 1, 1, 1],
+    [0, 1, 1, 1, 1, 1, 1, 1, 0]
+  ],
+  "moves": 23,
+  "levelGoal": {
+    "firstStarScore": 1500,
+    "secondStarScore": 18550,
+    "thirdStarScore": 20750,
+    "levelTarget": {
+      "lightningCombos": 3,
+      "enhancedCombos": 3
+    }
+  },
+  "difficulty": 5,
+  "possibleSymbols": ["firecracker", "redPocket", "dumpling", "bowl", "lantern", "zodiac"],
+  "mechanicHint": "Match Enhanced firecrackers or catch them in a blast to fill recipes across the courtyard.",
+  "fortuneBowls": [
+    [{"symbol": "firecracker", "count": 5}, {"symbol": "bowl", "count": 4}, {"symbol": "zodiac", "count": 4}],
+    [{"symbol": "lantern", "count": 5}, {"symbol": "redPocket", "count": 4}, {"symbol": "dumpling", "count": 4}],
+    [{"symbol": "bowl", "count": 5}, {"symbol": "zodiac", "count": 4}, {"symbol": "firecracker", "count": 4}],
+    [{"symbol": "redPocket", "count": 5}, {"symbol": "lantern", "count": 4}, {"symbol": "dumpling", "count": 4}]
+  ]
+}

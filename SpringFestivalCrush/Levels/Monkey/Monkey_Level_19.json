@@ -1,0 +1,42 @@
+{
+  "tiles": [
+    [0, 1, 1, 1, 1, 1, 1, 0],
+    [1, 9, 1, 9, 1, 1, 9, 1],
+    [1, 1, 1, 1, 9, 1, 1, 1],
+    [1, 1, 5, 1, 1, 5, 1, 1],
+    [5, 1, 1, 1, 1, 1, 1, 1],
+    [1, 1, 1, 1, 1, 1, 1, 1],
+    [1, 1, 1, 1, 1, 1, 1, 5],
+    [1, 1, 1, 1, 1, 1, 1, 1]
+  ],
+  "moves": 19,
+  "levelGoal": {
+    "firstStarScore": 1500,
+    "secondStarScore": 9700,
+    "thirdStarScore": 10500,
+    "levelTarget": {
+      "ingredient": 2
+    }
+  },
+  "difficulty": 5,
+  "possibleSymbols": ["firecracker", "redPocket", "dumpling", "lantern", "zodiac"],
+  "mechanicHint": "The inner baskets catch peaches partway down. Keep the outside lanes open so the two gifts can reach the bottom exits.",
+  "peachBaskets": [
+    {"column": 3, "row": 5},
+    {"column": 4, "row": 6}
+  ],
+  "peaches": [
+    {"column": 3, "row": 1},
+    {"column": 4, "row": 2}
+  ],
+  "armor": [
+    [0, 0, 0, 0, 0, 0, 0, 0],
+    [0, 0, 0, 0, 0, 0, 0, 0],
+    [0, 0, 0, 0, 0, 0, 0, 0],
+    [0, 0, 0, 0, 0, 0, 0, 0],
+    [0, 0, 0, 0, 1, 0, 0, 0],
+    [0, 0, 0, 0, 0, 0, 0, 0],
+    [0, 0, 0, 0, 0, 0, 0, 0],
+    [0, 0, 0, 0, 0, 0, 0, 0]
+  ]
+}

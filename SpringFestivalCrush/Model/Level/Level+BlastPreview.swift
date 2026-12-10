@@ -14,7 +14,7 @@ extension Level {
               tileAt(column: a.column, row: a.row) != nil,
               tileAt(column: b.column, row: b.row) != nil,
               abs(a.column - b.column) + abs(a.row - b.row) == 1,
-              a.isMovable(), b.isMovable(), !a.isFrozen, !b.isFrozen else { return nil }
+              a.isSwappable, b.isSwappable, !a.isFrozen, !b.isFrozen else { return nil }
 
         func isCharged(_ symbol: Symbol) -> Bool { symbol.isSpecialPowerUp || symbol.type.isEnhanced }
         func isUnprotected(_ symbol: Symbol) -> Bool { symbol.armorLayers == 0 && !symbol.armorHitThisTurn }
@@ -35,7 +35,7 @@ extension Level {
             }
         }
         guard live.allSatisfy({ isInside($0) && symbol(atColumn: $0.column, row: $0.row) === $0 }) else { return nil }
-        let pieces = live.filter { $0.deliveryStation == nil }.map {
+        let pieces = live.filter { !$0.mustReachDestination }.map {
             BlastPreviewPiece(cell: swappedCell(of: $0), type: $0.type,
                               isMatchable: $0.isMatchable(), canConvert: !$0.isFrozen && isUnprotected($0))
         }

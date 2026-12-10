@@ -21,6 +21,7 @@ final class RetryAdviceTests: XCTestCase {
         let categories: [(RetryAdvice, [String])] = [
             (.gifts, ["ingredient"]),
             (.activations, ["lightningCombos", "fiveCombos", "enhancedCombos"]),
+            (.fortuneBowls, ["fortuneBowls"]),
             (.locks, ["lock"]), (.blossoms, ["jelly"]),
             (.colors, ["firecracker", "redPocket", "dumpling", "bowl", "lantern", "zodiac"])
         ]
@@ -41,7 +42,9 @@ final class RetryAdviceTests: XCTestCase {
     }
 
     func testLivingGuardiansGiveAccurateWeaknessAdviceWithoutMutatingThem() {
-        let cases: [(BossConfiguration.Kind, RetryAdvice)] = [(.rat, .rat), (.ox, .ox), (.tiger, .tiger), (.rabbit, .rabbit)]
+        let cases: [(BossConfiguration.Kind, RetryAdvice)] = [
+            (.rat, .rat), (.ox, .ox), (.tiger, .tiger), (.rabbit, .rabbit), (.pig, .pig)
+        ]
         for (kind, advice) in cases {
             let guardian = BossEncounter(configuration: .init(kind: kind, health: 24))
             for _ in 0..<10 {

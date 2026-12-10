@@ -1,0 +1,26 @@
+{
+  "tiles": [
+    [0, 0, 1, 1, 1, 0, 0],
+    [1, 1, 1, 2, 1, 1, 1],
+    [1, 5, 1, 1, 1, 1, 1],
+    [1, 1, 1, 1, 2, 5, 1],
+    [1, 1, 1, 1, 1, 1, 1],
+    [0, 1, 1, 1, 1, 1, 0]
+  ],
+  "moves": 13,
+  "levelGoal": {
+    "firstStarScore": 1200,
+    "secondStarScore": 5050,
+    "thirdStarScore": 5550,
+    "levelTarget": {
+      "lock": 2
+    }
+  },
+  "difficulty": 2,
+  "possibleSymbols": ["firecracker", "redPocket", "dumpling", "lantern", "zodiac"],
+  "mechanicHint": "Open both courtyard locks while working toward the two fortune pouches.",
+  "fortunePaths": [
+    [{"column": 2, "row": 1}, {"column": 2, "row": 2}, {"column": 3, "row": 2}],
+    [{"column": 5, "row": 4}, {"column": 4, "row": 4}, {"column": 3, "row": 4}]
+  ]
+}

@@ -23,6 +23,7 @@ class Tile {
     // occupies this cell and is decremented whenever that cell is cleared, regardless of the
     // clearing mechanism (match, special explosion, hammer, lock removal, etc).
     var jellyCount: Int = 0
+    var meadowLayers: Int = 0
     // Ice is authored the same way as jelly but tracked per-Symbol (Symbol.swift) since it
     // needs to move with the symbol when the board shifts, not stay pinned to a cell.
 

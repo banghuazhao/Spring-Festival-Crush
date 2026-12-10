@@ -1,0 +1,28 @@
+{
+  "tiles": [
+    [0, 1, 1, 1, 1, 0],
+    [1, 1, 1, 1, 1, 1],
+    [5, 1, 1, 1, 1, 1],
+    [1, 1, 1, 1, 1, 1],
+    [1, 1, 1, 1, 1, 5],
+    [0, 1, 1, 1, 1, 0]
+  ],
+  "moves": 11,
+  "levelGoal": {
+    "firstStarScore": 900,
+    "secondStarScore": 2100,
+    "thirdStarScore": 3700,
+    "levelTarget": {}
+  },
+  "difficulty": 1,
+  "possibleSymbols": ["firecracker", "redPocket", "lantern", "zodiac"],
+  "mechanicHint": "Clear beside the bell twice. Its first charge lasts for the next three moves.",
+  "morningBells": [
+    [0, 0, 0, 0, 0, 0],
+    [0, 0, 0, 0, 0, 0],
+    [0, 0, 0, 0, 0, 0],
+    [0, 0, 0, 2, 0, 0],
+    [0, 0, 0, 0, 0, 0],
+    [0, 0, 0, 0, 0, 0]
+  ]
+}

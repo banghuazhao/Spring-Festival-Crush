@@ -24,9 +24,20 @@ extension Level {
             min(max(0, amount), Double(max(0, remaining ?? 0)))
         }
         let routes = Dictionary(uniqueKeysWithValues: deliveryStations.map { ($0.value, $0.key) })
-        let candidates = (goal.stationDelivery ?? 0) > 0 ? possibleSwaps.union(swapsActivatingPowerUps()) : possibleSwaps
+        let hasMeadowPlots = (goal.meadow ?? 0) > 0
+        let hasBells = (goal.morningBells ?? 0) > 0
+        let hasFortunePaths = (goal.fortunePaths ?? 0) > 0
+        let bowl = currentFortuneBowl
+        let hasGoldenRooster = boss?.configuration.kind == .rooster && (boss?.health ?? 0) > 0
+        let hasFortunePig = boss?.configuration.kind == .pig && (boss?.health ?? 0) > 0
+        let peachRoutes = (goal.peachDelivery ?? 0) > 0 ? Dictionary(grouping: peachBaskets, by: \.column) : [:]
+        let wantsPowerUpHints = (goal.stationDelivery ?? 0) > 0 || hasMeadowPlots || !peachBaskets.isEmpty
+            || hasBells || hasGoldenRooster || !fortunePaths.isEmpty || bowl != nil || hasFortunePig
+        let candidates = wantsPowerUpHints ? possibleSwaps.union(swapsActivatingPowerUps()) : possibleSwaps
         let hasGoals = colors.contains { ($0.1 ?? 0) > 0 }
-            || [goal.lock, goal.jelly, goal.ingredient, goal.stationDelivery, goal.lightningCombos, goal.fiveCombos, goal.enhancedCombos]
+            || [goal.lock, goal.jelly, goal.meadow, goal.morningBells, goal.fortunePaths, goal.fortuneBowls,
+                goal.ingredient, goal.stationDelivery, goal.peachDelivery,
+                goal.lightningCombos, goal.fiveCombos, goal.enhancedCombos]
                 .contains { ($0 ?? 0) > 0 }
             || (boss?.health ?? 0) > 0
         var best: Swap?
@@ -64,7 +75,7 @@ extension Level {
             let impacted = instant ? (preview?.affectedCells ?? []) : matches.union(preview?.affectedCells ?? [])
             let fullClear = preview?.combination == .fiveFive
             let cleared = Set(impacted.filter { cell in
-                guard let piece = board[cell] else { return false }
+                guard let piece = board[cell], !piece.isPeach, piece.deliveryStation == nil else { return false }
                 return fullClear || (piece.armor == 0 && !piece.armorHit)
             })
             var benefit = 0.0
@@ -77,10 +88,48 @@ extension Level {
             }
             benefit += 100 * capped(blossoms, by: goal.jelly)
 
+            let meadowHits = hasMeadowPlots ? cleared.filter { cell in
+                meadowLayersAt(column: cell.column, row: cell.row) > 0
+            } : []
+            let meadowBlooms = meadowHits.filter { meadowLayersAt(column: $0.column, row: $0.row) == 1 }
+            benefit += 140 * Double(meadowBlooms.count) + 95 * Double(meadowHits.count - meadowBlooms.count)
+
             let ordinaryClears = instant ? Set<Cell>() : cleared.intersection(matches)
             func neighbors(_ cell: Cell) -> [Cell] {
                 [Cell(column: cell.column - 1, row: cell.row), Cell(column: cell.column + 1, row: cell.row),
                  Cell(column: cell.column, row: cell.row - 1), Cell(column: cell.column, row: cell.row + 1)]
+            }
+            let affectedBells = hasBells
+                ? Set(cleared.flatMap(neighbors)).compactMap { morningBell(atColumn: $0.column, row: $0.row) }
+                : []
+            let rungBells = affectedBells.filter { $0.clearsRemaining == 1 }.count
+            benefit += Double(affectedBells.count - rungBells) * 95 + Double(rungBells) * 150
+            benefit += Double(affectedBells.filter { $0.movesRemaining == 1 }.count) * 70
+            var completedPaths = 0
+            if hasFortunePaths {
+                for path in fortunePaths where !path.isComplete {
+                    let progress = path.progress(through: cleared)
+                    benefit += Double(progress) * 130
+                    if path.clearedCount + progress == path.cells.count {
+                        completedPaths += 1
+                        benefit += 180
+                    }
+                }
+            }
+            var fortuneClears: [SymbolType: Int] = [:]
+            if bowl != nil || hasFortunePig {
+                for cell in cleared {
+                    if let type = board[cell]?.collectionType { fortuneClears[type, default: 0] += 1 }
+                }
+            }
+            var completedBowl = false
+            if let bowl {
+                let projected = bowl.ingredients(after: fortuneClears)
+                let collected = zip(bowl.ingredients, projected).reduce(0) { total, ingredients in
+                    total + (ingredients.0.remaining - ingredients.1.remaining)
+                }
+                completedBowl = projected.allSatisfy { $0.remaining == 0 }
+                benefit += Double(collected) * 120 + (completedBowl ? 180 : 0)
             }
             let adjacent = Set(ordinaryClears.flatMap(neighbors)).subtracting(cleared)
             let directLocks = cleared.filter { board[$0]?.type.isHintLock == true }.count
@@ -96,7 +145,8 @@ extension Level {
 
             let giftsCleared = cleared.filter { board[$0]?.type == .ingredient }.count
             var helpedGifts = 0
-            for (cell, piece) in board where piece.type == .ingredient && piece.deliveryStation == nil && !cleared.contains(cell) {
+            for (cell, piece) in board where piece.type == .ingredient
+                && piece.deliveryStation == nil && !piece.isPeach && !cleared.contains(cell) {
                 var row = cell.row - 1
                 var openedPath = false
                 while row >= 0, let below = board[Cell(column: cell.column, row: row)] {
@@ -114,6 +164,9 @@ extension Level {
             if !routes.isEmpty {
                 benefit += stationRouteBenefit(board: board, routes: routes, cleared: cleared,
                                                adjacent: adjacent, swapped: (a, b))
+            }
+            if !peachRoutes.isEmpty {
+                benefit += peachRouteBenefit(board: board, routes: peachRoutes, cleared: cleared, adjacent: adjacent)
             }
 
             let cracked = fullClear ? 0 : impacted.filter { (board[$0]?.armor ?? 0) > 0 && board[$0]?.armorHit == false }.count
@@ -140,8 +193,33 @@ extension Level {
                     let vines = cleared.filter { board[$0]?.type == .chocolate }.count
                         + adjacent.filter { board[$0]?.type == .chocolate }.count
                     damage = Double(cleared.filter { board[$0]?.collectionType.isMatchableTo(.zodiac) == true }.count) + Double(vines) * 2
-                case .horse:
+                case .horse, .monkey:
                     damage = Double(cleared.filter { board[$0]?.collectionType.isMatchableTo(.zodiac) == true }.count)
+                case .goat:
+                    let breaksShield = meadowBlooms.contains { $0.row == boss.shieldedMeadowRow }
+                    let goats = boss.shieldedMeadowRow == nil || breaksShield
+                        ? cleared.filter { board[$0]?.collectionType.isMatchableTo(.zodiac) == true }.count : 0
+                    benefit += 60 * Double(meadowHits.filter { $0.row == boss.shieldedMeadowRow }.count)
+                    damage = Double(meadowBlooms.count * BossEncounter.meadowBloomDamage + goats)
+                case .rooster:
+                    let roosters = cleared.filter { board[$0]?.collectionType.isMatchableTo(.zodiac) == true }.count
+                    let paired = preview?.combination != nil
+                    if paired && !boss.crowInterrupted { benefit += 90 }
+                    damage = Double(roosters + rungBells * BossEncounter.morningBellDamage
+                                    + (paired ? BossEncounter.crowInterruptDamage : 0))
+                case .dog:
+                    let dogs = cleared.filter { board[$0]?.collectionType.isMatchableTo(.zodiac) == true }.count
+                    let tileDamage = boss.isGateOpen || completedPaths > 0 ? BossEncounter.openGateTileDamage : 1
+                    damage = Double(dogs * tileDamage + completedPaths * BossEncounter.fortunePathDamage)
+                case .pig:
+                    let missing = boss.activeFeastMenu.filter { !boss.creditedFeastIngredients.contains($0) }
+                    let menuProgress = missing.filter { fortuneClears[$0] != nil || fortuneClears[$0.enhancedType] != nil }
+                    let opensShield = !missing.isEmpty && menuProgress.count == missing.count
+                    let tileDamage = boss.isFeastShieldOpen || opensShield ? BossEncounter.openFeastTileDamage : 1
+                    let pigs = fortuneClears[.zodiac, default: 0] + fortuneClears[.zodiacEnhanced, default: 0]
+                    benefit += Double(menuProgress.count) * 35
+                    damage = Double(pigs * tileDamage + (opensShield ? BossEncounter.feastShieldDamage : 0)
+                                    + (completedBowl ? BossEncounter.fortuneBowlDamage : 0))
                 }
                 benefit += 80 * min(Double(boss.health), damage)
             }
@@ -186,6 +264,34 @@ extension Level {
         }
         return Double(benefit)
     }
+
+    private func peachRouteBenefit(board: [BlastPreview.Cell: HintPiece], routes: [Int: [BlastPreview.Cell]],
+                                   cleared: Set<BlastPreview.Cell>, adjacent: Set<BlastPreview.Cell>) -> Double {
+        var benefit = 0
+        for (peach, piece) in board where piece.isPeach {
+            guard let basket = routes[peach.column]?.filter({ $0.row < peach.row }).max(by: { $0.row < $1.row })
+            else { continue }
+            var pathIsClear = true
+            for row in (basket.row..<peach.row).reversed() {
+                let cell = BlastPreview.Cell(column: peach.column, row: row)
+                guard let below = board[cell] else { continue }
+                if cleared.contains(cell) || (below.type == .lock && adjacent.contains(cell)) {
+                    benefit += 150
+                } else {
+                    pathIsClear = false
+                    if below.isPeach || !below.movable {
+                        if below.type.isHintLock, adjacent.contains(cell) { benefit += 60 }
+                        break
+                    }
+                }
+            }
+            if pathIsClear {
+                benefit += 320
+                if boss?.markedPeachBasket == basket { benefit += 180 }
+            }
+        }
+        return Double(benefit)
+    }
 }
 
 private struct HintPiece {
@@ -198,6 +304,7 @@ private struct HintPiece {
     let armor: Int
     let armorHit: Bool
     let deliveryStation: DeliveryStationKind?
+    let isPeach: Bool
     var special: Bool { type == .five || type == .lightning }
 
     init(_ piece: Symbol) {
@@ -210,6 +317,7 @@ private struct HintPiece {
         armor = piece.armorLayers
         armorHit = piece.armorHitThisTurn
         deliveryStation = piece.deliveryStation
+        isPeach = piece.isPeach
     }
 }
 

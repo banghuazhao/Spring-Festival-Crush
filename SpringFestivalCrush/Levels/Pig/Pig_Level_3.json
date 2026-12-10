@@ -1,0 +1,24 @@
+{
+  "tiles": [
+    [0, 1, 1, 1, 1, 0],
+    [5, 1, 1, 1, 1, 1],
+    [1, 1, 1, 1, 5, 1],
+    [1, 1, 0, 0, 1, 1],
+    [1, 6, 1, 1, 1, 1],
+    [1, 1, 1, 1, 1, 1]
+  ],
+  "moves": 9,
+  "levelGoal": {
+    "firstStarScore": 500,
+    "secondStarScore": 4150,
+    "thirdStarScore": 4650,
+    "levelTarget": {}
+  },
+  "difficulty": 1,
+  "possibleSymbols": ["firecracker", "redPocket", "lantern", "zodiac"],
+  "mechanicHint": "Collect the ingredients in either order. The highlighted bowl is the one you are filling.",
+  "fortuneBowls": [
+    [{"symbol": "lantern", "count": 4}, {"symbol": "firecracker", "count": 3}],
+    [{"symbol": "zodiac", "count": 3}, {"symbol": "redPocket", "count": 3}]
+  ]
+}

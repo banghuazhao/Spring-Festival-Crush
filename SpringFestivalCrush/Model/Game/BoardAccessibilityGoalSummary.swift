@@ -10,20 +10,23 @@ struct BoardAccessibilityGoalSummary: Equatable {
 
     private let goals: [Goal]
     private let guardianHealth: Int?
+    private let fortuneBowlDescription: String?
 
-    init(targets: [LevelTargetData], guardianHealth: Int? = nil) {
+    init(targets: [LevelTargetData], guardianHealth: Int? = nil, fortuneBowl: FortuneBowlStatus? = nil) {
         var seen = Set<String>()
         goals = targets.compactMap { target in
             guard seen.insert(target.id).inserted else { return nil }
             return Goal(id: target.id, remaining: max(0, target.targetNum))
         }
         self.guardianHealth = guardianHealth.map { max(0, $0) }
+        fortuneBowlDescription = fortuneBowl?.description
     }
 
     /// Includes completed goals, so a status request can distinguish them from goals
     /// that the level never asked the player to complete.
     var remainingDescription: String {
         var parts = goals.map { remainingDescription(for: $0) }
+        if let fortuneBowlDescription { parts.append(fortuneBowlDescription) }
         if let guardianHealth {
             parts.append(guardianHealth == 0
                 ? String(localized: "Guardian defeated!")
@@ -48,6 +51,9 @@ struct BoardAccessibilityGoalSummary: Equatable {
             } else {
                 parts.append(String(localized: "\(name): \(goal.remaining) remaining, \(completed) completed this move."))
             }
+        }
+        if let fortuneBowlDescription, fortuneBowlDescription != previous.fortuneBowlDescription {
+            parts.append(fortuneBowlDescription)
         }
         if let guardianHealth, let oldHealth = previous.guardianHealth, guardianHealth != oldHealth {
             if guardianHealth == 0 {
@@ -79,12 +85,48 @@ struct BoardAccessibilityGoalSummary: Equatable {
         case "zodiac": String(localized: "Zodiac tiles")
         case "lock": String(localized: "locks")
         case "jelly": String(localized: "moon blossoms")
+        case "meadow": String(localized: "meadow flowers")
+        case "morningBells": String(localized: "morning bells")
+        case "fortunePaths": String(localized: "fortune paths")
+        case "fortuneBowls": String(localized: "fortune bowls")
         case "ingredient": String(localized: "gifts to deliver")
         case "stationDelivery": String(localized: "gifts for matching stations")
+        case "peachDelivery": String(localized: "peaches to deliver")
         case "lightningCombos": String(localized: "Lightning activations")
         case "fiveCombos": String(localized: "Lucky Five activations")
         case "enhancedCombos": String(localized: "Blast Tile activations")
         default: String(localized: "Other goal")
         }
     }
+}
+
+struct FortuneBowlStatus {
+    let number: Int
+    let total: Int
+    let ingredients: [Level.FortuneBowl.Ingredient]
+    let zodiac: ChineseZodiac
+
+    init(number: Int, total: Int, ingredients: [Level.FortuneBowl.Ingredient], zodiac: ChineseZodiac) {
+        self.number = number
+        self.total = total
+        self.ingredients = ingredients
+        self.zodiac = zodiac
+    }
+
+    init?(level: Level, zodiac: ChineseZodiac) {
+        guard let bowl = level.currentFortuneBowl, let number = level.currentFortuneBowlNumber else { return nil }
+        self.init(number: number, total: level.fortuneBowls.count, ingredients: bowl.ingredients, zodiac: zodiac)
+    }
+
+    var title: String { String(localized: "Bowl \(number) of \(total)") }
+
+    var remainingIngredientsDescription: String {
+        let amounts = ingredients.filter { $0.remaining > 0 }.map { ingredient in
+            let name = BoardAccessibilityCell.tileName(for: ingredient.type, zodiac: zodiac)
+            return String(localized: "\(name), \(ingredient.remaining) remaining")
+        }
+        return ListFormatter.localizedString(byJoining: amounts)
+    }
+
+    var description: String { "\(title). \(remainingIngredientsDescription)." }
 }

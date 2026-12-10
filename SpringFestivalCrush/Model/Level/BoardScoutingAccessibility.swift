@@ -31,8 +31,12 @@ struct BoardScoutingAccessibility {
         case .chocolate:
             parts.append(String(localized: "Chocolate"))
         case .ingredient:
-            parts.append(cell.stationGift.map { String(localized: "Gift for the \($0.displayName) station") }
-                         ?? String(localized: "Gift"))
+            if cell.hasPeach {
+                parts.append(String(localized: "Peach"))
+            } else {
+                parts.append(cell.stationGift.map { String(localized: "Gift for the \($0.displayName) station") }
+                             ?? String(localized: "Gift"))
+            }
         }
         if cell.iceLayers > 0 {
             parts.append(String(localized: "Ice layers: \(cell.iceLayers)"))
@@ -42,6 +46,19 @@ struct BoardScoutingAccessibility {
         }
         if cell.blossomLayers > 0 {
             parts.append(String(localized: "Moon blossom layers: \(cell.blossomLayers)"))
+        }
+        if cell.meadowLayers > 0 {
+            parts.append(String(localized: "Meadow clears remaining: \(cell.meadowLayers)"))
+        }
+        if cell.morningBellClears > 0 {
+            parts.append(String(localized: "Morning bell, adjacent clears remaining: \(cell.morningBellClears)"))
+        }
+        if let seal = cell.fortuneSeal {
+            parts.append(String(localized: "Fortune path \(seal.pathNumber), seal \(seal.stepNumber) of \(seal.length)"))
+            if seal.stepNumber == 1 { parts.append(String(localized: "Next seal")) }
+        }
+        if cell.hasPeachBasket {
+            parts.append(String(localized: "Peach basket"))
         }
         if cell.kind != .empty, row == 0 {
             if let station = layout.stations[column] {

@@ -1,0 +1,56 @@
+{
+  "tiles": [
+    [0, 1, 0, 1, 5, 1, 0, 1, 0],
+    [1, 1, 9, 6, 1, 1, 1, 1, 1],
+    [1, 1, 1, 1, 1, 5, 9, 1, 1],
+    [0, 5, 1, 1, 1, 6, 1, 1, 0],
+    [6, 1, 1, 1, 5, 1, 1, 1, 1],
+    [4, 1, 1, 6, 1, 1, 1, 5, 1],
+    [1, 1, 1, 1, 1, 1, 1, 6, 1],
+    [6, 1, 1, 5, 1, 1, 1, 1, 1],
+    [1, 1, 1, 1, 1, 1, 1, 1, 1]
+  ],
+  "moves": 21,
+  "levelGoal": {
+    "firstStarScore": 1500,
+    "secondStarScore": 19550,
+    "thirdStarScore": 22500,
+    "levelTarget": {
+      "ingredient": 2,
+      "lightningCombos": 4,
+      "enhancedCombos": 3
+    }
+  },
+  "difficulty": 5,
+  "possibleSymbols": ["firecracker", "redPocket", "dumpling", "lantern", "zodiac"],
+  "mechanicHint": "Serve five Fortune Bowls, deliver both gifts, and set off Lightning and Enhanced tiles to close the zodiac festival.",
+  "fortuneBowls": [
+    [{"symbol": "firecracker", "count": 5}, {"symbol": "redPocket", "count": 4}, {"symbol": "dumpling", "count": 3}],
+    [{"symbol": "lantern", "count": 5}, {"symbol": "zodiac", "count": 4}, {"symbol": "firecracker", "count": 4}],
+    [{"symbol": "redPocket", "count": 5}, {"symbol": "dumpling", "count": 4}, {"symbol": "lantern", "count": 3}],
+    [{"symbol": "zodiac", "count": 5}, {"symbol": "firecracker", "count": 4}, {"symbol": "redPocket", "count": 4}],
+    [{"symbol": "dumpling", "count": 5}, {"symbol": "lantern", "count": 4}, {"symbol": "zodiac", "count": 4}]
+  ],
+  "armor": [
+    [0, 0, 0, 0, 0, 0, 0, 0, 0],
+    [0, 0, 0, 0, 0, 0, 0, 0, 0],
+    [0, 0, 0, 0, 0, 0, 0, 0, 0],
+    [0, 0, 0, 0, 0, 0, 0, 0, 0],
+    [0, 0, 0, 1, 0, 0, 0, 0, 0],
+    [0, 0, 0, 0, 0, 0, 0, 0, 0],
+    [0, 0, 0, 0, 0, 1, 0, 0, 0],
+    [0, 0, 0, 0, 0, 0, 0, 0, 0],
+    [0, 0, 0, 0, 0, 0, 0, 0, 0]
+  ],
+  "ice": [
+    [0, 0, 0, 0, 0, 0, 0, 0, 0],
+    [0, 0, 0, 0, 0, 0, 0, 0, 0],
+    [0, 0, 0, 1, 0, 0, 0, 0, 0],
+    [0, 0, 0, 0, 0, 0, 0, 0, 0],
+    [0, 0, 0, 0, 0, 0, 0, 0, 0],
+    [0, 0, 0, 0, 0, 0, 0, 0, 0],
+    [0, 0, 0, 0, 1, 0, 0, 0, 0],
+    [0, 0, 0, 0, 0, 0, 0, 0, 0],
+    [0, 0, 0, 0, 0, 0, 0, 0, 0]
+  ]
+}

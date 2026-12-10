@@ -1,0 +1,415 @@
+{
+  "schemaVersion": "uizze.visual-evidence.v1",
+  "scope": "Fortune Tiles map, chapter trail, level briefing, and Rat level 1 gameplay HUD.",
+  "platform": "ios",
+  "comparison": "existing-system",
+  "baseline": "Prior native map and chapter screenshots and the repository Horse briefing and gameplay captures. The inspected states differ by level and progress.",
+  "sources": [
+    {
+      "path": "../../SpringFestivalCrush/View/MainView.swift",
+      "sha256": "7ae17f20c92136fb67db5bcd512c179b5a7291b46a850356fb50c1f9a1385ae2"
+    },
+    {
+      "path": "../../SpringFestivalCrush/View/SelectZodiacView.swift",
+      "sha256": "7f7c8b00bb7e664f405782fbba0385deddc9268d1f767a1394c7b489ab79014f"
+    },
+    {
+      "path": "../../SpringFestivalCrush/View/SelectLevelView.swift",
+      "sha256": "64251933accc0a277d43bfdf545ef4a6e85c467fa76012424b5d573bf887c03c"
+    },
+    {
+      "path": "../../SpringFestivalCrush/View/ZodiacChapterHeader.swift",
+      "sha256": "557ea685d37de25231378efa5d3a5ecd6ae058143d72729e1d29276e8d1d88c9"
+    },
+    {
+      "path": "../../SpringFestivalCrush/View/ZodiacChapterDock.swift",
+      "sha256": "b919ce3460a10d57fcc56db039d2d7812164d736cdc7b9443dd4450409312677"
+    },
+    {
+      "path": "../../SpringFestivalCrush/View/ZodiacLevelNode.swift",
+      "sha256": "53202f37b51eeb6e315eaa1d6397a8bfdceaf277c5e2d53f443d4c180bb6d4ed"
+    },
+    {
+      "path": "../../SpringFestivalCrush/View/PreLevelBoosterView.swift",
+      "sha256": "f65ea8e44dee60e94ebc535afd1db98767d8ff04500a7b62de1d1d494c05818b"
+    },
+    {
+      "path": "../../SpringFestivalCrush/View/LevelBriefingView.swift",
+      "sha256": "5dc408a292a0ee48ab7aab4c5e6e22e282738a597b4c675b76495109bc5b8eb6"
+    },
+    {
+      "path": "../../SpringFestivalCrush/View/GameView.swift",
+      "sha256": "f0e9366e98324fb3a8f9b480456741411db649b97b5a43500c4d79caa61606bc"
+    },
+    {
+      "path": "../../SpringFestivalCrush/View/GameStatusView.swift",
+      "sha256": "88ff11ae6846b76e9a8083932673202c9190360d55cd0be5bfb11c78cfc65626"
+    },
+    {
+      "path": "../../SpringFestivalCrush/View/HUD/HUDComponents.swift",
+      "sha256": "ea05506d4f9c48b3b046ea94a50539d5a01f3c4864f597dae22eb3824b5b35ae"
+    },
+    {
+      "path": "../../SpringFestivalCrush/View/Components/GoalTargetPill.swift",
+      "sha256": "96140235ce9b8bc779409d60b65a56614d817bc098ae6a90447261481824167e"
+    },
+    {
+      "path": "../../SpringFestivalCrush/Util/AppTheme.swift",
+      "sha256": "ec5ccdeea487a40253daf1d28f1c0771a12245f3124ac97eecdb26366108fee4"
+    },
+    {
+      "path": "../../SpringFestivalCrush/Util/ZodiacChapterTheme.swift",
+      "sha256": "0f6e1ab14c857f7da4bdb4bc837c0e6b4c4342c1768c30127c779ea2f61d30a4"
+    },
+    {
+      "path": "../../SpringFestivalCrush/Levels/Rat/Rat_Level_1.json",
+      "sha256": "a819064982bd9ea3bfca328b2e957276220a5eb0f33332f81057f5a30b9ada62"
+    },
+    {
+      "path": "../../SpringFestivalCrush/en.lproj/Localizable.strings",
+      "sha256": "599a85eba026b58c7665c5cb1c97b9aec169975b9ad270ac9cfec887c8286d8e"
+    },
+    {
+      "path": "../../SpringFestivalCrush/zh-Hans.lproj/Localizable.strings",
+      "sha256": "fa5c51508a5db61ef8f8d0999d4a98a7e06a346626a98d1543efcbdd2e58f948"
+    },
+    {
+      "path": "../../SpringFestivalCrush/zh-Hant.lproj/Localizable.strings",
+      "sha256": "44a842288935f9760cae1345df787ea8e875026e2bc3c0f30626b113e52f2517"
+    },
+    {
+      "path": "../../SpringFestivalCrush/Assets.xcassets/ZodiacFestivalMapExpanded.imageset/Contents.json",
+      "sha256": "5d5281303b72b3c96957391844a235033c2256dabf0f5a5bbfd7c873fe8675d9"
+    },
+    {
+      "path": "../../SpringFestivalCrush/Assets.xcassets/ZodiacFestivalMapExpanded.imageset/ZodiacFestivalMapExpanded.jpg",
+      "sha256": "3abd1616607644b3f5ca582671a6cb3a508365ba1264aebe7ea55fdba41490f7"
+    },
+    {
+      "path": "../../SpringFestivalCrush/Assets.xcassets/Background/RatBoardBackground.imageset/Contents.json",
+      "sha256": "44f86933d27e317764dbc909524e9e7e145ccf900286de8794a6ddcffe6a9318"
+    },
+    {
+      "path": "../../SpringFestivalCrush/Assets.xcassets/Background/RatBoardBackground.imageset/RatBoardBackground.jpg",
+      "sha256": "53be5a7c3e3f6ae0940c96adc86a12cae0e623f3c230195d26b8eab33a7b86e6"
+    },
+    {
+      "path": "../../SpringFestivalCrush/Assets.xcassets/Sprites/RatTile.imageset/Contents.json",
+      "sha256": "5fdb0ea5cf33d623b043c61599e31a2b55e4e63f6153a120ea8dcb49686b947b"
+    },
+    {
+      "path": "../../SpringFestivalCrush/Assets.xcassets/Sprites/RatTile.imageset/RatTile.png",
+      "sha256": "f71d6dee143077d4134afc890502fda551e5636d0396dc4fbecad18fcf2243d8"
+    },
+    {
+      "path": "../../SpringFestivalCrush/Assets.xcassets/ShuffleBoosterIcon.imageset/Contents.json",
+      "sha256": "ec3046608bf4a8ef63e90f270a6955e21a515703dad2bb1d084cac28957e0905"
+    },
+    {
+      "path": "../../SpringFestivalCrush/Assets.xcassets/ShuffleBoosterIcon.imageset/ShuffleBoosterIcon.png",
+      "sha256": "4af3778bdd200517bb93ddb4225c055710cdf8ddf30644e9825612c8d426e779"
+    },
+    {
+      "path": "../../SpringFestivalCrush/Assets.xcassets/HammerBoosterIcon.imageset/Contents.json",
+      "sha256": "a22a08a0289313448bfea69be59b298a25d80b20fd8b1a26ba72bf2e34fb6c71"
+    },
+    {
+      "path": "../../SpringFestivalCrush/Assets.xcassets/HammerBoosterIcon.imageset/HammerBoosterIcon.png",
+      "sha256": "f674c1fd2f1873be98ffd70602a106642b92d8c84faf9db35868c34fe168f348"
+    },
+    {
+      "path": "../../SpringFestivalCrush/Assets.xcassets/SwapBoosterIcon.imageset/Contents.json",
+      "sha256": "0f8a1c6cd55c087718f24021a85b121dca64a133f48aac81e1754c54cf99ee19"
+    },
+    {
+      "path": "../../SpringFestivalCrush/Assets.xcassets/SwapBoosterIcon.imageset/SwapBoosterIcon.png",
+      "sha256": "b73ce88d24061db9162d83fe8b1dd7b21c837f99770f5ea3c943358adffaa49c"
+    }
+  ],
+  "requiredChecks": [
+    {
+      "id": "01-zodiac-map",
+      "kind": "interaction"
+    },
+    {
+      "id": "02-chapter-trail",
+      "kind": "interaction"
+    },
+    {
+      "id": "03-level-briefing",
+      "kind": "interaction"
+    },
+    {
+      "id": "04-gameplay",
+      "kind": "interaction"
+    },
+    {
+      "id": "05-zodiac-map-large-text",
+      "kind": "visual"
+    },
+    {
+      "id": "06-chapter-trail-large-text",
+      "kind": "visual"
+    },
+    {
+      "id": "07-level-briefing-large-text",
+      "kind": "visual"
+    },
+    {
+      "id": "08-gameplay-large-text",
+      "kind": "visual"
+    },
+    {
+      "id": "09-tools-large-text",
+      "kind": "interaction"
+    }
+  ],
+  "checks": [
+    {
+      "id": "01-zodiac-map",
+      "status": "pass",
+      "state": "Launch on the Zodiac Map",
+      "environment": {
+        "kind": "simulator",
+        "name": "iPhone 16 Pro",
+        "os": "iOS 18.5",
+        "width": 1206,
+        "height": 2622,
+        "scale": 3,
+        "orientation": "portrait",
+        "locale": "en-US",
+        "dynamicType": "Default"
+      },
+      "observed": "The map is visible when the app opens. The current chapter action is labeled and the toolbar shows the unopened daily reward.",
+      "artifacts": [
+        {
+          "path": "01-zodiac-map.png",
+          "kind": "image",
+          "sha256": "adc078192b5c13bd79750442de990a9e14f5f4ec8949361ab00c42a701fea222"
+        }
+      ],
+      "steps": [
+        "Launch app",
+        "Open the daily red envelope from its toolbar icon",
+        "Claim and collect the reward",
+        "Tap Continue"
+      ]
+    },
+    {
+      "id": "02-chapter-trail",
+      "status": "pass",
+      "state": "Lantern Harbor with level 1 available",
+      "environment": {
+        "kind": "simulator",
+        "name": "iPhone 16 Pro",
+        "os": "iOS 18.5",
+        "width": 1206,
+        "height": 2622,
+        "scale": 3,
+        "orientation": "portrait",
+        "locale": "en-US",
+        "dynamicType": "Default"
+      },
+      "observed": "Chapter identity and progress appear above the trail. The Play Level 1 action is visible and the neighboring locked node gives a progression message.",
+      "artifacts": [
+        {
+          "path": "02-chapter-trail.png",
+          "kind": "image",
+          "sha256": "859641594adbb1260f1cec9118f9c9e9cff539d8595220f48e4344f7698a33eb"
+        }
+      ],
+      "steps": [
+        "Enter the chapter from the map",
+        "Tap locked level 2 and verify the unlock message",
+        "Tap Play Level 1"
+      ]
+    },
+    {
+      "id": "03-level-briefing",
+      "status": "pass",
+      "state": "Rat level 1 briefing",
+      "environment": {
+        "kind": "simulator",
+        "name": "iPhone 16 Pro",
+        "os": "iOS 18.5",
+        "width": 1206,
+        "height": 2622,
+        "scale": 3,
+        "orientation": "portrait",
+        "locale": "en-US",
+        "dynamicType": "Default"
+      },
+      "observed": "The move budget and named tile target appear before scouting and star targets. The primary action stays visible while the briefing scrolls.",
+      "artifacts": [
+        {
+          "path": "03-level-briefing.png",
+          "kind": "image",
+          "sha256": "4c515b99831c67341a6c91e1eece046448f075abb7cb2606f00c534094ccc2df"
+        }
+      ],
+      "steps": [
+        "Open the briefing",
+        "Select and deselect +5 Moves, verifying the 20-coin total",
+        "Close it and verify the return to the chapter",
+        "Reopen and tap Let's Play"
+      ]
+    },
+    {
+      "id": "04-gameplay",
+      "status": "pass",
+      "state": "Rat level 1 active board",
+      "environment": {
+        "kind": "simulator",
+        "name": "iPhone 16 Pro",
+        "os": "iOS 18.5",
+        "width": 1206,
+        "height": 2622,
+        "scale": 3,
+        "orientation": "portrait",
+        "locale": "en-US",
+        "dynamicType": "Default"
+      },
+      "observed": "The HUD, board, and named booster controls are visible. Pause and refill controls have separate hit targets.",
+      "artifacts": [
+        {
+          "path": "04-gameplay.png",
+          "kind": "image",
+          "sha256": "7d0b9a9bf650806969917eea094366f8a87ed59c549547a08ae14ec260b58232"
+        }
+      ],
+      "steps": [
+        "Start level 1",
+        "Open Pause and resume",
+        "Open the Shuffle refill and dismiss it",
+        "Exit to the trail"
+      ]
+    },
+    {
+      "id": "05-zodiac-map-large-text",
+      "status": "pass",
+      "state": "Zodiac map with large accessibility text",
+      "environment": {
+        "kind": "simulator",
+        "name": "iPhone 16 Pro",
+        "os": "iOS 18.5",
+        "width": 1206,
+        "height": 2622,
+        "scale": 3,
+        "orientation": "portrait",
+        "locale": "en-US",
+        "dynamicType": "Accessibility Large"
+      },
+      "observed": "The chapter summary and Continue action fit in a vertical stack.",
+      "artifacts": [
+        {
+          "path": "05-zodiac-map-large-text.png",
+          "kind": "image",
+          "sha256": "67b4504902252a0a25835f441ad8a382786dec5399d9064436051658b2e78002"
+        }
+      ]
+    },
+    {
+      "id": "06-chapter-trail-large-text",
+      "status": "pass",
+      "state": "Chapter overview with large accessibility text",
+      "environment": {
+        "kind": "simulator",
+        "name": "iPhone 16 Pro",
+        "os": "iOS 18.5",
+        "width": 1206,
+        "height": 2622,
+        "scale": 3,
+        "orientation": "portrait",
+        "locale": "en-US",
+        "dynamicType": "Accessibility Large"
+      },
+      "observed": "The chapter action stays reachable below the scrollable trail.",
+      "artifacts": [
+        {
+          "path": "06-chapter-trail-large-text.png",
+          "kind": "image",
+          "sha256": "ab6f1e3cd4c759e5994891dff23d1a47d71bff328dfb5e52cc09617d2dcba13a"
+        }
+      ]
+    },
+    {
+      "id": "07-level-briefing-large-text",
+      "status": "pass",
+      "state": "Briefing with large accessibility text",
+      "environment": {
+        "kind": "simulator",
+        "name": "iPhone 16 Pro",
+        "os": "iOS 18.5",
+        "width": 1206,
+        "height": 2622,
+        "scale": 3,
+        "orientation": "portrait",
+        "locale": "en-US",
+        "dynamicType": "Accessibility Large"
+      },
+      "observed": "The content stacks vertically, and the close and Play actions remain visible.",
+      "artifacts": [
+        {
+          "path": "07-level-briefing-large-text.png",
+          "kind": "image",
+          "sha256": "72feb38fc204022d76f31956add7dfb454c7ba0c6fead4b623f80365da28c724"
+        }
+      ]
+    },
+    {
+      "id": "08-gameplay-large-text",
+      "status": "pass",
+      "state": "Gameplay with large accessibility text",
+      "environment": {
+        "kind": "simulator",
+        "name": "iPhone 16 Pro",
+        "os": "iOS 18.5",
+        "width": 1206,
+        "height": 2622,
+        "scale": 3,
+        "orientation": "portrait",
+        "locale": "en-US",
+        "dynamicType": "Accessibility Large"
+      },
+      "observed": "The HUD builds a vertical reading order above the board.",
+      "artifacts": [
+        {
+          "path": "08-gameplay-large-text.png",
+          "kind": "image",
+          "sha256": "58cf093b2b690da93f84adc6f2464eae3ca7f9e2d4d4e62216db592160369c78"
+        }
+      ]
+    },
+    {
+      "id": "09-tools-large-text",
+      "status": "pass",
+      "state": "Scrolled gameplay tools with large accessibility text",
+      "environment": {
+        "kind": "simulator",
+        "name": "iPhone 16 Pro",
+        "os": "iOS 18.5",
+        "width": 1206,
+        "height": 2622,
+        "scale": 3,
+        "orientation": "portrait",
+        "locale": "en-US",
+        "dynamicType": "Accessibility Large"
+      },
+      "observed": "Boosters appear as labeled rows with reachable refill buttons.",
+      "artifacts": [
+        {
+          "path": "09-tools-large-text.png",
+          "kind": "image",
+          "sha256": "e9e001ebb265672f80b1becee724970d3a0684c1e2ecbe0992400ab14e5e6723"
+        }
+      ],
+      "steps": [
+        "Start the game with large accessibility text",
+        "Swipe up on the status panel to reach the tool rows",
+        "Open and dismiss the Shuffle refill"
+      ]
+    }
+  ],
+  "regressions": "18 existing XCTest cases passed, covering map focus, briefing layouts and scouting, pause activation, goal announcements, and timer modes.",
+  "unresolved": []
+}

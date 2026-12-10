@@ -1,4 +1,5 @@
 import XCTest
+import Observation
 import SpriteKit
 import SwiftUI
 @testable import SpringFestivalCrush
@@ -1058,6 +1059,8 @@ final class ReleaseRegressionTests: XCTestCase {
                 }
                 let initial = try XCTUnwrap(level.tryActivateSpecialSwap(swap))
                 let chains = initial.union(level.explodeSpecialSymbols(for: initial))
+                let conversions = chains.filter { $0.transformationType != nil }
+                let convertedSymbols = conversions.flatMap(\.transformedSymbols)
                 var captured = false
                 var capturedRelease = false
                 if !reduced {
@@ -1071,12 +1074,20 @@ final class ReleaseRegressionTests: XCTestCase {
                                 self.add(attachment)
                             }
                         }
-                        guard elapsed > 0.40, !captured else { return }
+                        guard !captured else { return }
+                        if convertedSymbols.isEmpty {
+                            guard elapsed > 0.40 else { return }
+                        } else {
+                            // Observe the sprite actions' conversion before their fade starts.
+                            // The scene's clock can start ahead of those actions under load.
+                            guard convertedSymbols.allSatisfy({ symbol in
+                                guard let sprite = symbol.sprite, sprite.parent != nil, sprite.alpha == 1 else { return false }
+                                return sprite.texture === TileArtwork.texture(for: symbol.type, zodiac: game.zodiac)
+                            }) else { return }
+                        }
                         captured = true
-                        for chain in chains where chain.transformationType != nil {
+                        for chain in conversions {
                             for symbol in chain.transformedSymbols {
-                                XCTAssertNotNil(symbol.sprite?.parent, "Conversion must remain visible before release")
-                                XCTAssertTrue(symbol.sprite?.texture === TileArtwork.texture(for: symbol.type, zodiac: game.zodiac))
                                 XCTAssertEqual(scene.combinationDelay(for: symbol, chain: chain), 0.52)
                             }
                         }
@@ -1089,6 +1100,9 @@ final class ReleaseRegressionTests: XCTestCase {
                     }, withKey: "comboSnapshot")
                 }
                 await scene.animateMatchedSymbols(for: chains)
+                if !reduced && !convertedSymbols.isEmpty {
+                    XCTAssertTrue(captured, "Converted tiles must show their new textures before fading")
+                }
                 XCTAssertTrue(scene.effectsLayer.children.isEmpty)
                 XCTAssertTrue(scene.removingSprites.isEmpty)
                 XCTAssertTrue(chains.flatMap(\.clearedSymbols).allSatisfy { $0.sprite?.parent == nil })
@@ -1962,7 +1976,14 @@ final class ReleaseRegressionTests: XCTestCase {
             "Rows: %lld. Columns: %lld. Playable spaces: %lld. Holes: %lld.",
             "Random tile spaces: %lld.", "Locks: %lld. Ice tiles: %lld. Gold frames: %lld.",
             "Moon blossom layers: %lld.", "Pre-placed power-ups: %lld.",
-            "Gifts: %lld. Bottom-row exits: %lld.", "Chocolate tiles: %lld."
+            "Gifts: %lld. Bottom-row exits: %lld.", "Chocolate tiles: %lld.",
+            "Meadow plots: %lld.", "Meadow clears remaining: %lld", "Cloud shield row %lld.",
+            "Peaches: %lld. Peach baskets: %lld.", "Marked basket: row %lld, column %lld.",
+            "Marked basket changes in %lld moves",
+            "Morning bells: %lld.", "Morning bell, adjacent clears remaining: %lld",
+            "Ring within %lld moves", "Crow target column: %lld.",
+            "Fortune paths: %lld.", "Fortune path %lld, seal %lld of %lld", "Gate lock target column: %lld.",
+            "Bowl %lld of %lld", "%@, %lld remaining", "Current menu: %@.", "Next menu in %lld moves"
         ]
         for language in ["en", "zh-Hans", "zh-Hant"] {
             let url = try XCTUnwrap(Bundle.main.url(forResource: "Localizable", withExtension: "strings",
@@ -1972,8 +1993,10 @@ final class ReleaseRegressionTests: XCTestCase {
             for key in keys {
                 let value = try XCTUnwrap(strings[key], "\(language): \(key)")
                 XCTAssertFalse(value.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty)
-                XCTAssertEqual(value.components(separatedBy: "%lld").count, key.components(separatedBy: "%lld").count,
-                               "Localized accessibility counts must retain every argument")
+                for placeholder in ["%lld", "%@"] {
+                    XCTAssertEqual(value.components(separatedBy: placeholder).count, key.components(separatedBy: placeholder).count,
+                                   "Localized accessibility text must retain every argument")
+                }
                 if language != "en" { XCTAssertNotEqual(value, key, "\(language): \(key)") }
             }
         }
@@ -1984,7 +2007,13 @@ final class ReleaseRegressionTests: XCTestCase {
             (2, "en", CGSize(width: 375, height: 667), .large),
             (0, "zh-Hans", CGSize(width: 320, height: 568), .xxxLarge),
             (3, "en", CGSize(width: 320, height: 568), .accessibility5),
-            (3, "zh-Hant", CGSize(width: 768, height: 1024), .accessibility3)
+            (3, "zh-Hant", CGSize(width: 768, height: 1024), .accessibility3),
+            (ChineseZodiac.goat.rawValue, "en", CGSize(width: 402, height: 874), .large),
+            (ChineseZodiac.monkey.rawValue, "en", CGSize(width: 430, height: 932), .large),
+            (ChineseZodiac.rooster.rawValue, "en", CGSize(width: 440, height: 956), .large),
+            (ChineseZodiac.dog.rawValue, "en", CGSize(width: 428, height: 926), .large),
+            (ChineseZodiac.pig.rawValue, "en", CGSize(width: 412, height: 915), .large),
+            (ChineseZodiac.pig.rawValue, "zh-Hant", CGSize(width: 320, height: 568), .accessibility3)
         ]
         for (chapter, language, size, textSize) in cases {
             let game = makeGame()
@@ -2025,6 +2054,20 @@ final class ReleaseRegressionTests: XCTestCase {
         }
     }
 
+    @Observable
+    fileprivate final class LiveTextSize {
+        var value: DynamicTypeSize = .large
+    }
+
+    private struct LiveTextSizeHost<Content: View>: View {
+        let textSize: LiveTextSize
+        let content: Content
+
+        var body: some View {
+            content.environment(\.dynamicTypeSize, textSize.value)
+        }
+    }
+
     func testLiveDynamicTypeChangesRehostTheSamePlayableScene() async throws {
         let game = makeGame()
         let settings = SettingModel()
@@ -2032,20 +2075,18 @@ final class ReleaseRegressionTests: XCTestCase {
         settings.playSoundEffect = false
         settings.reducedEffects = true
         let size = CGSize(width: 320, height: 568)
-        func root(_ textSize: DynamicTypeSize) -> some View {
-            GameView(screenSize: size)
-                .environmentObject(game)
-                .environmentObject(ThemeModel())
-                .environmentObject(settings)
-                .environment(\.scenePhase, .active)
-                .environment(\.dynamicTypeSize, textSize)
-                .environment(\.gameReducedEffects, true)
-        }
+        let textSize = LiveTextSize()
+        let gameView = GameView(screenSize: size)
+            .environmentObject(game)
+            .environmentObject(ThemeModel())
+            .environmentObject(settings)
+            .environment(\.scenePhase, .active)
+            .environment(\.gameReducedEffects, true)
         let windowScene = try XCTUnwrap(UIApplication.shared.connectedScenes.first as? UIWindowScene)
         let previousWindow = windowScene.keyWindow
         let window = UIWindow(windowScene: windowScene)
         window.frame = CGRect(origin: .zero, size: size)
-        let host = UIHostingController(rootView: root(.large))
+        let host = UIHostingController(rootView: LiveTextSizeHost(textSize: textSize, content: gameView))
         window.rootViewController = host
         window.makeKeyAndVisible()
         defer {
@@ -2061,9 +2102,9 @@ final class ReleaseRegressionTests: XCTestCase {
         let level = game.level
         let moves = game.movesLeft
         let score = game.score
-        for textSize in [DynamicTypeSize.accessibility5, .large] {
-            host.rootView = root(textSize)
-            let expectedSize = textSize >= .xxLarge
+        for sizeCategory in [DynamicTypeSize.accessibility5, .large] {
+            textSize.value = sizeCategory
+            let expectedSize = sizeCategory >= .xxLarge
                 ? CGSize(width: 296, height: 296 * CGFloat(game.numRows) / CGFloat(game.numColumns) + 32) : size
             try await waitForGameplayRender {
                 guard let board = self.findGameplayBoard(in: host.view) else { return false }
@@ -2086,7 +2127,7 @@ final class ReleaseRegressionTests: XCTestCase {
             XCTAssertEqual(game.score, score)
             XCTAssertEqual(game.gameState, .inProgress)
             XCTAssertTrue(scene.canHandleBoardTouch)
-            XCTAssertEqual(scene.boardViewportLayer.xScale == 1, textSize == .large)
+            XCTAssertEqual(scene.boardViewportLayer.xScale == 1, sizeCategory == .large)
         }
     }
 
@@ -2240,6 +2281,43 @@ final class ReleaseRegressionTests: XCTestCase {
             XCTAssertTrue(board.tileElements.allSatisfy { element in
                 scene.gameModel.level.symbol(atColumn: element.cell.column, row: element.cell.row)?.sprite != nil
             })
+            if let row = scene.gameModel.bossStatus?.shieldedMeadowRow {
+                XCTAssertNotNil(scene.overlayLayer.childNode(withName: "bossThreat"))
+                let columns = (0..<scene.gameModel.numColumns).filter {
+                    scene.gameModel.level.meadowLayersAt(column: $0, row: row) > 0
+                }
+                for column in columns {
+                    XCTAssertNotNil(scene.childNode(withName: "//meadow_\(column)_\(row)"))
+                }
+            }
+            if scene.gameModel.bossStatus?.configuration.kind == .monkey {
+                XCTAssertNotNil(scene.gameModel.bossStatus?.markedPeachBasket)
+                for basket in scene.gameModel.level.peachBaskets {
+                    XCTAssertNotNil(scene.childNode(withName: "//peach-basket-\(basket.column)-\(basket.row)"))
+                }
+            }
+            if scene.gameModel.bossStatus?.configuration.kind == .rooster {
+                XCTAssertNotNil(scene.overlayLayer.childNode(withName: "bossThreat"))
+                let level = try XCTUnwrap(scene.gameModel.level)
+                for row in 0..<level.numRows {
+                    for column in 0..<level.numColumns where level.morningBell(atColumn: column, row: row) != nil {
+                        XCTAssertNotNil(scene.childNode(withName: "//morning-bell-\(column)-\(row)"))
+                    }
+                }
+            }
+            if scene.gameModel.bossStatus?.configuration.kind == .dog {
+                XCTAssertNotNil(scene.overlayLayer.childNode(withName: "bossThreat"))
+                let level = try XCTUnwrap(scene.gameModel.level)
+                XCTAssertFalse(level.fortunePaths.isEmpty)
+                for cell in level.fortunePaths.flatMap(\.cells) {
+                    XCTAssertNotNil(scene.childNode(withName: "//fortune-path-\(cell.column)-\(cell.row)"))
+                }
+            }
+            if let boss = scene.gameModel.bossStatus, boss.configuration.kind == .pig {
+                XCTAssertEqual(boss.activeFeastMenu.count, 2)
+                let bowl = try XCTUnwrap(scene.gameModel.level.currentFortuneBowl)
+                XCTAssertGreaterThanOrEqual(bowl.ingredients.count, 2)
+            }
         }
         let image = UIGraphicsImageRenderer(bounds: window.bounds).image { _ in
             window.drawHierarchy(in: window.bounds, afterScreenUpdates: true)

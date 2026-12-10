@@ -16,18 +16,17 @@ struct BossEvent: Equatable, Identifiable {
     let kind: Kind
 }
 
-extension BossConfiguration.Kind {
-    var avatar: String {
-        switch self {
-        case .rat: "🐭"
-        case .ox: "🐮"
-        case .tiger: "🐯"
-        case .rabbit: "🐰"
-        case .dragon: "🐲"
-        case .snake: "🐍"
-        case .horse: "🐴"
+extension BossEncounter {
+    var feastMenuDescription: String {
+        let ingredients = activeFeastMenu.map {
+            BoardAccessibilityCell.tileName(for: $0, zodiac: configuration.kind.zodiac)
         }
+        return ListFormatter.localizedString(byJoining: ingredients)
     }
+}
+
+extension BossConfiguration.Kind {
+    var avatar: String { zodiac.emoji }
 
     /// Short lines the guardian says in its speech bubble.
     func taunt(for event: BossEvent.Kind) -> String {
@@ -60,6 +59,30 @@ extension BossConfiguration.Kind {
         case (.horse, .attack): String(localized: "Make way for the Sunrise Horse!")
         case (.horse, .hit): String(localized: "That was a swift delivery!")
         case (.horse, .defeated): String(localized: "Ride onward, courier!")
+        case (.goat, .windUp): String(localized: "The clouds are drifting…")
+        case (.goat, .attack): String(localized: "Cloud shield rising!")
+        case (.goat, .hit): String(localized: "A flower through the clouds!")
+        case (.goat, .defeated): String(localized: "The hills are yours to explore.")
+        case (.goat, .intercepted): String(localized: "You opened the cloud shield!")
+        case (.monkey, .windUp): String(localized: "The baskets are about to switch!")
+        case (.monkey, .attack): String(localized: "Try another basket!")
+        case (.monkey, .hit): String(localized: "The peach tree is shaking!")
+        case (.monkey, .defeated): String(localized: "Well played, peach picker!")
+        case (.rooster, .windUp): String(localized: "Dawn is breaking!")
+        case (.rooster, .attack): String(localized: "Hear the morning crow!")
+        case (.rooster, .hit): String(localized: "That shook the pavilion!")
+        case (.rooster, .defeated): String(localized: "The morning is yours!")
+        case (.rooster, .intercepted): String(localized: "You stopped the crow!")
+        case (.dog, .windUp): String(localized: "I guard this gate!")
+        case (.dog, .attack): String(localized: "The gate is locked!")
+        case (.dog, .hit): String(localized: "Steady paws!")
+        case (.dog, .defeated): String(localized: "The courtyard is yours!")
+        case (.dog, .intercepted): String(localized: "You opened the gate!")
+        case (.pig, .windUp): String(localized: "The menu is about to change!")
+        case (.pig, .attack): String(localized: "A fresh menu!")
+        case (.pig, .hit): String(localized: "That was a feast!")
+        case (.pig, .defeated): String(localized: "The banquet is yours!")
+        case (.pig, .intercepted): String(localized: "You opened the menu shield!")
         case (_, .intercepted): String(localized: "You stopped the charge!")
         }
     }

@@ -1,0 +1,32 @@
+{
+  "tiles": [
+    [0, 1, 1, 1, 1, 1, 5, 0],
+    [1, 1, 1, 1, 1, 1, 1, 1],
+    [1, 1, 1, 1, 1, 1, 1, 1],
+    [1, 3, 0, 1, 1, 0, 3, 1],
+    [5, 1, 1, 1, 1, 1, 1, 1],
+    [1, 1, 1, 1, 1, 1, 1, 1],
+    [0, 1, 1, 1, 1, 1, 1, 0]
+  ],
+  "moves": 13,
+  "levelGoal": {
+    "firstStarScore": 1200,
+    "secondStarScore": 6100,
+    "thirdStarScore": 6500,
+    "levelTarget": {
+      "lock": 2
+    }
+  },
+  "difficulty": 3,
+  "possibleSymbols": ["firecracker", "redPocket", "dumpling", "lantern", "zodiac"],
+  "mechanicHint": "Ring the four courtyard bells and open the two double locks.",
+  "morningBells": [
+    [0, 0, 0, 0, 0, 0, 0, 0],
+    [0, 0, 0, 0, 0, 0, 0, 0],
+    [0, 0, 2, 0, 0, 1, 0, 0],
+    [0, 0, 0, 0, 0, 0, 0, 0],
+    [0, 0, 0, 0, 0, 0, 0, 0],
+    [0, 0, 1, 0, 0, 2, 0, 0],
+    [0, 0, 0, 0, 0, 0, 0, 0]
+  ]
+}

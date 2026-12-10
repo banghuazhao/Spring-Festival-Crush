@@ -1,0 +1,29 @@
+{
+  "tiles": [
+    [0, 0, 1, 1, 1, 1, 0, 0],
+    [0, 1, 1, 1, 1, 1, 1, 0],
+    [1, 1, 1, 1, 1, 1, 1, 5],
+    [1, 5, 1, 1, 7, 1, 1, 1],
+    [0, 1, 0, 1, 1, 0, 1, 1],
+    [1, 1, 1, 1, 1, 5, 1, 1],
+    [1, 1, 1, 1, 4, 1, 1, 1],
+    [0, 1, 1, 1, 1, 1, 1, 0]
+  ],
+  "moves": 16,
+  "levelGoal": {
+    "firstStarScore": 1500,
+    "secondStarScore": 9000,
+    "thirdStarScore": 9750,
+    "levelTarget": {
+      "lock": 1
+    }
+  },
+  "difficulty": 4,
+  "possibleSymbols": ["firecracker", "redPocket", "dumpling", "lantern", "zodiac"],
+  "mechanicHint": "Open the courtyard vault and work down three paths with narrow corners.",
+  "fortunePaths": [
+    [{"column": 2, "row": 0}, {"column": 2, "row": 1}, {"column": 3, "row": 1}, {"column": 3, "row": 2}],
+    [{"column": 5, "row": 2}, {"column": 6, "row": 2}, {"column": 6, "row": 3}, {"column": 6, "row": 4}],
+    [{"column": 1, "row": 5}, {"column": 2, "row": 5}, {"column": 3, "row": 5}, {"column": 3, "row": 6}]
+  ]
+}

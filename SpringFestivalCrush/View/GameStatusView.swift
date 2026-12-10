@@ -60,6 +60,15 @@ struct GameStatusView: View {
                     goals
                 }
             }
+
+            if let bowl = FortuneBowlStatus(level: gameModel.level, zodiac: gameModel.zodiac.zodiacType) {
+                FortuneBowlRecipeRow(bowl: bowl)
+                    .foregroundStyle(AppTheme.creamHighlight)
+                    .padding(.horizontal, 8)
+                    .padding(.vertical, 4)
+                    .background(.black.opacity(0.22), in: .rect(cornerRadius: 12))
+                    .accessibilityIdentifier("fortune-bowl-progress")
+            }
         }
         .padding(.vertical, AppTheme.Space.sm)
         .padding(.horizontal, 9)
@@ -178,6 +187,61 @@ struct GameStatusView: View {
         }
     }
 
+}
+
+struct FortuneBowlRecipeRow: View {
+    let bowl: FortuneBowlStatus
+    @Environment(\.dynamicTypeSize) private var dynamicTypeSize
+    @ScaledMetric(relativeTo: .caption) private var tileSize: CGFloat = 20
+
+    var body: some View {
+        ViewThatFits(in: .horizontal) {
+            if !dynamicTypeSize.isAccessibilitySize {
+                HStack(spacing: AppTheme.Space.sm) {
+                    title
+                    Spacer(minLength: AppTheme.Space.xs)
+                    HStack(spacing: AppTheme.Space.sm) { ingredients }
+                }
+                .fixedSize(horizontal: true, vertical: false)
+            }
+            VStack(alignment: .leading, spacing: AppTheme.Space.xs) {
+                title
+                ViewThatFits(in: .horizontal) {
+                    HStack(spacing: AppTheme.Space.sm) { ingredients }
+                        .fixedSize(horizontal: true, vertical: false)
+                    VStack(alignment: .leading, spacing: AppTheme.Space.xs) { ingredients }
+                }
+            }
+        }
+        .frame(maxWidth: .infinity, alignment: .leading)
+        .accessibilityElement(children: .ignore)
+        .accessibilityLabel(Text(bowl.title))
+        .accessibilityValue(Text(bowl.remainingIngredientsDescription))
+    }
+
+    private var title: some View {
+        Text(bowl.title)
+            .font(.caption.weight(.heavy))
+            .fixedSize(horizontal: false, vertical: true)
+    }
+
+    private var ingredients: some View {
+        ForEach(bowl.ingredients, id: \.type) { ingredient in
+            let type = ingredient.type
+            let asset = type == .zodiac ? bowl.zodiac.tileAssetName ?? type.spriteName : type.spriteName
+            HStack(spacing: 2) {
+                PictoTile(asset: asset, size: tileSize)
+                if ingredient.remaining > 0 {
+                    Text(ingredient.remaining, format: .number)
+                        .monospacedDigit()
+                        .contentTransition(.numericText(countsDown: true))
+                } else {
+                    Image(systemName: "checkmark.circle.fill")
+                }
+            }
+            .font(.caption.weight(.heavy))
+        }
+    }
 }
 
 private struct HUDLevelMedallion: View {

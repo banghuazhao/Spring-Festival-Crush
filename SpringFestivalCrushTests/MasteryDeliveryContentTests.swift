@@ -3,7 +3,7 @@ import XCTest
 
 @MainActor
 final class MasteryDeliveryContentTests: XCTestCase {
-    private let chapters = ["Rat", "Ox", "Tiger", "Rabbit", "Dragon", "Snake"]
+    private let chapters = ["Rat", "Ox", "Tiger", "Rabbit", "Dragon", "Snake", "Goat", "Monkey", "Rooster", "Dog", "Pig"]
 
     func testMasteryGoalsStartWithEveryRequestedKindOfPower() throws {
         for chapter in chapters {
@@ -34,9 +34,10 @@ final class MasteryDeliveryContentTests: XCTestCase {
             let bottom = try XCTUnwrap(data.tiles.last)
             XCTAssertTrue(bottom.allSatisfy { $0 == Tile.TileType.normal.rawValue },
                           "Every bottom-row cell must provide a real delivery exit")
-            let gifts = data.tiles.enumerated().flatMap { row, values in
+            let gifts: [(Int, Int)] = data.tiles.enumerated().flatMap { row, values in
                 values.enumerated().compactMap { column, value in
-                    value == Tile.TileType.ingredient.rawValue ? (row, column) : nil
+                    let isPeach = data.peaches?.contains { $0.column == column && $0.row == row } == true
+                    return value == Tile.TileType.ingredient.rawValue && !isPeach ? (row, column) : nil
                 }
             }
             XCTAssertEqual(gifts.count, 2)

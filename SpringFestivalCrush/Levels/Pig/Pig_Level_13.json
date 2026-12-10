@@ -1,0 +1,30 @@
+{
+  "tiles": [
+    [1, 1, 1, 1, 1, 1, 1, 1, 0],
+    [1, 1, 1, 1, 1, 1, 1, 1, 0],
+    [1, 1, 5, 1, 6, 1, 1, 1, 0],
+    [1, 2, 1, 1, 1, 1, 5, 1, 1],
+    [0, 1, 1, 1, 2, 1, 6, 1, 1],
+    [0, 1, 6, 1, 5, 1, 2, 1, 1],
+    [0, 1, 1, 1, 1, 1, 5, 1, 1],
+    [0, 1, 1, 1, 1, 1, 1, 1, 1]
+  ],
+  "moves": 16,
+  "levelGoal": {
+    "firstStarScore": 1200,
+    "secondStarScore": 16500,
+    "thirdStarScore": 18800,
+    "levelTarget": {
+      "lock": 3
+    }
+  },
+  "difficulty": 4,
+  "possibleSymbols": ["firecracker", "redPocket", "dumpling", "lantern", "zodiac"],
+  "mechanicHint": "Open the locks along the terrace as you gather ingredients.",
+  "fortuneBowls": [
+    [{"symbol": "zodiac", "count": 5}, {"symbol": "redPocket", "count": 4}],
+    [{"symbol": "dumpling", "count": 5}, {"symbol": "firecracker", "count": 4}],
+    [{"symbol": "lantern", "count": 5}, {"symbol": "zodiac", "count": 4}, {"symbol": "redPocket", "count": 3}],
+    [{"symbol": "firecracker", "count": 5}, {"symbol": "dumpling", "count": 4}]
+  ]
+}

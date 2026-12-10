@@ -1,0 +1,44 @@
+{
+  "tiles": [
+    [1, 1, 1, 1, 0, 1, 1, 1, 1],
+    [1, 9, 1, 5, 1, 1, 1, 1, 1],
+    [1, 1, 4, 1, 6, 9, 1, 1, 1],
+    [1, 1, 5, 1, 1, 1, 1, 5, 1],
+    [0, 1, 1, 1, 1, 1, 6, 1, 0],
+    [1, 1, 1, 5, 1, 1, 1, 6, 1],
+    [1, 1, 6, 1, 1, 1, 1, 1, 1],
+    [1, 1, 1, 1, 1, 1, 5, 1, 1],
+    [1, 1, 1, 1, 1, 1, 1, 1, 1]
+  ],
+  "moves": 19,
+  "levelGoal": {
+    "firstStarScore": 1500,
+    "secondStarScore": 23200,
+    "thirdStarScore": 25400,
+    "levelTarget": {
+      "ingredient": 2,
+      "jelly": 4
+    }
+  },
+  "difficulty": 5,
+  "possibleSymbols": ["firecracker", "redPocket", "dumpling", "lantern", "zodiac"],
+  "mechanicHint": "Use broad clears to gather ingredients and send the gifts down the central channels.",
+  "fortuneBowls": [
+    [{"symbol": "dumpling", "count": 5}, {"symbol": "lantern", "count": 4}, {"symbol": "firecracker", "count": 4}],
+    [{"symbol": "zodiac", "count": 5}, {"symbol": "redPocket", "count": 5}],
+    [{"symbol": "dumpling", "count": 5}, {"symbol": "firecracker", "count": 4}, {"symbol": "redPocket", "count": 4}],
+    [{"symbol": "lantern", "count": 5}, {"symbol": "zodiac", "count": 5}],
+    [{"symbol": "dumpling", "count": 4}, {"symbol": "redPocket", "count": 4}]
+  ],
+  "jelly": [
+    [0, 0, 0, 0, 0, 0, 0, 0, 0],
+    [0, 0, 0, 0, 0, 0, 0, 0, 0],
+    [0, 0, 0, 0, 0, 0, 0, 0, 0],
+    [0, 0, 0, 0, 1, 0, 0, 0, 0],
+    [0, 0, 1, 0, 0, 0, 0, 0, 0],
+    [0, 0, 1, 0, 0, 0, 0, 0, 0],
+    [0, 0, 0, 0, 1, 0, 0, 0, 0],
+    [0, 0, 0, 0, 0, 0, 0, 0, 0],
+    [0, 0, 0, 0, 0, 0, 0, 0, 0]
+  ]
+}

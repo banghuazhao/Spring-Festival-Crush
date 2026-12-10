@@ -1,0 +1,34 @@
+{
+  "tiles": [
+    [1, 9, 1, 9, 1],
+    [1, 1, 1, 1, 1],
+    [1, 1, 5, 1, 1],
+    [1, 1, 1, 1, 5],
+    [1, 1, 1, 1, 1]
+  ],
+  "moves": 11,
+  "levelGoal": {
+    "firstStarScore": 1200,
+    "secondStarScore": 3600,
+    "thirdStarScore": 3800,
+    "levelTarget": {}
+  },
+  "difficulty": 5,
+  "possibleSymbols": ["firecracker", "redPocket", "lantern", "zodiac"],
+  "mechanicHint": "One basket catches high and one catches low. Crack the gold frame to finish the longer right lane.",
+  "peachBaskets": [
+    {"column": 1, "row": 2},
+    {"column": 3, "row": 4}
+  ],
+  "peaches": [
+    {"column": 1, "row": 0},
+    {"column": 3, "row": 0}
+  ],
+  "armor": [
+    [0, 0, 0, 0, 0],
+    [0, 0, 0, 0, 0],
+    [0, 0, 0, 0, 0],
+    [0, 0, 0, 1, 0],
+    [0, 0, 0, 0, 0]
+  ]
+}

@@ -1,3 +1,4 @@
+import Combine
 import SpriteKit
 
 /// SpriteKit draws the board; this container exposes its actual cells to VoiceOver.
@@ -221,13 +222,17 @@ final class BoardAccessibilityView: SKView {
                 element.level = level
                 element.accessibilityLabel = cell.label(in: level, zodiac: game.zodiac)
                 element.accessibilityFrameInContainerSpace = frame(for: cell, in: scene)
-                element.accessibilityTraits = symbol.isMovable() || game.hammerModeActive ? .button : .staticText
+                element.accessibilityTraits = symbol.isSwappable || (game.hammerModeActive && !symbol.isPeach) ? .button : .staticText
                 if !enabled { element.accessibilityTraits.insert(.notEnabled) }
                 if selectedCell == cell { element.accessibilityTraits.insert(.selected) }
-                element.accessibilityHint = game.hammerModeActive
-                    ? String(localized: "Double-tap to use Festival Hammer on this tile.")
-                    : String(localized: "Double-tap to select, then double-tap a neighboring tile to swap. Or use the Actions rotor.")
-                element.accessibilityCustomActions = actions(for: element, movable: symbol.isMovable(), enabled: enabled)
+                element.accessibilityHint = if symbol.isPeach {
+                    String(localized: "Clear beneath peaches to drop them into baskets.")
+                } else if game.hammerModeActive {
+                    String(localized: "Double-tap to use Festival Hammer on this tile.")
+                } else {
+                    String(localized: "Double-tap to select, then double-tap a neighboring tile to swap. Or use the Actions rotor.")
+                }
+                element.accessibilityCustomActions = actions(for: element, movable: symbol.isSwappable, enabled: enabled)
                 elements.append(element)
             }
         }
@@ -462,6 +467,10 @@ final class BoardAccessibilityView: SKView {
               cell.row >= 0, cell.row < level.numRows,
               let element = elementsByCell[cell], tileElements.contains(where: { $0 === element }),
               let symbol = level.symbol(atColumn: cell.column, row: cell.row) else { return false }
+        if symbol.isPeach {
+            announce(String(localized: "Clear beneath peaches to drop them into baskets."))
+            return false
+        }
         if scene.gameModel.hammerModeActive {
             clearSelection()
             guard let task = scene.performAccessibleHammer(at: cell) else {
@@ -471,7 +480,7 @@ final class BoardAccessibilityView: SKView {
             observe(task, in: scene, level: level, invalidSwap: false)
             return true
         }
-        guard symbol.isMovable() else {
+        guard symbol.isSwappable else {
             announce(String(localized: "This tile cannot be swapped. Clear it with a nearby match or Festival Hammer."))
             return false
         }
@@ -592,13 +601,17 @@ final class BoardAccessibilityView: SKView {
     }
 
     private func observe(_ task: Task<Void, Never>, in scene: GameScene, level: Level, invalidSwap: Bool) {
-        let goalsBefore = BoardAccessibilityGoalSummary(targets: scene.gameModel.createLevelTargetDatas(),
-                                                       guardianHealth: level.boss?.health)
-        let previousGuardianEvent = scene.gameModel.bossEvent?.id
+        let goalsBefore = goalSnapshot(in: scene.gameModel, level: level)
+        var interruptedGuardian = false
+        // A cascade hit or a menu rotation can replace the shield-break event before the board settles.
+        let guardianEvents = scene.gameModel.$bossEvent.dropFirst().sink { event in
+            if event?.kind == .intercepted { interruptedGuardian = true }
+        }
         actionInFlight = true
         refreshAccessibility()
         pendingAction = Task { @MainActor [weak self, weak scene] in
             await task.value
+            guardianEvents.cancel()
             guard let self else { return }
             // Consuming a targeted tool ends its mode automatically. Observe that
             // transition while input is disabled so it does not say "Tool cancelled"
@@ -609,11 +622,9 @@ final class BoardAccessibilityView: SKView {
             guard !Task.isCancelled, let scene, self.scene === scene,
                   scene.gameModel.level === level, !self.gameplayPaused, !self.isPaused,
                   !scene.isPaused, !scene.feedbackPaused else { return }
-            let goalsAfter = BoardAccessibilityGoalSummary(targets: scene.gameModel.createLevelTargetDatas(),
-                                                          guardianHealth: level.boss?.health)
-            let intercepted = scene.gameModel.bossEvent?.kind == .intercepted
-                && scene.gameModel.bossEvent?.id != previousGuardianEvent
-            let interruption = intercepted ? String(localized: "You stopped the charge!") : ""
+            let goalsAfter = self.goalSnapshot(in: scene.gameModel, level: level)
+            let interruption = interruptedGuardian
+                ? level.boss?.configuration.kind.taunt(for: .intercepted) ?? "" : ""
             let changes = [goalsAfter.changes(since: goalsBefore), interruption]
                 .filter { !$0.isEmpty }.joined(separator: " ")
             let brief = [self.briefStatusDescription(), interruption]
@@ -632,6 +643,14 @@ final class BoardAccessibilityView: SKView {
                 self.recordMoveReceipt(brief: brief, detailed: changes, queued: true)
             }
         }
+    }
+
+    private func goalSnapshot(in game: GameModel, level: Level) -> BoardAccessibilityGoalSummary {
+        BoardAccessibilityGoalSummary(
+            targets: game.createLevelTargetDatas(),
+            guardianHealth: level.boss?.health,
+            fortuneBowl: FortuneBowlStatus(level: level, zodiac: game.zodiac.zodiacType)
+        )
     }
 
     private func recordMoveReceipt(brief: String, detailed: String, queued: Bool = false) {
@@ -748,7 +767,10 @@ final class BoardAccessibilityView: SKView {
         guard let game = (scene as? GameScene)?.gameModel else { return "" }
         var parts = [String(localized: "Score \(game.score). \(game.movesLeft) moves left. \(game.remainingGoalPieces) goal pieces remaining.")]
         if includeGoals {
-            let goals = BoardAccessibilityGoalSummary(targets: game.createLevelTargetDatas()).remainingDescription
+            let goals = BoardAccessibilityGoalSummary(
+                targets: game.createLevelTargetDatas(),
+                fortuneBowl: FortuneBowlStatus(level: game.level, zodiac: game.zodiac.zodiacType)
+            ).remainingDescription
             if !goals.isEmpty { parts.append(goals) }
         }
         if let seconds = game.secondsLeft {
@@ -759,6 +781,26 @@ final class BoardAccessibilityView: SKView {
         if let boss = game.bossStatus {
             if includeGuardianHealth { parts.append(String(localized: "Guardian health \(boss.health).")) }
             parts.append(boss.cue)
+            if let row = boss.shieldedMeadowRow {
+                parts.append(String(localized: "Cloud shield row \(game.numRows - row)."))
+            }
+            if boss.revealsPeachBaskets {
+                parts.append(String(localized: "All peach baskets are revealed."))
+            } else if let basket = boss.markedPeachBasket {
+                parts.append(String(localized: "Marked basket: row \(game.numRows - basket.row), column \(basket.column + 1)."))
+            }
+            if boss.configuration.kind == .rooster, boss.health > 0, !boss.crowInterrupted {
+                let column = boss.nextAttackLane % game.numColumns + 1
+                parts.append(String(localized: "Crow target column: \(column)."))
+            }
+            if boss.configuration.kind == .dog, boss.health > 0, !boss.isGateOpen {
+                let column = boss.nextAttackLane % game.numColumns + 1
+                parts.append(String(localized: "Gate lock target column: \(column)."))
+            }
+            if boss.configuration.kind == .pig, boss.health > 0 {
+                let menu = boss.feastMenuDescription
+                parts.append(String(localized: "Current menu: \(menu)."))
+            }
         }
         if let notice = game.toolNotice { parts.append(notice) }
         return parts.joined(separator: " ")

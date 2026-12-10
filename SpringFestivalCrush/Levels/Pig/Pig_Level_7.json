@@ -1,0 +1,28 @@
+{
+  "tiles": [
+    [1, 1, 0, 1, 0, 1, 1],
+    [1, 1, 1, 1, 1, 1, 1],
+    [1, 1, 1, 1, 1, 9, 1],
+    [1, 5, 1, 6, 1, 1, 1],
+    [1, 1, 1, 1, 1, 1, 1],
+    [1, 1, 1, 1, 5, 1, 1],
+    [1, 1, 1, 1, 5, 1, 1]
+  ],
+  "moves": 16,
+  "levelGoal": {
+    "firstStarScore": 850,
+    "secondStarScore": 11800,
+    "thirdStarScore": 13000,
+    "levelTarget": {
+      "ingredient": 1
+    }
+  },
+  "difficulty": 2,
+  "possibleSymbols": ["firecracker", "redPocket", "dumpling", "lantern", "zodiac"],
+  "mechanicHint": "Deliver the gift while you prepare three bowls.",
+  "fortuneBowls": [
+    [{"symbol": "lantern", "count": 5}, {"symbol": "dumpling", "count": 4}],
+    [{"symbol": "firecracker", "count": 5}, {"symbol": "redPocket", "count": 4}, {"symbol": "zodiac", "count": 3}],
+    [{"symbol": "dumpling", "count": 4}, {"symbol": "lantern", "count": 4}]
+  ]
+}

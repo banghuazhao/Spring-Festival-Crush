@@ -1,0 +1,28 @@
+{
+  "tiles": [
+    [0, 0, 0, 1, 0, 0, 0],
+    [0, 1, 1, 1, 1, 1, 0],
+    [1, 1, 1, 6, 5, 1, 1],
+    [1, 1, 1, 1, 1, 1, 1],
+    [1, 1, 1, 5, 1, 1, 1],
+    [1, 1, 1, 1, 1, 1, 1],
+    [0, 1, 1, 1, 1, 1, 0]
+  ],
+  "moves": 15,
+  "levelGoal": {
+    "firstStarScore": 1200,
+    "secondStarScore": 11600,
+    "thirdStarScore": 12900,
+    "levelTarget": {
+      "zodiac": 12
+    }
+  },
+  "difficulty": 2,
+  "possibleSymbols": ["firecracker", "redPocket", "dumpling", "lantern", "zodiac"],
+  "mechanicHint": "Collect Dog tiles while connecting the upper path and two short garden paths.",
+  "fortunePaths": [
+    [{"column": 3, "row": 0}, {"column": 3, "row": 1}, {"column": 2, "row": 1}],
+    [{"column": 1, "row": 4}, {"column": 2, "row": 4}, {"column": 2, "row": 5}],
+    [{"column": 5, "row": 2}, {"column": 5, "row": 3}]
+  ]
+}

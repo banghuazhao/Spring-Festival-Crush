@@ -6,7 +6,7 @@ import SpriteKit
 enum TileArtwork {
     private static var textures: [String: SKTexture] = [:]
 
-    static func texture(for type: SymbolType, zodiac: Zodiac) -> SKTexture {
+    static func texture(for type: SymbolType, zodiac: Zodiac, isPeach: Bool = false) -> SKTexture {
         let asset: String?
         let emoji: String?
         switch type {
@@ -22,6 +22,9 @@ enum TileArtwork {
         case .zodiac, .zodiacEnhanced:
             asset = zodiac.tileAssetName
             emoji = zodiac.emoji
+        case .ingredient where isPeach:
+            asset = nil
+            emoji = "🍑"
         default:
             asset = type.emojiForHighlight == nil ? type.spriteName : nil
             emoji = type.emojiForHighlight

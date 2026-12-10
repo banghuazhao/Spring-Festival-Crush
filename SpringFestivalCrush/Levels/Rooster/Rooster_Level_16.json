@@ -1,0 +1,26 @@
+{
+  "tiles": [
+    [1, 1, 1, 1, 1],
+    [1, 1, 1, 1, 1],
+    [1, 5, 1, 6, 1],
+    [1, 1, 1, 1, 1],
+    [1, 1, 1, 1, 1]
+  ],
+  "moves": 12,
+  "levelGoal": {
+    "firstStarScore": 1500,
+    "secondStarScore": 3100,
+    "thirdStarScore": 3800,
+    "levelTarget": {}
+  },
+  "difficulty": 5,
+  "possibleSymbols": ["firecracker", "redPocket", "lantern", "zodiac"],
+  "mechanicHint": "Keep two timers in view on this compact board and reach the corner bell before its charge fades.",
+  "morningBells": [
+    [2, 0, 0, 0, 0],
+    [0, 0, 0, 0, 0],
+    [0, 0, 0, 0, 0],
+    [0, 0, 0, 2, 0],
+    [0, 0, 0, 0, 0]
+  ]
+}

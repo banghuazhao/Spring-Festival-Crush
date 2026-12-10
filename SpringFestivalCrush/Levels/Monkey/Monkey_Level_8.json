@@ -1,0 +1,41 @@
+{
+  "tiles": [
+    [0, 1, 1, 1, 1, 1, 1, 0],
+    [1, 1, 9, 1, 1, 9, 1, 1],
+    [1, 1, 1, 1, 1, 1, 5, 1],
+    [1, 2, 1, 5, 1, 9, 1, 1],
+    [1, 5, 1, 1, 1, 1, 1, 1],
+    [1, 1, 1, 1, 1, 1, 1, 1],
+    [0, 0, 1, 1, 1, 1, 0, 0]
+  ],
+  "moves": 13,
+  "levelGoal": {
+    "firstStarScore": 1200,
+    "secondStarScore": 6000,
+    "thirdStarScore": 6600,
+    "levelTarget": {
+      "lock": 1
+    }
+  },
+  "difficulty": 3,
+  "possibleSymbols": ["firecracker", "redPocket", "dumpling", "lantern", "zodiac"],
+  "mechanicHint": "Break the lock beside the left basket while guiding the two stacked peaches down the right lane.",
+  "peachBaskets": [
+    {"column": 2, "row": 6},
+    {"column": 5, "row": 5}
+  ],
+  "peaches": [
+    {"column": 2, "row": 1},
+    {"column": 5, "row": 1},
+    {"column": 5, "row": 3}
+  ],
+  "armor": [
+    [0, 0, 0, 0, 0, 0, 0, 0],
+    [0, 0, 0, 0, 0, 0, 0, 0],
+    [0, 0, 0, 0, 0, 0, 0, 0],
+    [0, 0, 0, 0, 0, 0, 0, 0],
+    [0, 0, 0, 0, 0, 0, 0, 0],
+    [0, 0, 0, 1, 0, 0, 0, 0],
+    [0, 0, 0, 0, 0, 0, 0, 0]
+  ]
+}

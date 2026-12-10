@@ -12,7 +12,7 @@ final class BoardAccessibilityGoalSummaryTests: XCTestCase {
         let cases = [
             ("firecracker", "firecrackers"), ("redPocket", "red envelopes"), ("dumpling", "dumplings"),
             ("bowl", "bowls"), ("lantern", "lanterns"), ("zodiac", "Zodiac tiles"), ("lock", "locks"),
-            ("jelly", "moon blossoms"), ("ingredient", "gifts to deliver"),
+            ("jelly", "moon blossoms"), ("ingredient", "gifts to deliver"), ("fortuneBowls", "fortune bowls"),
             ("lightningCombos", "Lightning activations"), ("fiveCombos", "Lucky Five activations"),
             ("enhancedCombos", "Blast Tile activations")
         ]
@@ -23,6 +23,25 @@ final class BoardAccessibilityGoalSummaryTests: XCTestCase {
             let localizedName = Bundle.main.localizedString(forKey: name, value: name, table: nil)
             XCTAssertEqual(summary.remainingDescription, String(localized: "\(localizedName): \(2) remaining."))
         }
+    }
+
+    func testFortuneBowlSpeaksPartialProgressWithoutAChangeInCompletedBowls() {
+        let targets = [target("fortuneBowls", 2)]
+        let start = FortuneBowlStatus(number: 1, total: 2, ingredients: [
+            .init(type: .dumpling, remaining: 3), .init(type: .bowl, remaining: 2)
+        ], zodiac: .pig)
+        let partial = FortuneBowlStatus(number: 1, total: 2, ingredients: [
+            .init(type: .dumpling, remaining: 0), .init(type: .bowl, remaining: 1)
+        ], zodiac: .pig)
+        let before = BoardAccessibilityGoalSummary(targets: targets, fortuneBowl: start)
+        let after = BoardAccessibilityGoalSummary(targets: targets, fortuneBowl: partial)
+        let name = String(localized: "Bowl")
+        let title = String(localized: "Bowl \(1) of \(2)")
+        let ingredient = String(localized: "\(name), \(1) remaining")
+        let expected = "\(title). \(ingredient)."
+        XCTAssertTrue(after.remainingDescription.hasSuffix(expected))
+        XCTAssertEqual(after.changes(since: before), expected)
+        XCTAssertEqual(after.changes(since: after), "")
     }
 
     func testOneSettledMoveReportsEveryChangedGoalIncludingCompletion() {

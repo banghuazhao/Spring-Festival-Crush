@@ -91,6 +91,112 @@ final class BoardScoutingAccessibilityTests: XCTestCase {
         XCTAssertEqual(RuleCurriculum.shared.introductions[.stationDelivery], LevelRef(zodiac: .horse, number: 1))
     }
 
+    func testMeadowPlotsKeepAuthoredCoordinatesAndIdentifyTheShieldedRow() throws {
+        let source = try data(tiles: [[1, 1, 1], [1, 1, 1], [1, 1, 1]], targets: [:])
+        source.meadow = [[0, 2, 0], [0, 0, 0], [1, 0, 0]]
+        source.boss = BossConfiguration(kind: .goat, health: 20)
+        let layout = try XCTUnwrap(BoardScoutingLayout(data: source))
+        let scout = BoardScoutingAccessibility(layout: layout)
+        XCTAssertEqual(layout.meadowCount, 2)
+        XCTAssertEqual(layout.cell(column: 1, row: 2)?.meadowLayers, 2)
+        XCTAssertEqual(layout.cell(column: 0, row: 0)?.meadowLayers, 1)
+        XCTAssertTrue(scout.label(column: 1, row: 2)?.contains(String(localized: "Meadow clears remaining: \(2)")) == true)
+
+        let level = Level(data: source)
+        _ = level.shuffle()
+        let zodiac = try XCTUnwrap(Zodiac.all.first { $0.zodiacType == .goat })
+        let shielded = BoardAccessibilityCell(column: 1, row: 2)
+        let unshielded = BoardAccessibilityCell(column: 0, row: 0)
+        let shield = String(localized: "Cloud shield plot")
+        XCTAssertTrue(shielded.label(in: level, zodiac: zodiac).contains(shield))
+        XCTAssertFalse(unshielded.label(in: level, zodiac: zodiac).contains(shield))
+        XCTAssertTrue(BoardAccessibilityRotor.goalTiles.matches(shielded, in: level))
+        XCTAssertTrue(BoardAccessibilityRotor.goalTiles.matches(unshielded, in: level))
+    }
+
+    func testPeachesAndBasketsAreDescribedAndReachableInTheGoalRotor() throws {
+        let source = try data(tiles: [[1, 9, 1, 9], [1, 1, 1, 1], [1, 1, 1, 1], [1, 1, 1, 1]], targets: [:])
+        source.peaches = [.init(column: 1, row: 0), .init(column: 3, row: 0)]
+        source.peachBaskets = [.init(column: 1, row: 1), .init(column: 3, row: 2)]
+        source.boss = BossConfiguration(kind: .monkey, health: 25)
+        let layout = try XCTUnwrap(BoardScoutingLayout(data: source))
+        let scout = BoardScoutingAccessibility(layout: layout)
+        XCTAssertEqual(layout.peachCount, 2)
+        XCTAssertEqual(layout.peachBasketCount, 2)
+        XCTAssertEqual(layout.giftCount, 0)
+        XCTAssertTrue(scout.label(column: 1, row: 3)?.contains(String(localized: "Peach")) == true)
+        XCTAssertTrue(scout.label(column: 1, row: 2)?.contains(String(localized: "Peach basket")) == true)
+
+        let level = Level(data: source)
+        _ = level.shuffle()
+        let zodiac = try XCTUnwrap(Zodiac.all.first { $0.zodiacType == .monkey })
+        let marked = try XCTUnwrap(level.boss?.markedPeachBasket)
+        let basket = BoardAccessibilityCell(column: marked.column, row: marked.row)
+        let peach = BoardAccessibilityCell(column: 1, row: 3)
+        XCTAssertTrue(basket.label(in: level, zodiac: zodiac).contains(String(localized: "Marked peach basket")))
+        XCTAssertTrue(peach.label(in: level, zodiac: zodiac).contains(String(localized: "Cannot be swapped")))
+        XCTAssertTrue(BoardAccessibilityRotor.goalTiles.matches(basket, in: level))
+        XCTAssertTrue(BoardAccessibilityRotor.goalTiles.matches(peach, in: level))
+    }
+
+    func testMorningBellsAreDescribedInScoutAndLiveBoard() throws {
+        let source = try data(tiles: Array(repeating: [1, 1, 1, 1], count: 4), targets: [:])
+        source.morningBells = [[0, 2, 0, 0], [0, 0, 0, 0], [0, 0, 0, 0], [0, 0, 1, 0]]
+        source.boss = BossConfiguration(kind: .rooster, health: 25)
+        let layout = try XCTUnwrap(BoardScoutingLayout(data: source))
+        let scout = BoardScoutingAccessibility(layout: layout)
+        let twoClears = String(localized: "Morning bell, adjacent clears remaining: \(2)")
+        let oneClear = String(localized: "Morning bell, adjacent clears remaining: \(1)")
+        XCTAssertEqual(layout.morningBellCount, 2)
+        XCTAssertTrue(scout.label(column: 1, row: 3)?.contains(twoClears) == true)
+        XCTAssertTrue(scout.label(column: 2, row: 0)?.contains(oneClear) == true)
+
+        let level = Level(data: source)
+        _ = level.shuffle()
+        let zodiac = try XCTUnwrap(Zodiac.all.first { $0.zodiacType == .rooster })
+        let firstBell = BoardAccessibilityCell(column: 1, row: 3)
+        let secondBell = BoardAccessibilityCell(column: 2, row: 0)
+        XCTAssertTrue(firstBell.label(in: level, zodiac: zodiac).contains(twoClears))
+        XCTAssertTrue(secondBell.label(in: level, zodiac: zodiac).contains(oneClear))
+        XCTAssertTrue(BoardAccessibilityRotor.goalTiles.matches(firstBell, in: level))
+        XCTAssertTrue(BoardAccessibilityRotor.goalTiles.matches(secondBell, in: level))
+
+        let boss = try XCTUnwrap(level.boss)
+        let target = BoardAccessibilityCell(column: boss.nextAttackLane % level.numColumns, row: 1)
+        XCTAssertTrue(target.label(in: level, zodiac: zodiac).contains(String(localized: "Crow target column")))
+    }
+
+    func testFortunePathScoutShowsOrderAndLiveRotorFollowsTheNextSeal() throws {
+        let source = try data(tiles: Array(repeating: [1, 1, 1, 1], count: 4), targets: [:])
+        source.fortunePaths = [[.init(column: 1, row: 0), .init(column: 2, row: 0), .init(column: 2, row: 1)]]
+        let layout = try XCTUnwrap(BoardScoutingLayout(data: source))
+        let scout = BoardScoutingAccessibility(layout: layout)
+        let next = String(localized: "Next seal")
+        XCTAssertEqual(layout.fortunePathCount, 1)
+        XCTAssertEqual(layout.cell(column: 1, row: 3)?.fortuneSeal?.nextArrow, "arrow.right")
+        XCTAssertEqual(layout.cell(column: 2, row: 3)?.fortuneSeal?.nextArrow, "arrow.down")
+        XCTAssertNil(layout.cell(column: 2, row: 2)?.fortuneSeal?.nextArrow)
+        XCTAssertTrue(scout.label(column: 1, row: 3)?.contains(next) == true)
+        XCTAssertTrue(scout.label(column: 2, row: 2)?.contains(String(localized: "Fortune path \(1), seal \(3) of \(3)")) == true)
+
+        let level = Level(data: source)
+        _ = level.shuffle()
+        let zodiac = try XCTUnwrap(Zodiac.all.first { $0.zodiacType == .dog })
+        let start = BoardAccessibilityCell(column: 1, row: 3)
+        let second = BoardAccessibilityCell(column: 2, row: 3)
+        XCTAssertTrue(start.label(in: level, zodiac: zodiac).contains(next))
+        XCTAssertTrue(second.label(in: level, zodiac: zodiac).contains(String(localized: "Finish the earlier seals first")))
+        XCTAssertTrue(BoardAccessibilityRotor.goalTiles.matches(start, in: level))
+        XCTAssertFalse(BoardAccessibilityRotor.goalTiles.matches(second, in: level))
+
+        let hit = try XCTUnwrap(level.useHammer(atColumn: start.column, row: start.row))
+        _ = level.updateFortunePaths(by: [hit])
+        XCTAssertTrue(start.label(in: level, zodiac: zodiac).contains(String(localized: "Seal repaired")))
+        XCTAssertTrue(second.label(in: level, zodiac: zodiac).contains(next))
+        XCTAssertFalse(BoardAccessibilityRotor.goalTiles.matches(start, in: level))
+        XCTAssertTrue(BoardAccessibilityRotor.goalTiles.matches(second, in: level))
+    }
+
     func testAllCellsIncludingHolesFollowTopLeftReadingOrderAndBoundsAreSafe() throws {
         let layout = try XCTUnwrap(BoardScoutingLayout(data: data()))
         let accessibility = BoardScoutingAccessibility(layout: layout)

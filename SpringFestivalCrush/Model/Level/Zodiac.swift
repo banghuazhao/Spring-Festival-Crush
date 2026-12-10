@@ -102,6 +102,23 @@ enum ChineseZodiac: Int, CaseIterable, Codable {
             "🐷"
         }
     }
+
+    var tileAssetName: String? {
+        switch self {
+        case .rat: "RatTile"
+        case .ox: "OxTile"
+        case .tiger: "TigerTile"
+        case .rabbit: "RabbitTile"
+        case .dragon: "DragonTile"
+        case .snake: "SnakeTile"
+        case .horse: "HorseTile"
+        case .goat: "GoatTile"
+        case .monkey: "MonkeyTile"
+        case .rooster: "RoosterTile"
+        case .dog: "DogTile"
+        case .pig: "PigTile"
+        }
+    }
 }
 
 struct Zodiac: Identifiable {
@@ -114,22 +131,8 @@ struct Zodiac: Identifiable {
     let gameBackground: String
     let isAvailable: Bool
 
-    var emoji: String {
-        zodiacType.emoji
-    }
-
-    var tileAssetName: String? {
-        switch zodiacType {
-        case .rat: "RatTile"
-        case .ox: "OxTile"
-        case .tiger: "TigerTile"
-        case .rabbit: "RabbitTile"
-        case .dragon: "DragonTile"
-        case .snake: "SnakeTile"
-        case .horse: "HorseTile"
-        default: nil
-        }
-    }
+    var emoji: String { zodiacType.emoji }
+    var tileAssetName: String? { zodiacType.tileAssetName }
 }
 
 extension Zodiac {
@@ -138,8 +141,8 @@ extension Zodiac {
 
         let gameBackgrounds = [
             "RatBoardBackground", "OxBoardBackground", "TigerBoardBackground", "RabbitBoardBackground",
-            "DragonBoardBackground", "SnakeBoardBackground", "HorseBoardBackground", "Background",
-            "Background", "Background", "Background", "Background",
+            "DragonBoardBackground", "SnakeBoardBackground", "HorseBoardBackground", "GoatBoardBackground",
+            "MonkeyBoardBackground", "RoosterBoardBackground", "DogBoardBackground", "PigBoardBackground",
         ]
 
         var zodiacs = [Zodiac]()

@@ -1,0 +1,30 @@
+{
+  "tiles": [
+    [0, 0, 1, 1, 1, 1, 0, 0],
+    [0, 1, 1, 1, 1, 1, 1, 0],
+    [1, 1, 1, 1, 1, 5, 1, 1],
+    [1, 1, 5, 1, 1, 1, 1, 1],
+    [1, 1, 1, 1, 1, 1, 5, 1],
+    [0, 1, 1, 1, 1, 1, 1, 0]
+  ],
+  "moves": 12,
+  "levelGoal": {
+    "firstStarScore": 1200,
+    "secondStarScore": 5600,
+    "thirdStarScore": 6100,
+    "levelTarget": {
+      "lightningCombos": 2
+    }
+  },
+  "difficulty": 3,
+  "possibleSymbols": ["firecracker", "redPocket", "dumpling", "lantern", "zodiac"],
+  "mechanicHint": "Use two Lightnings to charge the bells on different sides of the board.",
+  "morningBells": [
+    [0, 0, 0, 0, 0, 0, 0, 0],
+    [0, 0, 0, 0, 0, 0, 0, 0],
+    [0, 0, 2, 0, 0, 0, 0, 0],
+    [0, 0, 0, 0, 0, 2, 0, 0],
+    [0, 0, 0, 0, 0, 0, 0, 0],
+    [0, 0, 0, 1, 0, 0, 0, 0]
+  ]
+}

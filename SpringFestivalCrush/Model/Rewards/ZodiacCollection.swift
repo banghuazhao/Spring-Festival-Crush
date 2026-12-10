@@ -71,7 +71,11 @@ enum ZodiacCollection {
         case .dragon: String(localized: "Above the clouds, the Dragon tests every traveler. It has calmed its storm and now carries your wishes across the sky.")
         case .snake: String(localized: "The Jade Snake kept the grotto's paths for itself. Once its vines were cut, it curled up and showed the way through.")
         case .horse: String(localized: "The Sunrise Horse carried the festival gifts across the meadows. Its golden trail now guides every traveler to the next station.")
-        default: nil
+        case .goat: String(localized: "The Cloud Goat tucked the meadow under a blanket of mist. When the first flowers opened, it lifted the clouds so the whole hillside could bloom.")
+        case .monkey: String(localized: "The Peachwood Monkey hid its best peaches among the village baskets. When you saw through its trick, it shared the harvest with the whole festival.")
+        case .rooster: String(localized: "The Golden Rooster once woke the village before the sun. Now it waits for the bells to ring, and the whole pavilion greets the dawn together.")
+        case .dog: String(localized: "The Gatekeeper Dog watched over the courtyard when the fortune paths fell into disrepair. With the paths restored, it opens the gate to every traveler.")
+        case .pig: String(localized: "The Fortune Pig saved a place for each traveler at the spring banquet. With the last bowl served, all twelve guardians gathered to welcome the new year.")
         }
     }
 }

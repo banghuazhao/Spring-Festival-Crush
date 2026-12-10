@@ -129,10 +129,7 @@ extension GameScene {
 
     func animateBossAttack(_ kind: BossConfiguration.Kind) {
         playSound(.gong, volume: 0.9, ducksMusic: true)
-        HapticManager.bossAttack()
-        let width = gameModel.tileSize.width * CGFloat(gameModel.numColumns)
-        let height = gameModel.tileSize.height * CGFloat(gameModel.numRows)
-        let tint: UIColor = switch kind {
+        let tint: UIColor? = switch kind {
         case .rat: UIColor(hex: 0xFFC947)
         case .ox: UIColor(hex: 0x8C97A6)
         case .tiger: UIColor(hex: 0x9BE8FF)
@@ -140,7 +137,16 @@ extension GameScene {
         case .dragon: UIColor(hex: 0x7FD8E8)
         case .snake: UIColor(hex: 0x7DCEA0)
         case .horse: UIColor(hex: 0xFFC178)
+        case .goat: AppTheme.meadowShield
+        case .monkey: AppTheme.peachBasket
+        case .rooster: UIColor(hex: 0xA3E6FF)
+        case .dog: AppTheme.fortunePathGold
+        case .pig: nil
         }
+        guard let tint else { return } // Menu rotations sound the gong without striking the board.
+        HapticManager.bossAttack()
+        let width = gameModel.tileSize.width * CGFloat(gameModel.numColumns)
+        let height = gameModel.tileSize.height * CGFloat(gameModel.numRows)
         let flash = SKSpriteNode(color: tint, size: CGSize(width: width, height: height))
         flash.position = CGPoint(x: width / 2, y: height / 2)
         flash.zPosition = 300

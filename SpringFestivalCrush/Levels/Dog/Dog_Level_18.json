@@ -1,0 +1,30 @@
+{
+  "tiles": [
+    [0, 1, 1, 1, 1, 1, 1, 1, 0],
+    [0, 1, 1, 1, 6, 1, 1, 1, 1],
+    [1, 1, 5, 1, 1, 1, 5, 1, 1],
+    [1, 1, 1, 6, 1, 6, 1, 1, 1],
+    [1, 1, 1, 1, 5, 1, 1, 1, 1],
+    [1, 1, 1, 1, 1, 1, 1, 1, 0],
+    [0, 1, 1, 1, 1, 1, 1, 1, 0]
+  ],
+  "moves": 19,
+  "levelGoal": {
+    "firstStarScore": 1500,
+    "secondStarScore": 9350,
+    "thirdStarScore": 10300,
+    "levelTarget": {
+      "lightningCombos": 3,
+      "enhancedCombos": 2
+    }
+  },
+  "difficulty": 5,
+  "possibleSymbols": ["firecracker", "redPocket", "dumpling", "lantern", "zodiac"],
+  "mechanicHint": "Finish four paths and activate Lightning and Enhanced tiles in the main courtyard.",
+  "fortunePaths": [
+    [{"column": 2, "row": 1}, {"column": 3, "row": 1}, {"column": 3, "row": 2}],
+    [{"column": 6, "row": 1}, {"column": 5, "row": 1}, {"column": 5, "row": 2}],
+    [{"column": 2, "row": 5}, {"column": 3, "row": 5}, {"column": 4, "row": 5}],
+    [{"column": 6, "row": 5}, {"column": 6, "row": 4}, {"column": 7, "row": 4}]
+  ]
+}

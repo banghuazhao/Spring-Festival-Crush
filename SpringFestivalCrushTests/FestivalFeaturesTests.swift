@@ -317,7 +317,8 @@ final class FestivalFeaturesTests: XCTestCase {
         let interval = try XCTUnwrap(level.boss).configuration.attackInterval
         let attacks = (0 ..< interval * 2).filter { _ in level.advanceBossTurn() }.count
         XCTAssertEqual(attacks, 2)
-        for kind in [BossConfiguration.Kind.rat, .ox, .tiger, .rabbit, .dragon, .snake, .horse] {
+        for kind in [BossConfiguration.Kind.rat, .ox, .tiger, .rabbit, .dragon, .snake,
+                     .horse, .goat, .monkey, .rooster, .dog, .pig] {
             for event in [BossEvent.Kind.hit(3), .windUp, .attack, .defeated] {
                 XCTAssertFalse(kind.taunt(for: event).isEmpty)
             }

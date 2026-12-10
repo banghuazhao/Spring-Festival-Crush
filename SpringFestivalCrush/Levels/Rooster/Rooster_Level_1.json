@@ -1,0 +1,26 @@
+{
+  "tiles": [
+    [1, 1, 1, 1, 1],
+    [1, 1, 1, 1, 1],
+    [5, 1, 1, 1, 1],
+    [1, 1, 1, 1, 1],
+    [1, 1, 1, 1, 1]
+  ],
+  "moves": 8,
+  "levelGoal": {
+    "firstStarScore": 900,
+    "secondStarScore": 1400,
+    "thirdStarScore": 2400,
+    "levelTarget": {}
+  },
+  "difficulty": 1,
+  "possibleSymbols": ["firecracker", "redPocket", "lantern", "zodiac"],
+  "mechanicHint": "Slide Lightning one space right to clear beside the Morning Bell.",
+  "morningBells": [
+    [0, 0, 0, 0, 0],
+    [0, 0, 0, 0, 0],
+    [0, 0, 1, 0, 0],
+    [0, 0, 0, 0, 0],
+    [0, 0, 0, 0, 0]
+  ]
+}

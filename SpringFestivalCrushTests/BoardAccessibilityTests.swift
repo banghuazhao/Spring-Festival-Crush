@@ -380,6 +380,39 @@ final class BoardAccessibilityTests: XCTestCase {
         }
     }
 
+    func testGoalRotorTracksOnlyStillNeededIngredientsInTheActiveFortuneBowl() throws {
+        let data = LevelData(tiles: [[1, 1, 1], [1, 1, 1], [1, 1, 1]], moves: 8,
+                             levelGoal: LevelGoal(firstStarScore: 0, secondStarScore: 100, thirdStarScore: 200,
+                                                  levelTarget: LevelTarget()), noShuffle: true)
+        data.fortuneBowls = [
+            [.init(symbol: "dumpling", count: 1), .init(symbol: "bowl", count: 1)],
+            [.init(symbol: "lantern", count: 2), .init(symbol: "redPocket", count: 2)]
+        ]
+        let level = Level(data: data)
+        _ = level.shuffle()
+        let types: [SymbolType] = [.dumplingEnhanced, .bowl, .lantern]
+        let cells = types.indices.map { BoardAccessibilityCell(column: $0, row: 0) }
+        let pieces = try cells.map { try XCTUnwrap(level.symbol(atColumn: $0.column, row: $0.row)) }
+        for (symbol, type) in zip(pieces, types) { symbol.type = type }
+        func matchingCells() -> [BoardAccessibilityCell] {
+            cells.filter { BoardAccessibilityRotor.goalTiles.matches($0, in: level) }
+        }
+
+        XCTAssertEqual(matchingCells(), Array(cells.prefix(2)))
+        XCTAssertTrue(cells[0].label(in: level, zodiac: Zodiac.all[11]).contains(String(localized: "Bowl ingredient")))
+        pieces[0].type = .lightning
+        pieces[0].convertedFromType = .dumpling
+        XCTAssertEqual(matchingCells(), Array(cells.prefix(2)))
+        let dumplingClear = Chain(chainType: .single)
+        dumplingClear.add(symbol: pieces[0])
+        level.updateFortuneBowls(by: [dumplingClear])
+        XCTAssertEqual(matchingCells(), [cells[1]])
+        let bowlClear = Chain(chainType: .single)
+        bowlClear.add(symbol: pieces[1])
+        level.updateFortuneBowls(by: [bowlClear])
+        XCTAssertEqual(matchingCells(), [cells[2]])
+    }
+
     func testGoalRotorIncludesDirectGuardianTargetsOnlyWhileGuardianIsAlive() async throws {
         let fixture = try await makeFixture()
         let level = try XCTUnwrap(fixture.game.level)

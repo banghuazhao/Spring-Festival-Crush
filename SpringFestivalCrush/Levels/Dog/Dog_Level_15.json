@@ -1,0 +1,31 @@
+{
+  "tiles": [
+    [0, 1, 1, 1, 1, 1, 1, 1, 0],
+    [0, 1, 1, 1, 1, 1, 1, 1, 1],
+    [1, 5, 1, 1, 1, 1, 1, 1, 1],
+    [1, 1, 1, 1, 1, 1, 1, 1, 1],
+    [1, 1, 1, 1, 1, 5, 1, 1, 1],
+    [1, 1, 1, 1, 1, 1, 1, 6, 1],
+    [1, 1, 5, 1, 1, 1, 1, 1, 0],
+    [0, 1, 1, 1, 1, 1, 1, 1, 0]
+  ],
+  "moves": 18,
+  "levelGoal": {
+    "firstStarScore": 1500,
+    "secondStarScore": 9250,
+    "thirdStarScore": 10700,
+    "levelTarget": {}
+  },
+  "difficulty": 5,
+  "possibleSymbols": ["firecracker", "redPocket", "dumpling", "lantern", "zodiac"],
+  "mechanicHint": "Restore a path to rescue a fortune pouch and open the Gatekeeper Dog's gate.",
+  "fortunePaths": [
+    [{"column": 2, "row": 2}, {"column": 3, "row": 2}, {"column": 4, "row": 2}],
+    [{"column": 6, "row": 2}, {"column": 6, "row": 3}, {"column": 6, "row": 4}],
+    [{"column": 2, "row": 5}, {"column": 3, "row": 5}, {"column": 4, "row": 5}, {"column": 4, "row": 6}]
+  ],
+  "boss": {
+    "kind": "dog",
+    "health": 78
+  }
+}

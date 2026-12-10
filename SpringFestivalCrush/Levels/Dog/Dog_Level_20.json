@@ -1,0 +1,56 @@
+{
+  "tiles": [
+    [0, 5, 1, 1, 1, 1, 1, 1, 0],
+    [1, 9, 1, 1, 1, 1, 1, 1, 1],
+    [0, 1, 1, 1, 1, 1, 1, 9, 0],
+    [6, 1, 1, 5, 1, 1, 1, 1, 6],
+    [1, 1, 1, 1, 1, 1, 1, 1, 1],
+    [5, 1, 1, 1, 1, 1, 5, 1, 6],
+    [1, 1, 1, 1, 6, 1, 1, 1, 1],
+    [1, 1, 1, 1, 1, 1, 1, 1, 5],
+    [1, 1, 1, 1, 1, 1, 1, 1, 1]
+  ],
+  "moves": 22,
+  "levelGoal": {
+    "firstStarScore": 1500,
+    "secondStarScore": 21500,
+    "thirdStarScore": 23350,
+    "levelTarget": {
+      "ingredient": 2,
+      "lightningCombos": 4,
+      "enhancedCombos": 3
+    }
+  },
+  "difficulty": 5,
+  "possibleSymbols": ["firecracker", "redPocket", "dumpling", "lantern", "zodiac"],
+  "mechanicHint": "Complete five paths, deliver both gifts, and trigger both power-up types at the festival gate.",
+  "fortunePaths": [
+    [{"column": 2, "row": 0}, {"column": 3, "row": 0}, {"column": 3, "row": 1}, {"column": 4, "row": 1}],
+    [{"column": 6, "row": 1}, {"column": 5, "row": 1}, {"column": 5, "row": 2}, {"column": 6, "row": 2}, {"column": 6, "row": 3}],
+    [{"column": 4, "row": 3}, {"column": 4, "row": 4}, {"column": 3, "row": 4}, {"column": 3, "row": 5}],
+    [{"column": 2, "row": 6}, {"column": 2, "row": 7}, {"column": 3, "row": 7}, {"column": 4, "row": 7}],
+    [{"column": 6, "row": 6}, {"column": 5, "row": 6}, {"column": 5, "row": 7}, {"column": 5, "row": 8}]
+  ],
+  "ice": [
+    [0, 0, 0, 0, 0, 0, 0, 0, 0],
+    [0, 0, 0, 0, 0, 0, 0, 0, 0],
+    [0, 0, 0, 0, 0, 0, 0, 0, 0],
+    [0, 0, 0, 0, 0, 0, 0, 0, 0],
+    [0, 0, 0, 0, 0, 0, 0, 0, 0],
+    [0, 0, 1, 0, 0, 1, 0, 0, 0],
+    [0, 0, 0, 0, 0, 0, 0, 0, 0],
+    [0, 0, 0, 0, 0, 0, 0, 0, 0],
+    [0, 0, 0, 0, 0, 0, 0, 0, 0]
+  ],
+  "armor": [
+    [0, 0, 0, 0, 0, 0, 0, 0, 0],
+    [0, 0, 0, 0, 0, 0, 0, 0, 0],
+    [0, 0, 0, 0, 0, 0, 0, 0, 0],
+    [0, 0, 1, 0, 0, 0, 0, 0, 0],
+    [0, 0, 0, 0, 0, 0, 1, 0, 0],
+    [0, 0, 0, 0, 0, 0, 0, 0, 0],
+    [0, 0, 0, 0, 0, 0, 0, 0, 0],
+    [0, 0, 0, 0, 0, 1, 0, 0, 0],
+    [0, 0, 0, 0, 0, 0, 0, 0, 0]
+  ]
+}

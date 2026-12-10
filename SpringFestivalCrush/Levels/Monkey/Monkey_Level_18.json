@@ -1,0 +1,32 @@
+{
+  "tiles": [
+    [0, 1, 1, 1, 1, 1, 1, 1, 0],
+    [1, 1, 9, 1, 1, 1, 9, 1, 1],
+    [1, 5, 1, 1, 1, 1, 1, 5, 1],
+    [1, 1, 1, 6, 1, 6, 1, 1, 1],
+    [1, 1, 1, 1, 5, 1, 1, 1, 1],
+    [1, 1, 1, 1, 6, 1, 1, 1, 1],
+    [0, 1, 1, 1, 1, 1, 1, 1, 0]
+  ],
+  "moves": 13,
+  "levelGoal": {
+    "firstStarScore": 1500,
+    "secondStarScore": 15800,
+    "thirdStarScore": 16200,
+    "levelTarget": {
+      "lightningCombos": 3,
+      "enhancedCombos": 2
+    }
+  },
+  "difficulty": 5,
+  "possibleSymbols": ["firecracker", "redPocket", "dumpling", "lantern", "zodiac"],
+  "mechanicHint": "Trigger Lightning and Enhanced tiles while collecting peaches from the two orchard lanes.",
+  "peachBaskets": [
+    {"column": 2, "row": 5},
+    {"column": 6, "row": 6}
+  ],
+  "peaches": [
+    {"column": 2, "row": 1},
+    {"column": 6, "row": 1}
+  ]
+}

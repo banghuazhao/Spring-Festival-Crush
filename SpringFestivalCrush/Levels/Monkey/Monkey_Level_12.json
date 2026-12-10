@@ -1,0 +1,42 @@
+{
+  "tiles": [
+    [1, 1, 9, 1, 1, 1, 1, 1],
+    [1, 1, 1, 1, 1, 9, 1, 1],
+    [1, 1, 9, 1, 1, 1, 1, 1],
+    [1, 1, 1, 5, 1, 1, 1, 1],
+    [1, 1, 1, 1, 1, 1, 1, 1],
+    [1, 1, 1, 1, 5, 1, 1, 1],
+    [0, 1, 1, 1, 1, 1, 1, 0],
+    [0, 0, 1, 1, 1, 1, 0, 0]
+  ],
+  "moves": 14,
+  "levelGoal": {
+    "firstStarScore": 1500,
+    "secondStarScore": 6600,
+    "thirdStarScore": 7200,
+    "levelTarget": {}
+  },
+  "difficulty": 4,
+  "possibleSymbols": ["firecracker", "redPocket", "dumpling", "lantern", "zodiac"],
+  "mechanicHint": "Thaw the narrow chutes, then collect two peaches from the left basket and one from the right.",
+  "peachBaskets": [
+    {"column": 2, "row": 5},
+    {"column": 5, "row": 7}
+  ],
+  "peaches": [
+    {"column": 2, "row": 0},
+    {"column": 2, "row": 2},
+    {"column": 5, "row": 1}
+  ],
+  "ice": [
+    [0, 0, 0, 0, 0, 0, 0, 0],
+    [0, 0, 0, 0, 0, 0, 0, 0],
+    [0, 0, 0, 0, 0, 0, 0, 0],
+    [0, 0, 1, 0, 0, 1, 0, 0],
+    [0, 0, 0, 0, 0, 0, 0, 0],
+    [0, 0, 0, 0, 0, 0, 0, 0],
+    [0, 0, 0, 0, 0, 0, 0, 0],
+    [0, 0, 0, 0, 0, 0, 0, 0]
+  ],
+  "snow": true
+}

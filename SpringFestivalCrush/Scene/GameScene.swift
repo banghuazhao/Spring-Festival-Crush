@@ -29,6 +29,10 @@ class GameScene: SKScene {
     let deliveryExitLayer = SKNode()
     // Jelly backing squares, behind symbolsLayer so they read as "under" the candies.
     let overlayLayer = SKNode()
+    private let meadowLayer = SKNode()
+    private let peachBasketLayer = SKNode()
+    private let morningBellLayer = SKNode()
+    private let fortunePathLayer = SKNode()
 
     // MARK: - State
     var swipeFromColumn: Int?
@@ -96,6 +100,14 @@ class GameScene: SKScene {
         gameLayer.addChild(deliveryExitLayer)
         cropLayer.addChild(overlayLayer)
         cropLayer.addChild(symbolsLayer)
+        meadowLayer.zPosition = 15
+        cropLayer.addChild(meadowLayer)
+        peachBasketLayer.zPosition = 16
+        cropLayer.addChild(peachBasketLayer)
+        morningBellLayer.zPosition = 17
+        cropLayer.addChild(morningBellLayer)
+        fortunePathLayer.zPosition = 18
+        cropLayer.addChild(fortunePathLayer)
         effectsLayer.zPosition = 200
         cropLayer.addChild(effectsLayer)
         blastPreviewLayer.name = "blastPreview"
@@ -225,6 +237,10 @@ class GameScene: SKScene {
         symbolsLayer.position = layerPosition
         effectsLayer.position = layerPosition
         overlayLayer.position = layerPosition
+        meadowLayer.position = layerPosition
+        peachBasketLayer.position = layerPosition
+        morningBellLayer.position = layerPosition
+        fortunePathLayer.position = layerPosition
         blastPreviewLayer.position = layerPosition
         deliveryExitLayer.position = layerPosition
         if let viewport = boardViewportSize {
@@ -586,6 +602,10 @@ class GameScene: SKScene {
         maskLayer.removeAllChildren()
         tilesLayer.removeAllChildren()
         deliveryExitLayer.removeAllChildren()
+        meadowLayer.removeAllChildren()
+        peachBasketLayer.removeAllChildren()
+        morningBellLayer.removeAllChildren()
+        fortunePathLayer.removeAllChildren()
     }
 
     func removeAllSymbols() {
@@ -650,28 +670,33 @@ class GameScene: SKScene {
         tutorialHintNodes.removeAll()
     }
 
-    // MARK: - Level element overlays (jelly, ice, chocolate, ingredients)
+    // MARK: - Level element overlays (jelly, meadow, ice, chocolate, ingredients)
 
-    /// Redraws jelly backing squares and ice tint for the whole board. Called after any batch
-    /// of clears since either could have changed anywhere — board sizes here (<=9x9) make a
-    /// full-board pass cheap enough that a more surgical diff isn't worth the complexity.
+    /// Refreshes positional goals and protected tiles after each batch of clears.
     private func refreshOverlays() {
         overlayLayer.childNode(withName: "bossThreat")?.removeFromParent()
-        if let boss = gameModel.level.boss, boss.health > 0, boss.configuration.kind == .tiger {
+        let activeBoss = gameModel.level.boss.flatMap { $0.health > 0 ? $0 : nil }
+        let shieldedRow = activeBoss?.shieldedMeadowRow
+        if let boss = activeBoss, boss.configuration.kind == .tiger || shieldedRow != nil {
+            let isCloudShield = shieldedRow != nil
+            let row = shieldedRow ?? boss.nextAttackLane % gameModel.numRows
+            let tint = isCloudShield ? AppTheme.meadowShield : UIColor.cyan
             let marker = SKShapeNode(rectOf: CGSize(width: gameModel.tileSize.width * CGFloat(gameModel.numColumns), height: gameModel.tileSize.height - 2), cornerRadius: 5)
             marker.name = "bossThreat"
             marker.position = CGPoint(x: gameModel.tileSize.width * CGFloat(gameModel.numColumns) / 2,
-                                      y: gameModel.tileSize.height * (CGFloat(boss.nextAttackLane % gameModel.numRows) + 0.5))
-            marker.strokeColor = boss.movesUntilAttack == 1 ? .systemOrange : .cyan
-            marker.fillColor = .cyan.withAlphaComponent(0.08)
+                                      y: gameModel.tileSize.height * (CGFloat(row) + 0.5))
+            marker.strokeColor = !isCloudShield && boss.movesUntilAttack == 1 ? .systemOrange : tint
+            marker.fillColor = tint.withAlphaComponent(0.08)
             marker.lineWidth = 2
             marker.zPosition = 10
             overlayLayer.addChild(marker)
-        } else if let boss = gameModel.level.boss, boss.health > 0, let column = highlightedBossColumn(boss) {
+        } else if let boss = activeBoss, let column = highlightedBossColumn(boss) {
             let laneTint: UIColor = switch boss.configuration.kind {
             case .snake: UIColor(hex: 0x3FAE8A)
             case .dragon: boss.nextBreathIsFrost ? .cyan : UIColor(hex: 0xFFC947)
             case .horse: UIColor(hex: 0xFFE4A3)
+            case .rooster: UIColor(hex: 0xA3E6FF)
+            case .dog: UIColor(hex: 0xF49CB2)
             default: .systemPink
             }
             let marker = SKShapeNode(rectOf: CGSize(width: gameModel.tileSize.width - 2, height: gameModel.tileSize.height * CGFloat(gameModel.numRows)), cornerRadius: 5)
@@ -685,8 +710,19 @@ class GameScene: SKScene {
             overlayLayer.addChild(marker)
         }
         if !gameModel.level.deliveryStations.isEmpty { refreshDeliveryExits() }
+        refreshPeachBaskets(boss: activeBoss)
+        refreshFortunePaths()
+        morningBellLayer.removeAllChildren()
+        let hasMorningBells = (gameModel.level.levelGoal.levelTarget.morningBells ?? 0) > 0
+        let hasMeadowMarkers = (gameModel.level.levelGoal.levelTarget.meadow ?? 0) > 0 || !meadowLayer.children.isEmpty
         for column in 0 ..< gameModel.numColumns {
             for row in 0 ..< gameModel.numRows {
+                if hasMorningBells, let bell = gameModel.level.morningBell(atColumn: column, row: row) {
+                    addMorningBellMarker(column: column, row: row, clears: bell.clearsRemaining, moves: bell.movesRemaining)
+                }
+                if hasMeadowMarkers {
+                    refreshMeadowMarker(column: column, row: row, shielded: row == shieldedRow)
+                }
                 let jellyCount = gameModel.level.tileAt(column: column, row: row)?.jellyCount ?? 0
                 let jellyName = "jelly_\(column)_\(row)"
                 if jellyCount > 0 {
@@ -698,7 +734,7 @@ class GameScene: SKScene {
                 }
 
                 if let symbol = gameModel.level.symbol(atColumn: column, row: row), let sprite = symbol.sprite {
-                    sprite.texture = TileArtwork.texture(for: symbol.type, zodiac: gameModel.zodiac)
+                    sprite.texture = TileArtwork.texture(for: symbol.type, zodiac: gameModel.zodiac, isPeach: symbol.isPeach)
                     refreshArmor(on: symbol, sprite: sprite)
                     sprite.colorBlendFactor = symbol.isFrozen ? 0.55 : 0
                     if symbol.isFrozen {
@@ -709,10 +745,209 @@ class GameScene: SKScene {
         }
     }
 
+    private func refreshFortunePaths() {
+        fortunePathLayer.removeAllChildren()
+        guard let level = gameModel.level else { return }
+        for path in level.fortunePaths {
+            for (index, cell) in path.cells.enumerated() {
+                let repaired = index < path.clearedCount
+                let isNext = index == path.clearedCount
+                let center = pointFor(column: cell.column, row: cell.row)
+                let marker = fortuneSeal(step: index + 1, repaired: repaired, isNext: isNext)
+                marker.position = center
+                marker.name = "fortune-path-\(cell.column)-\(cell.row)"
+                fortunePathLayer.addChild(marker)
+                if index > 0 {
+                    let previous = path.cells[index - 1]
+                    let start = pointFor(column: previous.column, row: previous.row)
+                    addFortunePathLink(from: start, to: center, repaired: repaired)
+                }
+            }
+        }
+    }
+
+    private func fortuneSeal(step: Int, repaired: Bool, isNext: Bool) -> SKShapeNode {
+        let size = gameModel.tileSize
+        let unit = min(size.width, size.height)
+        let ink = AppTheme.fortunePathInk
+        let tint = repaired ? AppTheme.fortunePathJade : AppTheme.fortunePathGold
+        let marker = SKShapeNode(rectOf: CGSize(width: size.width * 0.88, height: size.height * 0.88),
+                                 cornerRadius: unit * 0.14)
+        marker.strokeColor = isNext ? tint : tint.withAlphaComponent(repaired ? 0.6 : 0.44)
+        marker.lineWidth = isNext ? 2.6 : 1.2
+
+        let badge = SKShapeNode(circleOfRadius: unit * 0.17)
+        badge.position = CGPoint(x: -size.width * 0.27, y: -size.height * 0.27)
+        badge.fillColor = isNext ? tint : ink
+        badge.strokeColor = tint
+        badge.lineWidth = isNext ? 1.5 : 1
+        let label = SKLabelNode(fontNamed: "AvenirNext-Heavy")
+        label.text = repaired ? "✓" : "\(step)"
+        label.fontSize = unit * 0.24
+        label.fontColor = isNext ? ink : tint
+        label.verticalAlignmentMode = .center
+        badge.addChild(label)
+        marker.addChild(badge)
+        return marker
+    }
+
+    private func addFortunePathLink(from start: CGPoint, to end: CGPoint, repaired: Bool) {
+        let dx = end.x - start.x
+        let dy = end.y - start.y
+        let tip = CGPoint(x: start.x + dx * 0.60, y: start.y + dy * 0.60)
+        let shoulder = CGPoint(x: tip.x - dx * 0.13, y: tip.y - dy * 0.13)
+        let arrow = CGMutablePath()
+        arrow.move(to: CGPoint(x: start.x + dx * 0.40, y: start.y + dy * 0.40))
+        arrow.addLine(to: tip)
+        arrow.move(to: CGPoint(x: shoulder.x - dy * 0.08, y: shoulder.y + dx * 0.08))
+        arrow.addLine(to: tip)
+        arrow.addLine(to: CGPoint(x: shoulder.x + dy * 0.08, y: shoulder.y - dx * 0.08))
+        let link = SKShapeNode(path: arrow)
+        link.strokeColor = repaired ? AppTheme.fortunePathJade : AppTheme.fortunePathGold
+        link.lineWidth = 2.2
+        link.lineCap = .round
+        link.lineJoin = .round
+        link.zPosition = 1
+        fortunePathLayer.addChild(link)
+    }
+
+    private func addMorningBellMarker(column: Int, row: Int, clears: Int, moves: Int?) {
+        let size = gameModel.tileSize
+        let unit = min(size.width, size.height)
+        let tint = AppTheme.morningBell
+        let ink = AppTheme.morningBellInk
+        let marker = SKShapeNode(rectOf: CGSize(width: size.width * 0.9, height: size.height * 0.9),
+                                 cornerRadius: unit * 0.14)
+        marker.name = "morning-bell-\(column)-\(row)"
+        marker.position = pointFor(column: column, row: row)
+        marker.strokeColor = moves == nil ? tint.withAlphaComponent(0.72) : tint
+        marker.lineWidth = moves == nil ? 1.4 : 2.4
+
+        let badgeHeight = unit * 0.35
+        let badge = SKShapeNode(rectOf: CGSize(width: unit * 0.57, height: badgeHeight), cornerRadius: badgeHeight / 2)
+        badge.position = CGPoint(x: -size.width * 0.15, y: -size.height * 0.28)
+        badge.fillColor = ink
+        badge.strokeColor = tint
+        badge.lineWidth = 1
+        let config = UIImage.SymbolConfiguration(pointSize: badgeHeight * 0.65, weight: .bold)
+        if let bellImage = UIImage(systemName: "bell.fill", withConfiguration: config) {
+            let image = bellImage.withTintColor(tint, renderingMode: .alwaysOriginal)
+            let icon = SKSpriteNode(texture: SKTexture(image: image))
+            icon.size = image.size
+            icon.position.x = -unit * 0.12
+            badge.addChild(icon)
+        }
+        let count = SKLabelNode(fontNamed: "AvenirNext-Heavy")
+        count.text = "\(clears)"
+        count.fontSize = badgeHeight * 0.78
+        count.fontColor = tint
+        count.verticalAlignmentMode = .center
+        count.position.x = unit * 0.12
+        badge.addChild(count)
+        marker.addChild(badge)
+
+        if let moves {
+            for index in 0..<moves {
+                let pip = SKShapeNode(circleOfRadius: unit * 0.048)
+                pip.position = CGPoint(x: size.width * 0.34 - CGFloat(index) * unit * 0.13, y: size.height * 0.34)
+                pip.fillColor = tint
+                pip.strokeColor = ink
+                pip.lineWidth = 1
+                marker.addChild(pip)
+            }
+        }
+        morningBellLayer.addChild(marker)
+    }
+
+    private func refreshPeachBaskets(boss: BossEncounter?) {
+        peachBasketLayer.removeAllChildren()
+        guard let level = gameModel.level, (level.levelGoal.levelTarget.peachDelivery ?? 0) > 0 else { return }
+        let size = gameModel.tileSize
+        let tint = AppTheme.peachBasket
+        let ink = AppTheme.peachBasketInk
+        let radius = min(size.width, size.height) * 0.20
+        for basket in level.peachBaskets {
+            let highlighted = boss?.markedPeachBasket == basket || boss?.revealsPeachBaskets == true
+            let marker = SKShapeNode(rectOf: CGSize(width: size.width * 0.9, height: size.height * 0.9),
+                                     cornerRadius: size.width * 0.14)
+            marker.name = "peach-basket-\(basket.column)-\(basket.row)"
+            marker.position = pointFor(column: basket.column, row: basket.row)
+            marker.strokeColor = highlighted ? tint : tint.withAlphaComponent(0.65)
+            marker.lineWidth = highlighted ? 2.5 : 1.4
+            let badge = SKShapeNode(circleOfRadius: radius)
+            badge.position = CGPoint(x: size.width * 0.26, y: -size.height * 0.25)
+            badge.fillColor = highlighted ? tint : ink
+            badge.strokeColor = tint
+            badge.lineWidth = 1
+            if highlighted {
+                let star = SKLabelNode(fontNamed: "AvenirNext-Heavy")
+                star.text = "★"
+                star.fontSize = radius * 1.22
+                star.fontColor = tint
+                star.verticalAlignmentMode = .center
+                star.position = CGPoint(x: -size.width * 0.29, y: size.height * 0.28)
+                marker.addChild(star)
+            }
+            let config = UIImage.SymbolConfiguration(pointSize: radius * 1.2, weight: .bold)
+            if let image = UIImage(systemName: "basket.fill", withConfiguration: config) {
+                let artwork = image.withTintColor(highlighted ? ink : tint, renderingMode: .alwaysOriginal)
+                let glyph = SKSpriteNode(texture: SKTexture(image: artwork))
+                glyph.size = image.size
+                glyph.zPosition = 1
+                badge.addChild(glyph)
+            }
+            marker.addChild(badge)
+            peachBasketLayer.addChild(marker)
+        }
+    }
+
+    private func refreshMeadowMarker(column: Int, row: Int, shielded: Bool) {
+        let name = "meadow_\(column)_\(row)"
+        let existing = meadowLayer.childNode(withName: name) as? SKShapeNode
+        let clears = gameModel.level.meadowLayersAt(column: column, row: row)
+        guard clears > 0 else {
+            existing?.removeFromParent()
+            return
+        }
+        let marker = existing ?? makeMeadowMarker(name: name, column: column, row: row)
+        let tint = shielded ? AppTheme.meadowShield : AppTheme.meadowMint
+        marker.strokeColor = tint
+        let badge = marker.childNode(withName: "counter") as? SKShapeNode
+        badge?.strokeColor = tint
+        let count = badge?.childNode(withName: "clears") as? SKLabelNode
+        count?.fontColor = tint
+        count?.text = "\(clears)"
+    }
+
+    private func makeMeadowMarker(name: String, column: Int, row: Int) -> SKShapeNode {
+        let size = gameModel.tileSize
+        let badgeRadius = min(size.width, size.height) * 0.18
+        let marker = SKShapeNode(rectOf: CGSize(width: size.width * 0.9, height: size.height * 0.9),
+                                 cornerRadius: size.width * 0.14)
+        marker.name = name
+        marker.position = pointFor(column: column, row: row)
+        marker.lineWidth = 1.6
+        let badge = SKShapeNode(circleOfRadius: badgeRadius)
+        badge.name = "counter"
+        badge.position = CGPoint(x: -size.width * 0.27, y: -size.height * 0.27)
+        badge.fillColor = AppTheme.meadowInk
+        badge.lineWidth = 0.8
+        let count = SKLabelNode(fontNamed: "AvenirNext-Heavy")
+        count.name = "clears"
+        count.fontSize = badgeRadius * 1.55
+        count.verticalAlignmentMode = .center
+        badge.addChild(count)
+        marker.addChild(badge)
+        meadowLayer.addChild(marker)
+        return marker
+    }
+
     private func highlightedBossColumn(_ boss: BossEncounter) -> Int? {
         switch boss.configuration.kind {
         case .rabbit, .dragon, .snake: boss.nextAttackLane % gameModel.numColumns
         case .horse: boss.chargeInterrupted ? nil : boss.nextStationColumn
+        case .rooster: boss.crowInterrupted ? nil : boss.nextAttackLane % gameModel.numColumns
+        case .dog: boss.isGateOpen ? nil : boss.nextAttackLane % gameModel.numColumns
         default: nil
         }
     }

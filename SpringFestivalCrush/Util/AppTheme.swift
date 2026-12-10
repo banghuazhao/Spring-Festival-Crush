@@ -38,6 +38,16 @@ enum AppTheme {
 
     /// Moon blossoms (the board's jelly layer): pale for one clear left, deep for two or more.
     static func blossom(layers: Int) -> UIColor { UIColor(hex: layers > 1 ? 0xE0609A : 0xF4A6C6) }
+    static let meadowMint = UIColor(hex: 0xB7E996)
+    static let meadowInk = UIColor(hex: 0x264A31)
+    static let meadowShield = UIColor(hex: 0xE2C6FF)
+    static let peachBasket = UIColor(hex: 0xFFD49B)
+    static let peachBasketInk = UIColor(hex: 0x57294B)
+    static let morningBell = UIColor(hex: 0xFFE08A)
+    static let morningBellInk = UIColor(hex: 0x382555)
+    static let fortunePathGold = UIColor(hex: 0xFFD483)
+    static let fortunePathInk = UIColor(hex: 0x38213B)
+    static let fortunePathJade = UIColor(hex: 0xAEEAD5)
 
     // MARK: - Gradients
 

@@ -1,0 +1,38 @@
+{
+  "tiles": [
+    [0, 1, 1, 1, 1, 1, 1, 0],
+    [1, 1, 1, 1, 1, 1, 1, 1],
+    [1, 5, 1, 0, 0, 1, 1, 1],
+    [0, 1, 1, 1, 1, 1, 1, 1],
+    [1, 1, 1, 5, 1, 1, 5, 1],
+    [1, 1, 1, 1, 1, 1, 1, 1],
+    [0, 1, 1, 1, 1, 1, 1, 0],
+    [0, 0, 1, 1, 1, 1, 0, 0]
+  ],
+  "moves": 19,
+  "levelGoal": {
+    "firstStarScore": 1500,
+    "secondStarScore": 7200,
+    "thirdStarScore": 9350,
+    "levelTarget": {}
+  },
+  "difficulty": 4,
+  "possibleSymbols": ["firecracker", "redPocket", "dumpling", "lantern", "zodiac"],
+  "mechanicHint": "Thaw the sealed paths, then use the open corners to create matching runs.",
+  "fortunePaths": [
+    [{"column": 2, "row": 1}, {"column": 2, "row": 2}, {"column": 2, "row": 3}, {"column": 3, "row": 3}],
+    [{"column": 5, "row": 1}, {"column": 5, "row": 2}, {"column": 6, "row": 2}, {"column": 6, "row": 3}],
+    [{"column": 2, "row": 5}, {"column": 3, "row": 5}, {"column": 3, "row": 6}, {"column": 4, "row": 6}]
+  ],
+  "ice": [
+    [0, 0, 0, 0, 0, 0, 0, 0],
+    [0, 0, 0, 0, 0, 0, 1, 0],
+    [0, 0, 0, 0, 0, 0, 0, 0],
+    [0, 1, 0, 0, 0, 0, 0, 0],
+    [0, 1, 0, 0, 0, 0, 0, 0],
+    [0, 0, 0, 0, 0, 0, 0, 0],
+    [0, 0, 0, 1, 0, 0, 0, 0],
+    [0, 0, 0, 0, 0, 0, 0, 0]
+  ],
+  "snow": true
+}

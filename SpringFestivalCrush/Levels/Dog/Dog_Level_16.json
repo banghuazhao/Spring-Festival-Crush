@@ -1,0 +1,23 @@
+{
+  "tiles": [
+    [1, 1, 1, 1, 0],
+    [1, 1, 1, 1, 1],
+    [5, 1, 1, 6, 1],
+    [1, 1, 1, 1, 1],
+    [0, 1, 1, 1, 1]
+  ],
+  "moves": 12,
+  "levelGoal": {
+    "firstStarScore": 1500,
+    "secondStarScore": 2850,
+    "thirdStarScore": 3400,
+    "levelTarget": {}
+  },
+  "difficulty": 5,
+  "possibleSymbols": ["firecracker", "redPocket", "lantern", "zodiac"],
+  "mechanicHint": "Cycle between opposite corners on this small courtyard.",
+  "fortunePaths": [
+    [{"column": 0, "row": 0}, {"column": 0, "row": 1}, {"column": 1, "row": 1}],
+    [{"column": 4, "row": 4}, {"column": 3, "row": 4}, {"column": 3, "row": 3}]
+  ]
+}

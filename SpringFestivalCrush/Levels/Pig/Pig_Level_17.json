@@ -1,0 +1,57 @@
+{
+  "tiles": [
+    [1, 1, 0, 0, 0, 0, 0, 1, 1],
+    [1, 1, 5, 1, 0, 1, 1, 1, 1],
+    [1, 1, 1, 1, 1, 1, 4, 5, 1],
+    [1, 1, 6, 1, 1, 1, 1, 1, 1],
+    [1, 1, 1, 5, 1, 6, 1, 1, 1],
+    [1, 1, 1, 1, 1, 1, 5, 1, 1],
+    [1, 4, 5, 1, 1, 1, 1, 6, 1],
+    [1, 1, 0, 1, 1, 1, 0, 1, 1],
+    [1, 1, 0, 1, 1, 1, 0, 1, 1]
+  ],
+  "moves": 20,
+  "levelGoal": {
+    "firstStarScore": 1500,
+    "secondStarScore": 21700,
+    "thirdStarScore": 25900,
+    "levelTarget": {}
+  },
+  "difficulty": 5,
+  "possibleSymbols": ["firecracker", "redPocket", "dumpling", "lantern", "zodiac"],
+  "mechanicHint": "Watch the rotating menu. Cross-board blasts can clear both colors in the same move.",
+  "fortuneBowls": [
+    [{"symbol": "lantern", "count": 5}, {"symbol": "dumpling", "count": 5}],
+    [{"symbol": "zodiac", "count": 5}, {"symbol": "redPocket", "count": 4}],
+    [{"symbol": "firecracker", "count": 5}, {"symbol": "lantern", "count": 4}],
+    [{"symbol": "redPocket", "count": 5}, {"symbol": "dumpling", "count": 4}, {"symbol": "zodiac", "count": 3}],
+    [{"symbol": "lantern", "count": 5}, {"symbol": "firecracker", "count": 4}]
+  ],
+  "armor": [
+    [0, 0, 0, 0, 0, 0, 0, 0, 0],
+    [0, 0, 0, 0, 0, 0, 0, 0, 0],
+    [0, 0, 0, 0, 0, 0, 0, 0, 0],
+    [0, 1, 0, 0, 0, 0, 0, 0, 0],
+    [0, 0, 0, 0, 0, 0, 0, 0, 0],
+    [0, 0, 0, 0, 0, 0, 0, 1, 0],
+    [0, 0, 0, 0, 0, 0, 0, 0, 0],
+    [0, 0, 0, 0, 0, 0, 0, 0, 0],
+    [0, 0, 0, 0, 0, 0, 0, 0, 0]
+  ],
+  "ice": [
+    [0, 0, 0, 0, 0, 0, 0, 0, 0],
+    [0, 0, 0, 0, 0, 0, 0, 0, 0],
+    [0, 0, 0, 0, 0, 0, 0, 0, 0],
+    [0, 0, 0, 0, 0, 0, 0, 1, 0],
+    [0, 0, 0, 0, 0, 0, 0, 0, 0],
+    [0, 0, 0, 0, 0, 0, 0, 0, 0],
+    [0, 0, 0, 1, 0, 0, 0, 0, 0],
+    [0, 0, 0, 0, 0, 0, 0, 0, 0],
+    [0, 0, 0, 0, 0, 0, 0, 0, 0]
+  ],
+  "snow": true,
+  "boss": {
+    "kind": "pig",
+    "health": 112
+  }
+}

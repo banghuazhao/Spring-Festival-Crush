@@ -64,6 +64,10 @@ struct AttemptRecapView: View {
                         }
                     }
                 }
+
+                if let bowl = FortuneBowlStatus(level: level, zodiac: zodiac.zodiacType) {
+                    FortuneBowlRecipeRow(bowl: bowl)
+                }
             }
             .font(.subheadline.weight(.semibold))
             .foregroundStyle(AppTheme.ink)
@@ -84,8 +88,13 @@ struct AttemptRecapView: View {
         case "zodiac": Text("\(Text(LocalizedStringKey(zodiac.zodiacType.name))) tiles")
         case "lock": Text("locks")
         case "jelly": Text("moon blossoms")
+        case "meadow": Text("meadow flowers")
+        case "morningBells": Text("morning bells")
+        case "fortunePaths": Text("fortune paths")
+        case "fortuneBowls": Text("fortune bowls")
         case "ingredient": Text("gifts to deliver")
         case "stationDelivery": Text("gifts for matching stations")
+        case "peachDelivery": Text("peaches to deliver")
         case "lightningCombos": Text("Lightning activations")
         case "fiveCombos": Text("Lucky Five activations")
         case "enhancedCombos": Text("Blast Tile activations")

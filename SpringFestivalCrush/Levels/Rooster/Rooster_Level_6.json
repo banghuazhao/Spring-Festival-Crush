@@ -1,0 +1,28 @@
+{
+  "tiles": [
+    [1, 1, 1, 1, 1, 0, 0],
+    [1, 1, 1, 1, 1, 1, 0],
+    [1, 1, 5, 1, 1, 1, 1],
+    [1, 1, 1, 1, 1, 5, 1],
+    [0, 1, 1, 1, 1, 1, 1],
+    [0, 0, 1, 1, 1, 1, 1]
+  ],
+  "moves": 11,
+  "levelGoal": {
+    "firstStarScore": 1200,
+    "secondStarScore": 3500,
+    "thirdStarScore": 4000,
+    "levelTarget": {}
+  },
+  "difficulty": 2,
+  "possibleSymbols": ["firecracker", "redPocket", "dumpling", "lantern", "zodiac"],
+  "mechanicHint": "Follow the sloping hall and finish a primed bell before moving on.",
+  "morningBells": [
+    [0, 0, 0, 0, 0, 0, 0],
+    [0, 1, 0, 0, 0, 0, 0],
+    [0, 0, 0, 0, 0, 0, 0],
+    [0, 0, 0, 2, 0, 0, 0],
+    [0, 0, 0, 0, 0, 2, 0],
+    [0, 0, 0, 0, 0, 0, 0]
+  ]
+}

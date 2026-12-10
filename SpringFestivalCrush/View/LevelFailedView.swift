@@ -209,6 +209,10 @@ struct LevelFailedView: View {
                         }
                     }
                 }
+
+                if let bowl = FortuneBowlStatus(level: gameModel.level, zodiac: gameModel.zodiac.zodiacType) {
+                    FortuneBowlRecipeRow(bowl: bowl)
+                }
             }
             .foregroundStyle(AppTheme.ink)
             .frame(maxWidth: .infinity, alignment: .leading)
@@ -279,8 +283,13 @@ struct LevelFailedView: View {
         case "zodiac": String(localized: "\(gameModel.zodiac.zodiacType.localizedName) tiles")
         case "lock": String(localized: "locks")
         case "jelly": String(localized: "moon blossoms")
+        case "meadow": String(localized: "meadow flowers")
+        case "morningBells": String(localized: "morning bells")
+        case "fortunePaths": String(localized: "fortune paths")
+        case "fortuneBowls": String(localized: "fortune bowls")
         case "ingredient": String(localized: "gifts to deliver")
         case "stationDelivery": String(localized: "gifts for matching stations")
+        case "peachDelivery": String(localized: "peaches to deliver")
         case "lightningCombos": String(localized: "Lightning activations")
         case "fiveCombos": String(localized: "Lucky Five activations")
         case "enhancedCombos": String(localized: "Blast Tile activations")
